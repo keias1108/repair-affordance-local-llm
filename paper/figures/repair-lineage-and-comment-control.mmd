@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph A["Panel A - one observed natural lineage"]
+    V1["v1: invalid idle"] -->|"failure 1"| V2["v2: valid command\nrepeated local optimum\nmodel-generated prospective comment"]
+    V2 -->|"failure 2"| V3["v3: valid_actions - known commands\nfull acquisition\n41.0448 to 56.0853"]
+  end
+  subgraph B["Panel B - paired comment control"]
+    M["Same tested behavior before repair\n1,672 enumerated cases"] --> AL["Aligned: 7/10"]
+    M --> NE["Neutral: 0/10"]
+    M --> MI["Misleading: 0/10"]
+  end

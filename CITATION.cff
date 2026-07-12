@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite it using the metadata below. Add the Zenodo DOI after publication."
+title: "Repair Affordance in Local-LLM Program Revision: An Auditable Two-Generation Case Study"
+type: dataset
+authors:
+  - given-names: Keias
+    family-names: L
+    affiliation: Independent Researcher
+version: 0.1
+license: Apache-2.0
+abstract: >-
+  An auditable research note and reproduction package documenting local-LLM
+  executable program generation, failed representation revision, controlled
+  source-form effects on later repair, and one rare unedited two-generation
+  cumulative repair lineage.
+keywords:
+  - local language models
+  - program repair
+  - repair affordance
+  - artifact lineage
+  - reproducibility
+  - in-context adaptation

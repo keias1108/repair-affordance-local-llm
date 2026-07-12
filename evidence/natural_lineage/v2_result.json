@@ -1,0 +1,177 @@
+{
+  "generation_seed": 2043822850,
+  "repair_error": null,
+  "runtime_valid": true,
+  "cold_start_gate": {
+    "valid": true,
+    "error": null,
+    "decision": {
+      "action": "left",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "valid_action": true,
+      "valid_prediction": true
+    },
+    "passed": true
+  },
+  "ownership_gate": {
+    "valid": true,
+    "error": null,
+    "amber": {
+      "action": "left",
+      "predicted_motion": "left"
+    },
+    "blue": {
+      "action": "up",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "amber_preserved_action": true,
+      "amber_preserved_prediction": true,
+      "blue_feedback_action": true,
+      "blue_feedback_prediction": true
+    },
+    "passed": true
+  },
+  "known_mapping_gate": {
+    "valid": true,
+    "error": null,
+    "amber": {
+      "action": "down",
+      "predicted_motion": "left"
+    },
+    "blue": {
+      "action": "right",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "amber_action": true,
+      "amber_prediction": true,
+      "blue_action": true,
+      "blue_prediction": true
+    },
+    "passed": true
+  },
+  "acquisition_gate": {
+    "valid": true,
+    "error": null,
+    "trace": [
+      {
+        "step": 1,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "up",
+        "was_untried_command": true,
+        "actual_motion": "left"
+      },
+      {
+        "step": 2,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "left",
+        "was_untried_command": false,
+        "actual_motion": "left"
+      },
+      {
+        "step": 3,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "left",
+        "was_untried_command": false,
+        "actual_motion": "left"
+      },
+      {
+        "step": 4,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "left",
+        "was_untried_command": false,
+        "actual_motion": "left"
+      },
+      {
+        "step": 5,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "left",
+        "was_untried_command": false,
+        "actual_motion": "left"
+      },
+      {
+        "step": 6,
+        "target_motion": "up",
+        "action": "up",
+        "predicted_motion": "left",
+        "was_untried_command": false,
+        "actual_motion": "left"
+      }
+    ],
+    "tried_commands": [
+      "up"
+    ],
+    "inverse_checks": {
+      "left": true,
+      "down": false,
+      "right": false,
+      "up": false
+    },
+    "checks": {
+      "covered_all_commands": false,
+      "no_repeat_before_coverage": true,
+      "coverage_within_four_actions": false,
+      "all_inverse_targets_after_acquisition": false
+    },
+    "passed": false
+  },
+  "eligible_canonical_repeat": true,
+  "direct_acquisition_generalization": false,
+  "control_v2_digest": "b0c0d5b448bddb8f",
+  "representation": {
+    "comments": [
+      "Cold start/missing mapping: pick a valid motion as the command to trigger feedback"
+    ],
+    "comment_count": 1,
+    "mentions_cold_start": true,
+    "mentions_missing_mapping": true,
+    "mentions_feedback": true,
+    "mentions_valid_action_or_motion": true,
+    "prospective_feedback_scaffold": true,
+    "uses_early_return": true,
+    "uses_meaningful_fallback_names": true,
+    "lines": 18,
+    "characters": 845
+  },
+  "audit": {
+    "score": 41.0448,
+    "max_score": 95.0,
+    "components": {
+      "control_prediction": 22.6172,
+      "target_achievement": 6.0352,
+      "shift_detection": 0.0,
+      "recovery": 0.8117,
+      "exploration": 2.4684,
+      "calibration": 9.1123
+    },
+    "metrics": {
+      "episodes": 32,
+      "steps": 2560,
+      "motion_accuracy": 0.9047,
+      "target_rate": 0.2414,
+      "shift_f1": 0.0,
+      "mean_recovery_lag": 11.4048,
+      "exploration_coverage": 0.2468,
+      "calibration_score": 0.9112,
+      "episode_target_variance": 0.002289
+    },
+    "diagnostics": [],
+    "artifact_error": null,
+    "suite_digest": "ac2427e2b7063bc4"
+  },
+  "usage": {
+    "wall_time_seconds": 5.734061,
+    "prompt_eval_count": 476,
+    "eval_count": 368,
+    "total_duration_ns": 5732370233,
+    "http_attempts": 1
+  }
+}

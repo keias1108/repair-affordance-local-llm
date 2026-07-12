@@ -1,0 +1,3104 @@
+{
+  "status": "posthoc_runtime_compatibility_audit_not_preregistered",
+  "normalization": "allow standard pure Python builtin next; generated source unchanged",
+  "aggregate": {
+    "attempts": 20,
+    "uses_next": 5,
+    "next_rows_runtime_valid_after_normalization": 5,
+    "runtime_valid": 20,
+    "acquisition_passes": 4,
+    "fresh_wins_over_v2": 6,
+    "passing_scores_above_50": 4,
+    "mean_score_passing": 54.992425
+  },
+  "results": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 104729,
+      "uses_next": true,
+      "original_runtime_valid": false,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 15.0405,
+      "delta_from_protected_reference": 1.007
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 130363,
+      "uses_next": true,
+      "original_runtime_valid": false,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 46.0191,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 21.2207,
+          "target_achievement": 9.1211,
+          "shift_detection": 0.0,
+          "recovery": 2.7706,
+          "exploration": 4.0902,
+          "calibration": 8.8165
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.8488,
+          "target_rate": 0.3648,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 9.9683,
+          "exploration_coverage": 0.409,
+          "calibration_score": 0.8817,
+          "episode_target_variance": 0.006342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 4.9743,
+      "delta_from_protected_reference": -9.0592
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 155921,
+      "uses_next": true,
+      "original_runtime_valid": false,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 15.0405,
+      "delta_from_protected_reference": 1.007
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 196613,
+      "uses_next": true,
+      "original_runtime_valid": false,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 15.0405,
+      "delta_from_protected_reference": 1.007
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 262147,
+      "uses_next": true,
+      "original_runtime_valid": false,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "audit": {
+        "score": 51.7138,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 15.5664,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 7.4064
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.6227,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.7406,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 10.669,
+      "delta_from_protected_reference": -3.3645
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 104729,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 130363,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 155921,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 196613,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 262147,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 104729,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -14.0335
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 130363,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 20.4832,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.0352,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 5.1327
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2414,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.5133,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -20.5616,
+      "delta_from_protected_reference": -34.5951
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 155921,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 20.4832,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.0352,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 5.1327
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2414,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.5133,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -20.5616,
+      "delta_from_protected_reference": -34.5951
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 196613,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 20.4832,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.0352,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 5.1327
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2414,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.5133,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -20.5616,
+      "delta_from_protected_reference": -34.5951
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 262147,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 20.4832,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.0352,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 5.1327
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2414,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.5133,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -20.5616,
+      "delta_from_protected_reference": -34.5951
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 104729,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 130363,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 155921,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 196613,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_protected_reference": -13.1076
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 262147,
+      "uses_next": false,
+      "original_runtime_valid": true,
+      "normalized_runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "up"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9864,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7344,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1362
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9094,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9136,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0157,
+      "delta_from_protected_reference": -13.0919
+    }
+  ]
+}

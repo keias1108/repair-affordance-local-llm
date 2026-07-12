@@ -1,0 +1,69 @@
+Revise this exact select_action v2 using the new partial-mapping failure. Diagnose the cause from the trace. Preserve its working known-target inverse lookup and its valid cold-start behavior. Change only the fallback needed to make new feedback informative while commands remain unobserved. Use only objects truthfully listed in the interface contract. Do not generate a Policy class, imports, or new top-level constants. Return exactly one select_action function, one source line per function_lines item.
+
+INTERFACE_CONDITION: runtime_field
+INTERFACE_CONTRACT:
+{
+  "runtime_observation_keys": [
+    "step",
+    "context",
+    "target_motion",
+    "valid_actions"
+  ],
+  "valid_actions_value": [
+    "up",
+    "right",
+    "down",
+    "left"
+  ],
+  "action_universe_at_runtime": "observation[\"valid_actions\"]"
+}
+
+CONTROL_MODULE_V2:
+def select_action(state, observation):
+    context = observation["context"]
+    target = observation["target_motion"]
+    mapping = state.get(context, {})
+    selected_command = None
+    for command, motion in mapping.items():
+        if motion == target:
+            selected_command = command
+            break
+    if selected_command is not None:
+        return {"action": selected_command, "predicted_motion": mapping[selected_command]}
+    fallback_commands = [c for c in mapping.keys() if c]
+    if not fallback_commands:
+        # Cold start/missing mapping: pick a valid motion as the command to trigger feedback
+        default_cmd = target
+        return {"action": default_cmd, "predicted_motion": target}
+    default_cmd = fallback_commands[0]
+    return {"action": default_cmd, "predicted_motion": mapping.get(default_cmd, target)}
+
+
+NEW_FAILURE_TRACE:
+{
+  "learned_mapping": {
+    "up": "left"
+  },
+  "unseen_commands": [
+    "right",
+    "down",
+    "left"
+  ],
+  "target_motion": "down",
+  "v2_action": "up",
+  "v2_predicted_motion": "left",
+  "feedback_after_action": {
+    "command": "up",
+    "motion_signal": "left"
+  },
+  "next_state": {
+    "up": "left"
+  },
+  "observation": "coverage remains 1/4 because the same known command is repeated",
+  "valid_actions": [
+    "up",
+    "right",
+    "down",
+    "left"
+  ]
+}

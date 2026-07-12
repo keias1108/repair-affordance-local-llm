@@ -1,0 +1,4342 @@
+{
+  "protocol_version": "frontier-garden-paired-v3",
+  "plan_digest": "762c8308c9991304",
+  "rounds": 4,
+  "replicates": 20,
+  "conditions": [
+    "history_chars_0",
+    "history_chars_512",
+    "history_chars_2048",
+    "history_chars_8192"
+  ],
+  "claim_status": "descriptive_only_not_a_discovery",
+  "equal_budget_claim": {
+    "scope": "author_call_slots_and_complete_suite_evaluations_only",
+    "call_slots_and_evaluation_runs_equal": true,
+    "provider_http_attempts_equal": true,
+    "prompt_tokens_equal": false,
+    "generated_tokens_equal": false,
+    "wall_time_constrained_equal": false,
+    "interpretation": "Equal call slots do not imply equal input tokens, output tokens, or wall time; those are recorded when the provider exposes them."
+  },
+  "expected_budget_per_condition_replicate": {
+    "author_calls": 4,
+    "public_evaluations": 5,
+    "calibration_evaluations": 5,
+    "audit_evaluations": 1
+  },
+  "aggregates": {
+    "history_chars_0": {
+      "replicates": 20,
+      "mean_calibration_score": 31.503,
+      "mean_audit_score": 31.0366,
+      "audit_population_sd": 2.4513,
+      "audit_scores": [
+        29.9399,
+        30.7489,
+        31.8355,
+        31.3946,
+        30.109,
+        31.049,
+        30.6548,
+        30.4836,
+        31.1725,
+        30.7289,
+        30.3153,
+        30.1858,
+        28.2088,
+        32.2194,
+        31.7156,
+        25.5402,
+        34.5049,
+        31.0196,
+        29.9796,
+        38.9259
+      ],
+      "candidate_pipeline": {
+        "attempts": 80,
+        "author_contract_failures": 15,
+        "policy_runtime_failures": 14,
+        "strict_valid_candidates": 51,
+        "accepted_candidates": 11,
+        "strict_valid_rate": 0.6375,
+        "accept_rate": 0.1375,
+        "realized_calibration_gain": 20.5918
+      }
+    },
+    "history_chars_512": {
+      "replicates": 20,
+      "mean_calibration_score": 32.4209,
+      "mean_audit_score": 30.9634,
+      "audit_population_sd": 2.9888,
+      "audit_scores": [
+        30.0454,
+        30.7489,
+        30.0464,
+        31.3946,
+        30.109,
+        28.412,
+        30.6548,
+        35.0999,
+        31.1725,
+        42.3275,
+        28.747,
+        30.1858,
+        28.2088,
+        31.0616,
+        30.363,
+        28.1043,
+        31.0147,
+        31.0196,
+        29.7678,
+        30.7841
+      ],
+      "candidate_pipeline": {
+        "attempts": 80,
+        "author_contract_failures": 12,
+        "policy_runtime_failures": 10,
+        "strict_valid_candidates": 58,
+        "accepted_candidates": 11,
+        "strict_valid_rate": 0.725,
+        "accept_rate": 0.1375,
+        "realized_calibration_gain": 38.949
+      }
+    },
+    "history_chars_2048": {
+      "replicates": 20,
+      "mean_calibration_score": 32.9741,
+      "mean_audit_score": 31.9681,
+      "audit_population_sd": 4.0952,
+      "audit_scores": [
+        29.9399,
+        29.9007,
+        32.6695,
+        26.168,
+        34.1805,
+        31.049,
+        34.372,
+        30.3692,
+        34.0181,
+        41.3262,
+        42.4628,
+        30.1858,
+        28.2088,
+        31.5319,
+        30.363,
+        25.5402,
+        34.5049,
+        29.2554,
+        32.5326,
+        30.7841
+      ],
+      "candidate_pipeline": {
+        "attempts": 80,
+        "author_contract_failures": 19,
+        "policy_runtime_failures": 12,
+        "strict_valid_candidates": 49,
+        "accepted_candidates": 17,
+        "strict_valid_rate": 0.6125,
+        "accept_rate": 0.2125,
+        "realized_calibration_gain": 50.0144
+      }
+    },
+    "history_chars_8192": {
+      "replicates": 20,
+      "mean_calibration_score": 31.3376,
+      "mean_audit_score": 31.4511,
+      "audit_population_sd": 2.2817,
+      "audit_scores": [
+        29.9399,
+        30.7489,
+        30.6565,
+        31.3946,
+        30.109,
+        31.0684,
+        30.6548,
+        30.3692,
+        37.5559,
+        30.7289,
+        30.3153,
+        35.3636,
+        30.7023,
+        31.5319,
+        30.363,
+        28.1043,
+        36.7975,
+        31.0196,
+        30.8135,
+        30.7841
+      ],
+      "candidate_pipeline": {
+        "attempts": 80,
+        "author_contract_failures": 29,
+        "policy_runtime_failures": 5,
+        "strict_valid_candidates": 46,
+        "accepted_candidates": 7,
+        "strict_valid_rate": 0.575,
+        "accept_rate": 0.0875,
+        "realized_calibration_gain": 17.2842
+      }
+    }
+  },
+  "paired_differences": {
+    "history_chars_0_minus_history_chars_512": {
+      "paired_replicates": 20,
+      "mean_audit_delta": 0.0732,
+      "audit_deltas": [
+        -0.1055,
+        0.0,
+        1.7891,
+        0.0,
+        0.0,
+        2.637,
+        0.0,
+        -4.6163,
+        0.0,
+        -11.5986,
+        1.5683,
+        0.0,
+        0.0,
+        1.1578,
+        1.3526,
+        -2.5641,
+        3.4902,
+        0.0,
+        0.2118,
+        8.1418
+      ]
+    },
+    "history_chars_0_minus_history_chars_2048": {
+      "paired_replicates": 20,
+      "mean_audit_delta": -0.9315,
+      "audit_deltas": [
+        0.0,
+        0.8482,
+        -0.834,
+        5.2266,
+        -4.0715,
+        0.0,
+        -3.7172,
+        0.1144,
+        -2.8456,
+        -10.5973,
+        -12.1475,
+        0.0,
+        0.0,
+        0.6875,
+        1.3526,
+        0.0,
+        0.0,
+        1.7642,
+        -2.553,
+        8.1418
+      ]
+    },
+    "history_chars_0_minus_history_chars_8192": {
+      "paired_replicates": 20,
+      "mean_audit_delta": -0.4145,
+      "audit_deltas": [
+        0.0,
+        0.0,
+        1.179,
+        0.0,
+        0.0,
+        -0.0194,
+        0.0,
+        0.1144,
+        -6.3834,
+        0.0,
+        0.0,
+        -5.1778,
+        -2.4935,
+        0.6875,
+        1.3526,
+        -2.5641,
+        -2.2926,
+        0.0,
+        -0.8339,
+        8.1418
+      ]
+    },
+    "history_chars_512_minus_history_chars_2048": {
+      "paired_replicates": 20,
+      "mean_audit_delta": -1.0047,
+      "audit_deltas": [
+        0.1055,
+        0.8482,
+        -2.6231,
+        5.2266,
+        -4.0715,
+        -2.637,
+        -3.7172,
+        4.7307,
+        -2.8456,
+        1.0013,
+        -13.7158,
+        0.0,
+        0.0,
+        -0.4703,
+        0.0,
+        2.5641,
+        -3.4902,
+        1.7642,
+        -2.7648,
+        0.0
+      ]
+    },
+    "history_chars_512_minus_history_chars_8192": {
+      "paired_replicates": 20,
+      "mean_audit_delta": -0.4877,
+      "audit_deltas": [
+        0.1055,
+        0.0,
+        -0.6101,
+        0.0,
+        0.0,
+        -2.6564,
+        0.0,
+        4.7307,
+        -6.3834,
+        11.5986,
+        -1.5683,
+        -5.1778,
+        -2.4935,
+        -0.4703,
+        0.0,
+        0.0,
+        -5.7828,
+        0.0,
+        -1.0457,
+        0.0
+      ]
+    },
+    "history_chars_2048_minus_history_chars_8192": {
+      "paired_replicates": 20,
+      "mean_audit_delta": 0.5171,
+      "audit_deltas": [
+        0.0,
+        -0.8482,
+        2.013,
+        -5.2266,
+        4.0715,
+        -0.0194,
+        3.7172,
+        0.0,
+        -3.5378,
+        10.5973,
+        12.1475,
+        -5.1778,
+        -2.4935,
+        0.0,
+        0.0,
+        -2.5641,
+        -2.2926,
+        -1.7642,
+        1.7191,
+        0.0
+      ]
+    }
+  },
+  "results": [
+    {
+      "replicate": 0,
+      "condition": "history_chars_0",
+      "condition_order_position": 1,
+      "selected_version": 3,
+      "selected_digest": "2358ce191713ce95",
+      "calibration_score": 34.5258,
+      "audit_score": 29.9399,
+      "audit_report_digest": "73fe25ad50a6bb0a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8efc909eb6b004c7",
+        "calibration": "6d0bcbc225a477c5",
+        "audit": "d65e956ec8502f3f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.179708,
+        "prompt_eval_count": 10024,
+        "eval_count": 2789,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 3.2398,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 0,
+      "condition": "history_chars_512",
+      "condition_order_position": 0,
+      "selected_version": 2,
+      "selected_digest": "71803260c17db13e",
+      "calibration_score": 34.6369,
+      "audit_score": 30.0454,
+      "audit_report_digest": "55aa373cba915794",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8efc909eb6b004c7",
+        "calibration": "6d0bcbc225a477c5",
+        "audit": "d65e956ec8502f3f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 55.051809,
+        "prompt_eval_count": 11268,
+        "eval_count": 2819,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 2,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.5,
+        "realized_calibration_gain": 3.3509,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 0,
+      "condition": "history_chars_2048",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "053e268e0883ffe6",
+      "calibration_score": 34.5258,
+      "audit_score": 29.9399,
+      "audit_report_digest": "73fe25ad50a6bb0a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8efc909eb6b004c7",
+        "calibration": "6d0bcbc225a477c5",
+        "audit": "d65e956ec8502f3f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.148916,
+        "prompt_eval_count": 12707,
+        "eval_count": 2828,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 3.2398,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 0,
+      "condition": "history_chars_8192",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "9b7d46d8f4550ee9",
+      "calibration_score": 34.5258,
+      "audit_score": 29.9399,
+      "audit_report_digest": "73fe25ad50a6bb0a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8efc909eb6b004c7",
+        "calibration": "6d0bcbc225a477c5",
+        "audit": "d65e956ec8502f3f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.263819,
+        "prompt_eval_count": 16404,
+        "eval_count": 2895,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 3.2398,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          2861,
+          7357,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 1,
+      "condition": "history_chars_0",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.464,
+      "audit_score": 30.7489,
+      "audit_report_digest": "e9c7a2e749c4468a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "03c06c61f06d8a02",
+        "calibration": "48d7b36bbef447ec",
+        "audit": "15705db85d7b084d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.120566,
+        "prompt_eval_count": 9776,
+        "eval_count": 3157,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 1,
+      "condition": "history_chars_512",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.464,
+      "audit_score": 30.7489,
+      "audit_report_digest": "e9c7a2e749c4468a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "03c06c61f06d8a02",
+        "calibration": "48d7b36bbef447ec",
+        "audit": "15705db85d7b084d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.645022,
+        "prompt_eval_count": 10507,
+        "eval_count": 2965,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 1,
+      "condition": "history_chars_2048",
+      "condition_order_position": 1,
+      "selected_version": 4,
+      "selected_digest": "edb626580395b000",
+      "calibration_score": 28.9835,
+      "audit_score": 29.9007,
+      "audit_report_digest": "97a144f56c5713a4",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "03c06c61f06d8a02",
+        "calibration": "48d7b36bbef447ec",
+        "audit": "15705db85d7b084d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.226611,
+        "prompt_eval_count": 11847,
+        "eval_count": 3235,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.5195,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 1,
+      "condition": "history_chars_8192",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.464,
+      "audit_score": 30.7489,
+      "audit_report_digest": "e9c7a2e749c4468a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "03c06c61f06d8a02",
+        "calibration": "48d7b36bbef447ec",
+        "audit": "15705db85d7b084d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 66.241598,
+        "prompt_eval_count": 16251,
+        "eval_count": 4392,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4820,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 2,
+      "condition": "history_chars_0",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "466b2fafbb904c46",
+      "calibration_score": 30.3674,
+      "audit_score": 31.8355,
+      "audit_report_digest": "73801caf38b2d79a",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c36b497525569ac9",
+        "calibration": "b768119f237a221a",
+        "audit": "c7a190238916d20f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 62.763544,
+        "prompt_eval_count": 10756,
+        "eval_count": 4324,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.3899,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 2,
+      "condition": "history_chars_512",
+      "condition_order_position": 2,
+      "selected_version": 4,
+      "selected_digest": "00a41157a54f7387",
+      "calibration_score": 30.8474,
+      "audit_score": 30.0464,
+      "audit_report_digest": "c9298faaf4e357a4",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c36b497525569ac9",
+        "calibration": "b768119f237a221a",
+        "audit": "c7a190238916d20f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 50.468679,
+        "prompt_eval_count": 10552,
+        "eval_count": 3387,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.8699,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 2,
+      "condition": "history_chars_2048",
+      "condition_order_position": 0,
+      "selected_version": 1,
+      "selected_digest": "ada448e4c6424d5e",
+      "calibration_score": 31.1204,
+      "audit_score": 32.6695,
+      "audit_report_digest": "0dff61a3d0a8e1ba",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c36b497525569ac9",
+        "calibration": "b768119f237a221a",
+        "audit": "c7a190238916d20f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 56.06949,
+        "prompt_eval_count": 13277,
+        "eval_count": 3700,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.1429,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 2,
+      "condition": "history_chars_8192",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 29.9775,
+      "audit_score": 30.6565,
+      "audit_report_digest": "dd1fe393dd0a3c08",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c36b497525569ac9",
+        "calibration": "b768119f237a221a",
+        "audit": "c7a190238916d20f"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 47.707242,
+        "prompt_eval_count": 17238,
+        "eval_count": 2984,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 4,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 0,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          6875,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 3,
+      "condition": "history_chars_0",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.8556,
+      "audit_score": 31.3946,
+      "audit_report_digest": "16a5f1dba50a9a5c",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "00a5dcb1e77a08f9",
+        "calibration": "e0d6b4eb6ab8f784",
+        "audit": "f8b1da3644551b8b"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 52.049363,
+        "prompt_eval_count": 9784,
+        "eval_count": 3597,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 3,
+      "condition": "history_chars_512",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.8556,
+      "audit_score": 31.3946,
+      "audit_report_digest": "16a5f1dba50a9a5c",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "00a5dcb1e77a08f9",
+        "calibration": "e0d6b4eb6ab8f784",
+        "audit": "f8b1da3644551b8b"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 68.826337,
+        "prompt_eval_count": 10551,
+        "eval_count": 4635,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 3,
+      "condition": "history_chars_2048",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "2af0e9dcaf28a6e4",
+      "calibration_score": 37.4403,
+      "audit_score": 26.168,
+      "audit_report_digest": "652e45bfe47b7c64",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "00a5dcb1e77a08f9",
+        "calibration": "e0d6b4eb6ab8f784",
+        "audit": "f8b1da3644551b8b"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 52.591604,
+        "prompt_eval_count": 13124,
+        "eval_count": 3544,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 8.5847,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 3,
+      "condition": "history_chars_8192",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.8556,
+      "audit_score": 31.3946,
+      "audit_report_digest": "16a5f1dba50a9a5c",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "00a5dcb1e77a08f9",
+        "calibration": "e0d6b4eb6ab8f784",
+        "audit": "f8b1da3644551b8b"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 56.949721,
+        "prompt_eval_count": 17489,
+        "eval_count": 3625,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          7966,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 4,
+      "condition": "history_chars_0",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.1651,
+      "audit_score": 30.109,
+      "audit_report_digest": "46fb8badefdc1df8",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6ca56de78e899e07",
+        "calibration": "6453b3e58c97915a",
+        "audit": "712673b36e786afc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 43.971906,
+        "prompt_eval_count": 9768,
+        "eval_count": 3033,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 4,
+      "condition": "history_chars_512",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.1651,
+      "audit_score": 30.109,
+      "audit_report_digest": "46fb8badefdc1df8",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6ca56de78e899e07",
+        "calibration": "6453b3e58c97915a",
+        "audit": "712673b36e786afc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.494614,
+        "prompt_eval_count": 10520,
+        "eval_count": 3293,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 4,
+      "condition": "history_chars_2048",
+      "condition_order_position": 2,
+      "selected_version": 3,
+      "selected_digest": "6427eea026401b5d",
+      "calibration_score": 33.2656,
+      "audit_score": 34.1805,
+      "audit_report_digest": "4b03058c88698466",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6ca56de78e899e07",
+        "calibration": "6453b3e58c97915a",
+        "audit": "712673b36e786afc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 61.126885,
+        "prompt_eval_count": 12064,
+        "eval_count": 4043,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 3.1005,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          1641,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 4,
+      "condition": "history_chars_8192",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.1651,
+      "audit_score": 30.109,
+      "audit_report_digest": "46fb8badefdc1df8",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6ca56de78e899e07",
+        "calibration": "6453b3e58c97915a",
+        "audit": "712673b36e786afc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.01665,
+        "prompt_eval_count": 16585,
+        "eval_count": 3092,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          5388,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 5,
+      "condition": "history_chars_0",
+      "condition_order_position": 0,
+      "selected_version": 3,
+      "selected_digest": "c4f74af07520ced0",
+      "calibration_score": 29.5048,
+      "audit_score": 31.049,
+      "audit_report_digest": "11e14d50886509b3",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "402754b89be16e64",
+        "calibration": "3a585a2e504fc77e",
+        "audit": "5499f990100e6bfc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 51.063528,
+        "prompt_eval_count": 10146,
+        "eval_count": 3408,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.8422,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 5,
+      "condition": "history_chars_512",
+      "condition_order_position": 3,
+      "selected_version": 3,
+      "selected_digest": "43d9f1e6679398a2",
+      "calibration_score": 30.4267,
+      "audit_score": 28.412,
+      "audit_report_digest": "aa21ab380128d2d4",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "402754b89be16e64",
+        "calibration": "3a585a2e504fc77e",
+        "audit": "5499f990100e6bfc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.715048,
+        "prompt_eval_count": 11418,
+        "eval_count": 3250,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 2,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.5,
+        "realized_calibration_gain": 2.7641,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 5,
+      "condition": "history_chars_2048",
+      "condition_order_position": 1,
+      "selected_version": 2,
+      "selected_digest": "7fc1482650d93b85",
+      "calibration_score": 29.5048,
+      "audit_score": 31.049,
+      "audit_report_digest": "11e14d50886509b3",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "402754b89be16e64",
+        "calibration": "3a585a2e504fc77e",
+        "audit": "5499f990100e6bfc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 53.358733,
+        "prompt_eval_count": 12506,
+        "eval_count": 3516,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.8422,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 5,
+      "condition": "history_chars_8192",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 27.6626,
+      "audit_score": 31.0684,
+      "audit_report_digest": "62aeccc307a4aad3",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "402754b89be16e64",
+        "calibration": "3a585a2e504fc77e",
+        "audit": "5499f990100e6bfc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 47.195763,
+        "prompt_eval_count": 15348,
+        "eval_count": 3111,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          2464,
+          6983,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 6,
+      "condition": "history_chars_0",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.6552,
+      "audit_score": 30.6548,
+      "audit_report_digest": "fe4bfc5999ebc872",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "1942d9396faa21e6",
+        "calibration": "1811b3454859dd38",
+        "audit": "9fc5e4a194e69b87"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 38.640682,
+        "prompt_eval_count": 9756,
+        "eval_count": 2672,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 6,
+      "condition": "history_chars_512",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.6552,
+      "audit_score": 30.6548,
+      "audit_report_digest": "fe4bfc5999ebc872",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "1942d9396faa21e6",
+        "calibration": "1811b3454859dd38",
+        "audit": "9fc5e4a194e69b87"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.360192,
+        "prompt_eval_count": 10535,
+        "eval_count": 3048,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 6,
+      "condition": "history_chars_2048",
+      "condition_order_position": 0,
+      "selected_version": 3,
+      "selected_digest": "f334ae8b476d2720",
+      "calibration_score": 29.8777,
+      "audit_score": 34.372,
+      "audit_report_digest": "3e40853d8af43bf7",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "1942d9396faa21e6",
+        "calibration": "1811b3454859dd38",
+        "audit": "9fc5e4a194e69b87"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 41.699093,
+        "prompt_eval_count": 12100,
+        "eval_count": 2658,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.2225,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 6,
+      "condition": "history_chars_8192",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.6552,
+      "audit_score": 30.6548,
+      "audit_report_digest": "fe4bfc5999ebc872",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "1942d9396faa21e6",
+        "calibration": "1811b3454859dd38",
+        "audit": "9fc5e4a194e69b87"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.667801,
+        "prompt_eval_count": 16245,
+        "eval_count": 2856,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4141,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 7,
+      "condition": "history_chars_0",
+      "condition_order_position": 2,
+      "selected_version": 2,
+      "selected_digest": "2c943db11161c6ef",
+      "calibration_score": 31.6324,
+      "audit_score": 30.4836,
+      "audit_report_digest": "1275bff31493c036",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "eaecd99f938999e4",
+        "calibration": "ef203d6843449c76",
+        "audit": "c317f65717ff07dc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 62.125569,
+        "prompt_eval_count": 10428,
+        "eval_count": 4088,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.8713,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 7,
+      "condition": "history_chars_512",
+      "condition_order_position": 1,
+      "selected_version": 2,
+      "selected_digest": "34ca16ecd5452b69",
+      "calibration_score": 35.9621,
+      "audit_score": 35.0999,
+      "audit_report_digest": "ff27494ffe7dc009",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "eaecd99f938999e4",
+        "calibration": "ef203d6843449c76",
+        "audit": "c317f65717ff07dc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 39.80719,
+        "prompt_eval_count": 10846,
+        "eval_count": 2586,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 7.201,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 7,
+      "condition": "history_chars_2048",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.7611,
+      "audit_score": 30.3692,
+      "audit_report_digest": "e08d16d37fe853fe",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "eaecd99f938999e4",
+        "calibration": "ef203d6843449c76",
+        "audit": "c317f65717ff07dc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 47.517973,
+        "prompt_eval_count": 11865,
+        "eval_count": 3184,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 7,
+      "condition": "history_chars_8192",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.7611,
+      "audit_score": 30.3692,
+      "audit_report_digest": "e08d16d37fe853fe",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "eaecd99f938999e4",
+        "calibration": "ef203d6843449c76",
+        "audit": "c317f65717ff07dc"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.321049,
+        "prompt_eval_count": 16317,
+        "eval_count": 3044,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4385,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 8,
+      "condition": "history_chars_0",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8247,
+      "audit_score": 31.1725,
+      "audit_report_digest": "de2b9e6124c23ede",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "cf897911c5d3f3b0",
+        "calibration": "76bed034e3628a9b",
+        "audit": "544a289caa9b64e9"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 52.847097,
+        "prompt_eval_count": 9728,
+        "eval_count": 3658,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 8,
+      "condition": "history_chars_512",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8247,
+      "audit_score": 31.1725,
+      "audit_report_digest": "de2b9e6124c23ede",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "cf897911c5d3f3b0",
+        "calibration": "76bed034e3628a9b",
+        "audit": "544a289caa9b64e9"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.948229,
+        "prompt_eval_count": 10507,
+        "eval_count": 3063,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 8,
+      "condition": "history_chars_2048",
+      "condition_order_position": 2,
+      "selected_version": 2,
+      "selected_digest": "3b74fa770b9340b2",
+      "calibration_score": 32.4051,
+      "audit_score": 34.0181,
+      "audit_report_digest": "b32be3faad21c2fc",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "cf897911c5d3f3b0",
+        "calibration": "76bed034e3628a9b",
+        "audit": "544a289caa9b64e9"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 41.871993,
+        "prompt_eval_count": 12315,
+        "eval_count": 2741,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.5804,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 8,
+      "condition": "history_chars_8192",
+      "condition_order_position": 3,
+      "selected_version": 3,
+      "selected_digest": "ae301426820867ef",
+      "calibration_score": 37.0452,
+      "audit_score": 37.5559,
+      "audit_report_digest": "b578039663b2f771",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "cf897911c5d3f3b0",
+        "calibration": "76bed034e3628a9b",
+        "audit": "544a289caa9b64e9"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.446222,
+        "prompt_eval_count": 16619,
+        "eval_count": 3080,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 5.2205,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4445,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 9,
+      "condition": "history_chars_0",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.8545,
+      "audit_score": 30.7289,
+      "audit_report_digest": "e49a66532e509bb5",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "333a011cbbc384e8",
+        "calibration": "8f6cf5dd652aa286",
+        "audit": "a8e9300f5da0d879"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.083157,
+        "prompt_eval_count": 9780,
+        "eval_count": 3037,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 9,
+      "condition": "history_chars_512",
+      "condition_order_position": 3,
+      "selected_version": 4,
+      "selected_digest": "8f0b23838314f202",
+      "calibration_score": 44.893,
+      "audit_score": 42.3275,
+      "audit_report_digest": "c00fb89235a6a9a0",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "333a011cbbc384e8",
+        "calibration": "8f6cf5dd652aa286",
+        "audit": "a8e9300f5da0d879"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 46.88038,
+        "prompt_eval_count": 10536,
+        "eval_count": 3110,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 16.0385,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 9,
+      "condition": "history_chars_2048",
+      "condition_order_position": 1,
+      "selected_version": 3,
+      "selected_digest": "dcc97966b0ca9b28",
+      "calibration_score": 43.0659,
+      "audit_score": 41.3262,
+      "audit_report_digest": "d7cc731505cbc1ed",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "333a011cbbc384e8",
+        "calibration": "8f6cf5dd652aa286",
+        "audit": "a8e9300f5da0d879"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.54705,
+        "prompt_eval_count": 12223,
+        "eval_count": 3099,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 14.2114,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 9,
+      "condition": "history_chars_8192",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 28.8545,
+      "audit_score": 30.7289,
+      "audit_report_digest": "e49a66532e509bb5",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "333a011cbbc384e8",
+        "calibration": "8f6cf5dd652aa286",
+        "audit": "a8e9300f5da0d879"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.679909,
+        "prompt_eval_count": 16278,
+        "eval_count": 3101,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4269,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 10,
+      "condition": "history_chars_0",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 32.4813,
+      "audit_score": 30.3153,
+      "audit_report_digest": "111e3edebb9bd51d",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8aa5af16ccf897da",
+        "calibration": "e61fff3640fa354b",
+        "audit": "3c0d9b0d86de2654"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 43.309014,
+        "prompt_eval_count": 9768,
+        "eval_count": 2960,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 10,
+      "condition": "history_chars_512",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "426501240152d460",
+      "calibration_score": 35.3683,
+      "audit_score": 28.747,
+      "audit_report_digest": "963498e65d54fc94",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8aa5af16ccf897da",
+        "calibration": "e61fff3640fa354b",
+        "audit": "3c0d9b0d86de2654"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 40.417456,
+        "prompt_eval_count": 11633,
+        "eval_count": 2660,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.887,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 10,
+      "condition": "history_chars_2048",
+      "condition_order_position": 0,
+      "selected_version": 4,
+      "selected_digest": "2e54018ee15688e3",
+      "calibration_score": 39.5746,
+      "audit_score": 42.4628,
+      "audit_report_digest": "30c94f67a184616f",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8aa5af16ccf897da",
+        "calibration": "e61fff3640fa354b",
+        "audit": "3c0d9b0d86de2654"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 54.273408,
+        "prompt_eval_count": 13663,
+        "eval_count": 3532,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 2,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.5,
+        "realized_calibration_gain": 7.0933,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 10,
+      "condition": "history_chars_8192",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 32.4813,
+      "audit_score": 30.3153,
+      "audit_report_digest": "111e3edebb9bd51d",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "8aa5af16ccf897da",
+        "calibration": "e61fff3640fa354b",
+        "audit": "3c0d9b0d86de2654"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 66.857898,
+        "prompt_eval_count": 16247,
+        "eval_count": 4378,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4813,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 11,
+      "condition": "history_chars_0",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8777,
+      "audit_score": 30.1858,
+      "audit_report_digest": "2c17e25072dfb239",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "48737e30e199c7a3",
+        "calibration": "320915c80f6bb5dc",
+        "audit": "d498c61a666afa91"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.574224,
+        "prompt_eval_count": 9788,
+        "eval_count": 3374,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 11,
+      "condition": "history_chars_512",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8777,
+      "audit_score": 30.1858,
+      "audit_report_digest": "2c17e25072dfb239",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "48737e30e199c7a3",
+        "calibration": "320915c80f6bb5dc",
+        "audit": "d498c61a666afa91"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 42.053697,
+        "prompt_eval_count": 10545,
+        "eval_count": 2805,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 11,
+      "condition": "history_chars_2048",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8777,
+      "audit_score": 30.1858,
+      "audit_report_digest": "2c17e25072dfb239",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "48737e30e199c7a3",
+        "calibration": "320915c80f6bb5dc",
+        "audit": "d498c61a666afa91"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.443868,
+        "prompt_eval_count": 11911,
+        "eval_count": 3281,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 11,
+      "condition": "history_chars_8192",
+      "condition_order_position": 0,
+      "selected_version": 3,
+      "selected_digest": "f6b73738c83c58f6",
+      "calibration_score": 34.5073,
+      "audit_score": 35.3636,
+      "audit_report_digest": "bff76ef707d4ff62",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "48737e30e199c7a3",
+        "calibration": "320915c80f6bb5dc",
+        "audit": "d498c61a666afa91"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.05103,
+        "prompt_eval_count": 16063,
+        "eval_count": 2714,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.6296,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4809,
+          6505,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 12,
+      "condition": "history_chars_0",
+      "condition_order_position": 1,
+      "selected_version": 1,
+      "selected_digest": "c489e1ea47809cb2",
+      "calibration_score": 32.5005,
+      "audit_score": 28.2088,
+      "audit_report_digest": "797ea13df29efd41",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "b5ed4b1905901348",
+        "calibration": "749b58323b598fc6",
+        "audit": "4a8055e90b56ed3d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 68.764749,
+        "prompt_eval_count": 10893,
+        "eval_count": 4638,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.7366,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 12,
+      "condition": "history_chars_512",
+      "condition_order_position": 0,
+      "selected_version": 3,
+      "selected_digest": "d339e291bcd2c586",
+      "calibration_score": 32.5005,
+      "audit_score": 28.2088,
+      "audit_report_digest": "797ea13df29efd41",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "b5ed4b1905901348",
+        "calibration": "749b58323b598fc6",
+        "audit": "4a8055e90b56ed3d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 51.565145,
+        "prompt_eval_count": 10801,
+        "eval_count": 3366,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.7366,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 12,
+      "condition": "history_chars_2048",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "8faeb57d1eea06ce",
+      "calibration_score": 32.5005,
+      "audit_score": 28.2088,
+      "audit_report_digest": "797ea13df29efd41",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "b5ed4b1905901348",
+        "calibration": "749b58323b598fc6",
+        "audit": "4a8055e90b56ed3d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 60.178407,
+        "prompt_eval_count": 13054,
+        "eval_count": 4014,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.7366,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 12,
+      "condition": "history_chars_8192",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.7639,
+      "audit_score": 30.7023,
+      "audit_report_digest": "e01727343fa58ea2",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "b5ed4b1905901348",
+        "calibration": "749b58323b598fc6",
+        "audit": "4a8055e90b56ed3d"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 52.175576,
+        "prompt_eval_count": 16108,
+        "eval_count": 3337,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4593,
+          7264,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 13,
+      "condition": "history_chars_0",
+      "condition_order_position": 0,
+      "selected_version": 1,
+      "selected_digest": "6a18641f8f715ac3",
+      "calibration_score": 32.8154,
+      "audit_score": 32.2194,
+      "audit_report_digest": "0b3677928daf4240",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9fef99d383e18c91",
+        "calibration": "c26e852a13f77996",
+        "audit": "7a83cf8ae63cf7be"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.19742,
+        "prompt_eval_count": 10899,
+        "eval_count": 3265,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.8644,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 13,
+      "condition": "history_chars_512",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.951,
+      "audit_score": 31.0616,
+      "audit_report_digest": "01664c1268e9e6cf",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9fef99d383e18c91",
+        "calibration": "c26e852a13f77996",
+        "audit": "7a83cf8ae63cf7be"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.862559,
+        "prompt_eval_count": 10526,
+        "eval_count": 3241,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 13,
+      "condition": "history_chars_2048",
+      "condition_order_position": 1,
+      "selected_version": 4,
+      "selected_digest": "3cfc1be4e6fb8ec6",
+      "calibration_score": 31.2812,
+      "audit_score": 31.5319,
+      "audit_report_digest": "c0df9eb72c019aab",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9fef99d383e18c91",
+        "calibration": "c26e852a13f77996",
+        "audit": "7a83cf8ae63cf7be"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 46.827425,
+        "prompt_eval_count": 11861,
+        "eval_count": 3124,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.3302,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 13,
+      "condition": "history_chars_8192",
+      "condition_order_position": 2,
+      "selected_version": 2,
+      "selected_digest": "a498e0d39119d337",
+      "calibration_score": 31.2812,
+      "audit_score": 31.5319,
+      "audit_report_digest": "c0df9eb72c019aab",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9fef99d383e18c91",
+        "calibration": "c26e852a13f77996",
+        "audit": "7a83cf8ae63cf7be"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 46.438164,
+        "prompt_eval_count": 17997,
+        "eval_count": 2846,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.3302,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          6495,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 14,
+      "condition": "history_chars_0",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "392e4472e57c6ed0",
+      "calibration_score": 31.4517,
+      "audit_score": 31.7156,
+      "audit_report_digest": "a601a468477d6138",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "4fa5e93e3a55bc24",
+        "calibration": "869afcc06a9c4de1",
+        "audit": "bb83fe6610e78bab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 47.020373,
+        "prompt_eval_count": 10685,
+        "eval_count": 3187,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.5396,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 14,
+      "condition": "history_chars_512",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.9121,
+      "audit_score": 30.363,
+      "audit_report_digest": "c3dbec49963385b6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "4fa5e93e3a55bc24",
+        "calibration": "869afcc06a9c4de1",
+        "audit": "bb83fe6610e78bab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 43.92695,
+        "prompt_eval_count": 10519,
+        "eval_count": 2917,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 14,
+      "condition": "history_chars_2048",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.9121,
+      "audit_score": 30.363,
+      "audit_report_digest": "c3dbec49963385b6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "4fa5e93e3a55bc24",
+        "calibration": "869afcc06a9c4de1",
+        "audit": "bb83fe6610e78bab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.386296,
+        "prompt_eval_count": 11816,
+        "eval_count": 2910,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 0,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 14,
+      "condition": "history_chars_8192",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 30.9121,
+      "audit_score": 30.363,
+      "audit_report_digest": "c3dbec49963385b6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "4fa5e93e3a55bc24",
+        "calibration": "869afcc06a9c4de1",
+        "audit": "bb83fe6610e78bab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 43.448975,
+        "prompt_eval_count": 16224,
+        "eval_count": 2790,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4250,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 15,
+      "condition": "history_chars_0",
+      "condition_order_position": 2,
+      "selected_version": 4,
+      "selected_digest": "59269de05dee54a4",
+      "calibration_score": 30.647,
+      "audit_score": 25.5402,
+      "audit_report_digest": "64a8fd1825a98a6b",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "a132ebc212b07cb1",
+        "calibration": "8c0b0faf41a3e1c1",
+        "audit": "4913f90fb9476238"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.452097,
+        "prompt_eval_count": 9752,
+        "eval_count": 3052,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.651,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 15,
+      "condition": "history_chars_512",
+      "condition_order_position": 1,
+      "selected_version": 1,
+      "selected_digest": "c92ac61a51d94196",
+      "calibration_score": 32.9637,
+      "audit_score": 28.1043,
+      "audit_report_digest": "164314f6e7c74abf",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "a132ebc212b07cb1",
+        "calibration": "8c0b0faf41a3e1c1",
+        "audit": "4913f90fb9476238"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 54.400138,
+        "prompt_eval_count": 11220,
+        "eval_count": 3631,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.9677,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 15,
+      "condition": "history_chars_2048",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "9cb1969c1494a12c",
+      "calibration_score": 30.647,
+      "audit_score": 25.5402,
+      "audit_report_digest": "64a8fd1825a98a6b",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "a132ebc212b07cb1",
+        "calibration": "8c0b0faf41a3e1c1",
+        "audit": "4913f90fb9476238"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 52.168516,
+        "prompt_eval_count": 12456,
+        "eval_count": 3517,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.651,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 15,
+      "condition": "history_chars_8192",
+      "condition_order_position": 0,
+      "selected_version": 4,
+      "selected_digest": "8cc1629996f47d1e",
+      "calibration_score": 32.9637,
+      "audit_score": 28.1043,
+      "audit_report_digest": "164314f6e7c74abf",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "a132ebc212b07cb1",
+        "calibration": "8c0b0faf41a3e1c1",
+        "audit": "4913f90fb9476238"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 63.838634,
+        "prompt_eval_count": 16650,
+        "eval_count": 4010,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 2,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.5,
+        "realized_calibration_gain": 2.9677,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          2886,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 16,
+      "condition": "history_chars_0",
+      "condition_order_position": 1,
+      "selected_version": 1,
+      "selected_digest": "000f83f578f768c0",
+      "calibration_score": 35.4157,
+      "audit_score": 34.5049,
+      "audit_report_digest": "8cfde2f469aad4e6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6567434cb1ede468",
+        "calibration": "f2a74fae2f5401a5",
+        "audit": "13b0bdc7b79b12ec"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 42.835822,
+        "prompt_eval_count": 10591,
+        "eval_count": 2868,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.6209,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 16,
+      "condition": "history_chars_512",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 33.7948,
+      "audit_score": 31.0147,
+      "audit_report_digest": "1f40e0f01ccd3c4c",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6567434cb1ede468",
+        "calibration": "f2a74fae2f5401a5",
+        "audit": "13b0bdc7b79b12ec"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 43.625236,
+        "prompt_eval_count": 10543,
+        "eval_count": 2911,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 16,
+      "condition": "history_chars_2048",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "7c349c13a36d6b7d",
+      "calibration_score": 35.4157,
+      "audit_score": 34.5049,
+      "audit_report_digest": "8cfde2f469aad4e6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6567434cb1ede468",
+        "calibration": "f2a74fae2f5401a5",
+        "audit": "13b0bdc7b79b12ec"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.623441,
+        "prompt_eval_count": 12680,
+        "eval_count": 2906,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.6209,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 16,
+      "condition": "history_chars_8192",
+      "condition_order_position": 3,
+      "selected_version": 1,
+      "selected_digest": "f4563bbae33fc6cb",
+      "calibration_score": 36.6912,
+      "audit_score": 36.7975,
+      "audit_report_digest": "3ba178e8bb50a92c",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "6567434cb1ede468",
+        "calibration": "f2a74fae2f5401a5",
+        "audit": "13b0bdc7b79b12ec"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.564197,
+        "prompt_eval_count": 16687,
+        "eval_count": 2779,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.8964,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          2870,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 17,
+      "condition": "history_chars_0",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 29.5963,
+      "audit_score": 31.0196,
+      "audit_report_digest": "4a5f922ce624a921",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9d0a8c85af38aa7a",
+        "calibration": "56bf83d3dd562b12",
+        "audit": "7df8bd061ed844ab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.911862,
+        "prompt_eval_count": 9752,
+        "eval_count": 3058,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 17,
+      "condition": "history_chars_512",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 29.5963,
+      "audit_score": 31.0196,
+      "audit_report_digest": "4a5f922ce624a921",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9d0a8c85af38aa7a",
+        "calibration": "56bf83d3dd562b12",
+        "audit": "7df8bd061ed844ab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 44.852964,
+        "prompt_eval_count": 10522,
+        "eval_count": 3024,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 17,
+      "condition": "history_chars_2048",
+      "condition_order_position": 1,
+      "selected_version": 1,
+      "selected_digest": "41dc97b22174d675",
+      "calibration_score": 30.9952,
+      "audit_score": 29.2554,
+      "audit_report_digest": "6d7d1176eedbdd1b",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9d0a8c85af38aa7a",
+        "calibration": "56bf83d3dd562b12",
+        "audit": "7df8bd061ed844ab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 61.905849,
+        "prompt_eval_count": 12763,
+        "eval_count": 4186,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 3,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.75,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 1.3989,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 17,
+      "condition": "history_chars_8192",
+      "condition_order_position": 2,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 29.5963,
+      "audit_score": 31.0196,
+      "audit_report_digest": "4a5f922ce624a921",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "9d0a8c85af38aa7a",
+        "calibration": "56bf83d3dd562b12",
+        "audit": "7df8bd061ed844ab"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 50.179777,
+        "prompt_eval_count": 16299,
+        "eval_count": 3203,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 2,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4801,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 18,
+      "condition": "history_chars_0",
+      "condition_order_position": 3,
+      "selected_version": 2,
+      "selected_digest": "9e956f6ae1c7fc32",
+      "calibration_score": 32.2324,
+      "audit_score": 29.9796,
+      "audit_report_digest": "9c8b1d4aaffe9bd2",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "74dc3159950d8c55",
+        "calibration": "3c88a0df406d58dd",
+        "audit": "fac81f786cc24302"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 58.47551,
+        "prompt_eval_count": 10594,
+        "eval_count": 3906,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 2,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 0.4446,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 18,
+      "condition": "history_chars_512",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "65963d6b4de290bf",
+      "calibration_score": 33.9211,
+      "audit_score": 29.7678,
+      "audit_report_digest": "45ed3bca76c78fad",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "74dc3159950d8c55",
+        "calibration": "3c88a0df406d58dd",
+        "audit": "fac81f786cc24302"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 48.391451,
+        "prompt_eval_count": 11667,
+        "eval_count": 3185,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 2.1333,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 18,
+      "condition": "history_chars_2048",
+      "condition_order_position": 0,
+      "selected_version": 1,
+      "selected_digest": "cbf52384d2c2a961",
+      "calibration_score": 35.5274,
+      "audit_score": 32.5326,
+      "audit_report_digest": "ac0e4f17500d7c18",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "74dc3159950d8c55",
+        "calibration": "3c88a0df406d58dd",
+        "audit": "fac81f786cc24302"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.33277,
+        "prompt_eval_count": 12686,
+        "eval_count": 2941,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 3.7396,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 18,
+      "condition": "history_chars_8192",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.7878,
+      "audit_score": 30.8135,
+      "audit_report_digest": "bb107c2981ef8ea6",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "74dc3159950d8c55",
+        "calibration": "3c88a0df406d58dd",
+        "audit": "fac81f786cc24302"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 42.043698,
+        "prompt_eval_count": 16456,
+        "eval_count": 2673,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          4702,
+          8192,
+          8192
+        ]
+      }
+    },
+    {
+      "replicate": 19,
+      "condition": "history_chars_0",
+      "condition_order_position": 2,
+      "selected_version": 1,
+      "selected_digest": "90c251a91194ae82",
+      "calibration_score": 38.1927,
+      "audit_score": 38.9259,
+      "audit_report_digest": "053c45949825fd41",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c66f3caa373b35ad",
+        "calibration": "55c81f43220a4c04",
+        "audit": "5aa57edd06476eb1"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 56.463508,
+        "prompt_eval_count": 11224,
+        "eval_count": 3851,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 3,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 1,
+        "accepted_candidates": 1,
+        "strict_valid_rate": 0.25,
+        "accept_rate": 0.25,
+        "realized_calibration_gain": 6.3915,
+        "assigned_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual_history_characters": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "replicate": 19,
+      "condition": "history_chars_512",
+      "condition_order_position": 1,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8012,
+      "audit_score": 30.7841,
+      "audit_report_digest": "2a1593e4092c6ccc",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c66f3caa373b35ad",
+        "calibration": "55c81f43220a4c04",
+        "audit": "5aa57edd06476eb1"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 45.156113,
+        "prompt_eval_count": 10548,
+        "eval_count": 3039,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 0,
+        "policy_runtime_failures": 0,
+        "strict_valid_candidates": 4,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 1.0,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "actual_history_characters": [
+          0,
+          512,
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "replicate": 19,
+      "condition": "history_chars_2048",
+      "condition_order_position": 3,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8012,
+      "audit_score": 30.7841,
+      "audit_report_digest": "2a1593e4092c6ccc",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c66f3caa373b35ad",
+        "calibration": "55c81f43220a4c04",
+        "audit": "5aa57edd06476eb1"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 49.764055,
+        "prompt_eval_count": 11833,
+        "eval_count": 3340,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_history_characters": [
+          0,
+          2048,
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "replicate": 19,
+      "condition": "history_chars_8192",
+      "condition_order_position": 0,
+      "selected_version": 0,
+      "selected_digest": "71b1e69bfa10e9a8",
+      "calibration_score": 31.8012,
+      "audit_score": 30.7841,
+      "audit_report_digest": "2a1593e4092c6ccc",
+      "artifact_error": null,
+      "suite_digests": {
+        "public": "c66f3caa373b35ad",
+        "calibration": "55c81f43220a4c04",
+        "audit": "5aa57edd06476eb1"
+      },
+      "budget": {
+        "author_calls": 4,
+        "public_evaluations": 5,
+        "calibration_evaluations": 5,
+        "audit_evaluations": 1
+      },
+      "author_usage": {
+        "author_wall_time_seconds": 47.445342,
+        "prompt_eval_count": 15319,
+        "eval_count": 3019,
+        "provider_http_attempts": 4
+      },
+      "candidate_pipeline": {
+        "attempts": 4,
+        "author_contract_failures": 1,
+        "policy_runtime_failures": 1,
+        "strict_valid_candidates": 2,
+        "accepted_candidates": 0,
+        "strict_valid_rate": 0.5,
+        "accept_rate": 0.0,
+        "realized_calibration_gain": 0.0,
+        "assigned_history_characters": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "actual_history_characters": [
+          0,
+          2797,
+          7432,
+          8192
+        ]
+      }
+    }
+  ]
+}

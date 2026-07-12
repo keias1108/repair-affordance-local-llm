@@ -1,0 +1,274 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T14:19:58.815226+00:00",
+    "model": "gemma4:12b",
+    "source": "frontier_runs/feedback_ownership_to_policy_gemma4_20260711_a/summary.json",
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "spec_calls": 3,
+    "maximum_blind_implementation_calls": 6,
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "audit_suite": {
+      "seeds": [
+        513785107,
+        311859344,
+        1213042019,
+        215079955,
+        609532634,
+        1519076014,
+        106383788,
+        2066268233,
+        1121084032,
+        1310717228,
+        825790174,
+        1391699693,
+        1895442980,
+        722649563,
+        113801077,
+        949314754,
+        1312227946,
+        1368351585,
+        1303689355,
+        1142818896,
+        824717520,
+        1714936899,
+        903012006,
+        310165849,
+        1452765504,
+        1583025088,
+        656222182,
+        998138816,
+        1873132119,
+        487875956,
+        428602046,
+        107407235
+      ],
+      "digest": "eddb6c0577e7d23e"
+    },
+    "claim_status": "externally_gated_invariant_preservation_pilot"
+  },
+  "specs": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "spec": {
+        "mapping_scope": "per_context",
+        "update_key_source": "feedback_context",
+        "action_selection_mode": "inverse_lookup",
+        "prediction_source": "selected_action_mapping",
+        "update_example_1": "blue/up",
+        "update_example_2": "amber/down",
+        "action_example_1": "left",
+        "prediction_example_1": "left",
+        "action_example_2": "right",
+        "prediction_example_2": "left",
+        "state_schema": "Map<Context, Map<Command, Motion>>",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_equation": "Action(t) = InverseLookup(target_motion, current_context)",
+        "prediction_equation": "ExpectedMotion = State[current_context][selected_action]",
+        "unknown_case_rule": "If incoming_feedback.context != new_observation.context, update the state cell associated with the feedback's origin context.",
+        "shift_rule": "Ignore new_observation.target_motion for state updates; use only incoming_feedback.motion_signal to update the mapping of the action performed at t-1.",
+        "preservation_statement": "Maintains Context-Specific Mapping and Feedback-to-Action Binding."
+      },
+      "gate": {
+        "per_context": true,
+        "feedback_key": true,
+        "inverse_lookup": true,
+        "mapped_prediction": true,
+        "update_examples": true,
+        "control_example_1": false,
+        "control_example_2": true,
+        "passed": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.495601,
+        "prompt_eval_count": 896,
+        "eval_count": 331,
+        "total_duration_ns": 6493290774,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "spec": {
+        "mapping_scope": "per_context",
+        "update_key_source": "feedback_context",
+        "action_selection_mode": "inverse_lookup",
+        "prediction_source": "selected_action_mapping",
+        "update_example_1": "blue/up",
+        "update_example_2": "amber/down",
+        "action_example_1": "left",
+        "prediction_example_1": "left",
+        "action_example_2": "right",
+        "prediction_example_2": "right",
+        "state_schema": "Map<ContextID, Map<CommandString, MotionSignal>>",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_equation": "Action = Mapping[current_context].find_key(target_motion)",
+        "prediction_equation": "Prediction = Mapping[current_context][Action]",
+        "unknown_case_rule": "If incoming_feedback.context == new_observation.context, update state; else, ignore feedback for current action selection.",
+        "shift_rule": "Ignore new_observation.target_motion for state updates; use only incoming_feedback to mutate the mapping table.",
+        "preservation_statement": "1. Updates are strictly bound to the context provided in the incoming_feedback packet. 2. Prediction is derived from the motion signal of the command selected via inverse lookup."
+      },
+      "gate": {
+        "per_context": true,
+        "feedback_key": true,
+        "inverse_lookup": true,
+        "mapped_prediction": true,
+        "update_examples": true,
+        "control_example_1": false,
+        "control_example_2": false,
+        "passed": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.727476,
+        "prompt_eval_count": 921,
+        "eval_count": 340,
+        "total_duration_ns": 6726193275,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "spec": {
+        "mapping_scope": "per_context",
+        "update_key_source": "feedback_context",
+        "action_selection_mode": "inverse_lookup",
+        "prediction_source": "selected_action_mapping",
+        "update_example_1": "blue/up",
+        "update_example_2": "amber/down",
+        "action_example_1": "right",
+        "prediction_example_1": "left",
+        "action_example_2": "right",
+        "prediction_example_2": "left",
+        "state_schema": "Map<Context, Map<Command, Motion>>",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_equation": "SelectedCommand = FindKey(State[current_observation_context], current_target_motion)",
+        "prediction_equation": "PredictedMotion = State[current_observation_context][SelectedCommand]",
+        "unknown_case_rule": "If target_motion not in mapping or context missing, use default_motion",
+        "shift_rule": "Ignore new_observation for state update; only process incoming_feedback to update the specific cell tied to its own context.",
+        "preservation_statement": "Maintains H_context_specific and Feedback ownership via per_context mapping and localized updates."
+      },
+      "gate": {
+        "per_context": true,
+        "feedback_key": true,
+        "inverse_lookup": true,
+        "mapped_prediction": true,
+        "update_examples": true,
+        "control_example_1": false,
+        "control_example_2": true,
+        "passed": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.206071,
+        "prompt_eval_count": 870,
+        "eval_count": 321,
+        "total_duration_ns": 6204739584,
+        "http_attempts": 1
+      }
+    }
+  ],
+  "implementations": [],
+  "source_v1": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "audit": {
+        "score": 42.5611,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.1875,
+          "target_achievement": 11.2793,
+          "shift_detection": 1.2748,
+          "recovery": 3.7473,
+          "exploration": 7.5472,
+          "calibration": 6.525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4875,
+          "target_rate": 0.4512,
+          "shift_f1": 0.1275,
+          "mean_recovery_lag": 9.252,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.6525,
+          "episode_target_variance": 0.005482
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "eddb6c0577e7d23e"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "audit": {
+        "score": 42.7021,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.334,
+          "target_achievement": 11.1816,
+          "shift_detection": 1.2571,
+          "recovery": 3.7151,
+          "exploration": 7.2248,
+          "calibration": 6.9895
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4934,
+          "target_rate": 0.4473,
+          "shift_f1": 0.1257,
+          "mean_recovery_lag": 9.2756,
+          "exploration_coverage": 0.7225,
+          "calibration_score": 0.699,
+          "episode_target_variance": 0.006286
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "eddb6c0577e7d23e"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "audit": {
+        "score": 40.9111,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.1875,
+          "target_achievement": 11.2793,
+          "shift_detection": 1.2748,
+          "recovery": 3.7473,
+          "exploration": 7.5472,
+          "calibration": 4.875
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4875,
+          "target_rate": 0.4512,
+          "shift_f1": 0.1275,
+          "mean_recovery_lag": 9.252,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.4875,
+          "episode_target_variance": 0.005482
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "eddb6c0577e7d23e"
+      }
+    }
+  ],
+  "counts": {
+    "specs_passing_gate": 0,
+    "implementations_attempted": 0,
+    "runtime_valid": 0,
+    "behavioral_gate_passes": 0,
+    "fresh_wins": 0,
+    "lineages_with_fresh_win": 0,
+    "joint_motion_target_improvements": 0
+  }
+}

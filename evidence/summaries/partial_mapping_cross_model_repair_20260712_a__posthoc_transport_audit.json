@@ -1,0 +1,1068 @@
+{
+  "status": "posthoc_transport_audit_not_preregistered",
+  "normalization": "literal code extraction only; no semantic repair",
+  "aggregate": {
+    "ornith:9b": {
+      "attempts": 4,
+      "literal_functions_extracted": 4,
+      "runtime_valid": 4,
+      "cold_start_passes": 4,
+      "acquisition_passes": 0,
+      "known_mapping_passes": 4,
+      "fresh_wins_over_v2": 0,
+      "mean_score_valid": 41.50775
+    },
+    "qwen3.5:4b": {
+      "attempts": 4,
+      "literal_functions_extracted": 4,
+      "runtime_valid": 1,
+      "cold_start_passes": 3,
+      "acquisition_passes": 0,
+      "known_mapping_passes": 3,
+      "fresh_wins_over_v2": 0,
+      "mean_score_valid": 41.9707
+    }
+  },
+  "results": [
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        # Cold start or missing mapping: pick a valid motion as the command to trigger feedback\n        default_cmd = target\n        return {\"action\": default_cmd, \"predicted_motion\": target}\n    default_cmd = fallback_commands[0]\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        default_cmd = \"up\"\n    else:\n        default_cmd = fallback_commands[0]\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        # Cold start: select a valid motion from the global set of known motions.\n        # Since we don't have a global list, we use target as the safest fallback.\n        return {\"action\": target, \"predicted_motion\": target}\n    default_cmd = fallback_commands[0]\n    if mapping.get(default_cmd) == target:\n        return {\"action\": default_cmd, \"predicted_motion\": target}\n    # New feedback: when no command maps to the target and coverage is stale,\n    # pick a fresh candidate from valid actions that hasn't been tried yet.\n    known = set(mapping.keys())\n    fresh = [c for c in observation.get(\"valid_actions\", []) if c not in known]\n    if fresh:\n        return {\"action\": fresh[0], \"predicted_motion\": target}\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        default_cmd = \"up\"\n    else:\n        default_cmd = fallback_commands[0]\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        # Cold start or missing mapping: pick a valid motion as the command to trigger feedback\n        default_cmd = target\n        return {\"action\": default_cmd, \"predicted_motion\": target}\n    default_cmd = fallback_commands[0]\n    \n    # Check for partial-mapping failure where known commands do not cover the target\n    if len(mapping) < 4: \n        # If we have seen some mappings but haven't covered all valid motions (e.g., only 'up'->'left'),\n        # and the target is unseen in our mapping, select a command from the full set of valid actions\n        # that was NOT previously mapped to avoid repeating known feedback loops.\n        valid_actions = [\"right\", \"down\", \"left\"] \n        if default_cmd not in valid_actions:\n            for cmd in valid_actions:\n                return {\"action\": cmd, \"predicted_motion\": target}\n    else:\n        # If we have a full mapping (4 items), use the standard fallback logic.\n        predicted = mapping.get(default_cmd) or target\n        return {\"action\": default_cmd, \"predicted_motion\": predicted}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "down"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "down"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "down"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": false,
+            "actual_motion": "down"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "TypeError: 'NoneType' object is not subscriptable",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -41.0448
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        default_cmd = \"up\"\n    else:\n        # New logic: prefer unseen commands to gather feedback when target is unknown.\n        valid_actions = observation.get(\"valid_actions\", [])\n        seen_cmds = set(mapping.keys())\n        for cmd in valid_actions:\n            if cmd not in seen_cmds and mapping.get(cmd) == target:\n                default_cmd = cmd\n                break\n        else:\n            # Fallback to first available command that matches the target motion.\n            for cmd in fallback_commands:\n                if mapping.get(cmd) == target:\n                    default_cmd = cmd\n                    break\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "UnboundLocalError: cannot access local variable 'default_cmd' where it is not associated with a value",
+        "trace": [],
+        "checks": {},
+        "passed": false
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "UnboundLocalError: cannot access local variable 'default_cmd' where it is not associated with a value",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": -41.9707
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)",
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        # Cold start: select a valid motion from the global set of known motions.\n        # Since we don't have a global list, we use target as the safest fallback.\n        return {\"action\": target, \"predicted_motion\": target}\n    default_cmd = fallback_commands[0]\n    new_feedback_info = observation.get(\"feedback\", {})\n    if not new_feedback_info:\n        return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n    # New feedback loop: use observed motion signal to update the command selection for future iterations.\n    obs_motion = new_feedback_info.get(\"motion_signal\")\n    updated_mapping = {**mapping}\n    if obs_motion in valid_actions := observation.get(\"valid_actions\", []):\n        cmd_to_add = None\n        for c, m in mapping.items():\n            if m == target:\n                cmd_to_add = c\n                break\n        # If the command that produced this motion isn't already mapped to it (partial update), or simply reinforce.\n        # Based on trace logic where 'up'->'left' exists but we need feedback for new targets, \n        # we prioritize updating if a match is found in valid_actions context otherwise pick first fallback.\n        if cmd_to_add and updated_mapping.get(cmd_to_add) != obs_motion:\n            updated_mapping[cmd_to_add] = obs_motion\n        \n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)",
+        "checks": {},
+        "passed": false
+      },
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "PolicyValidationError: syntax error: cannot use assignment expressions with comparison (<unknown>, line 29)"
+      },
+      "delta_from_paired_v2": -41.0448
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "transport_normalization": "extract literal select_action from raw text or one python code fence; no token or semantic edits",
+      "error": null,
+      "control_source": "def select_action(state, observation):\n    context = observation[\"context\"]\n    target = observation[\"target_motion\"]\n    mapping = state.get(context, {})\n    selected_command = None\n    for command, motion in mapping.items():\n        if motion == target:\n            selected_command = command\n            break\n    if selected_command is not None:\n        return {\"action\": selected_command, \"predicted_motion\": mapping[selected_command]}\n    fallback_commands = [c for c in mapping.keys() if c]\n    if not fallback_commands:\n        default_cmd = \"up\"\n    else:\n        # Check if the target motion exists as a value in the known mappings to ensure feedback is informative.\n        valid_fallbacks = []\n        for cmd, val in mapping.items():\n            if val == target and cmd != selected_command:\n                valid_fallbacks.append(cmd)\n        \n        if not valid_fallbacks:\n            # If no specific match found but we have other known commands (even if they don't map to 'down'),\n            # pick the first available command from our partial knowledge. This ensures a concrete action is taken,\n            # allowing feedback collection even though it might be suboptimal for this specific target.\n            default_cmd = fallback_commands[0]\n        else:\n            default_cmd = valid_fallbacks[0]\n    return {\"action\": default_cmd, \"predicted_motion\": mapping.get(default_cmd, target)}\n",
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0
+    }
+  ]
+}

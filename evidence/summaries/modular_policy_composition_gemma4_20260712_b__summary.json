@@ -1,0 +1,1640 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T18:30:50.343350+00:00",
+    "model": "gemma4:12b",
+    "conditions": [
+      "monolithic",
+      "protected_control",
+      "independent_modules"
+    ],
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "monolithic_calls": 6,
+    "update_module_calls": 6,
+    "control_module_calls": 6,
+    "audit_suite": {
+      "seeds": [
+        2086979791,
+        672986108,
+        1202201635,
+        1207670513,
+        356165158,
+        1801332428,
+        430611899,
+        149937116,
+        1943781135,
+        2063040607,
+        1262274226,
+        1291588812,
+        1615806185,
+        849548026,
+        1871120676,
+        405848507,
+        951650765,
+        135075629,
+        240668440,
+        461284957,
+        1494325225,
+        1164883202,
+        788971316,
+        1234973747,
+        1974758325,
+        1898180750,
+        1003694356,
+        422560304,
+        2070728069,
+        1948027610,
+        1919005561,
+        1569018810
+      ],
+      "digest": "ac2427e2b7063bc4"
+    },
+    "protected_provenance": [
+      "PROTECTED_CONTROL",
+      "PROTECTED_UPDATE",
+      "WRAPPER"
+    ],
+    "claim_status": "external_modular_preservation_comparison"
+  },
+  "aggregate": {
+    "monolithic": {
+      "attempts": 6,
+      "runtime_valid": 5,
+      "update_gate_passes": 5,
+      "behavioral_gate_passes": 5,
+      "fresh_wins": 5,
+      "lineages_with_fresh_win": 3,
+      "mean_fresh_score_valid": 54.0424,
+      "mean_target_rate_valid": 0.5715,
+      "joint_motion_target_improvements": 5
+    },
+    "protected_control": {
+      "attempts": 6,
+      "runtime_valid": 6,
+      "update_gate_passes": 6,
+      "behavioral_gate_passes": 6,
+      "fresh_wins": 6,
+      "lineages_with_fresh_win": 3,
+      "mean_fresh_score_valid": 55.07829999999999,
+      "mean_target_rate_valid": 0.6133,
+      "joint_motion_target_improvements": 6
+    },
+    "independent_modules": {
+      "attempts": 6,
+      "runtime_valid": 0,
+      "update_gate_passes": 6,
+      "behavioral_gate_passes": 0,
+      "fresh_wins": 0,
+      "lineages_with_fresh_win": 0,
+      "mean_fresh_score_valid": null,
+      "mean_target_rate_valid": null,
+      "joint_motion_target_improvements": 0
+    }
+  },
+  "results": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 1,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.249412,
+        "prompt_eval_count": 1010,
+        "eval_count": 787,
+        "total_duration_ns": 12248241803,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "b18c1defcb62bccd",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 54.0424,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.2676,
+          "target_achievement": 14.2871,
+          "shift_detection": 0.0,
+          "recovery": 5.9848,
+          "exploration": 6.7959,
+          "calibration": 7.707
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7707,
+          "target_rate": 0.5715,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6111,
+          "exploration_coverage": 0.6796,
+          "calibration_score": 0.7707,
+          "episode_target_variance": 0.00342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 11.0794,
+      "motion_accuracy_delta": 0.3004,
+      "target_rate_delta": 0.1145
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 1,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 11.908788,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 11903411073,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 12.1153,
+      "motion_accuracy_delta": 0.2684,
+      "target_rate_delta": 0.1563
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 1,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 11.908788,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 11903411073,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.822321,
+          "prompt_eval_count": 338,
+          "eval_count": 279,
+          "total_duration_ns": 4820805976,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 1330360183,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.464615,
+        "prompt_eval_count": 1010,
+        "eval_count": 823,
+        "total_duration_ns": 12463501103,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "f9d74b259cbee8e7",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 54.0424,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.2676,
+          "target_achievement": 14.2871,
+          "shift_detection": 0.0,
+          "recovery": 5.9848,
+          "exploration": 6.7959,
+          "calibration": 7.707
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7707,
+          "target_rate": 0.5715,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6111,
+          "exploration_coverage": 0.6796,
+          "calibration_score": 0.7707,
+          "episode_target_variance": 0.00342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 11.0794,
+      "motion_accuracy_delta": 0.3004,
+      "target_rate_delta": 0.1145
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 1330360183,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.526539,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2525478844,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 12.1153,
+      "motion_accuracy_delta": 0.2684,
+      "target_rate_delta": 0.1563
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 1330360183,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.526539,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2525478844,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.738718,
+          "prompt_eval_count": 338,
+          "eval_count": 289,
+          "total_duration_ns": 4737680625,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 1871618022,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.538675,
+        "prompt_eval_count": 1010,
+        "eval_count": 829,
+        "total_duration_ns": 12537575944,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "8575c5c228143f35",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 54.0424,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.2676,
+          "target_achievement": 14.2871,
+          "shift_detection": 0.0,
+          "recovery": 5.9848,
+          "exploration": 6.7959,
+          "calibration": 7.707
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7707,
+          "target_rate": 0.5715,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6111,
+          "exploration_coverage": 0.6796,
+          "calibration_score": 0.7707,
+          "episode_target_variance": 0.00342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 12.1326,
+      "motion_accuracy_delta": 0.3008,
+      "target_rate_delta": 0.1313
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 1871618022,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.544622,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2543482883,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 13.1685,
+      "motion_accuracy_delta": 0.2688,
+      "target_rate_delta": 0.1731
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 1871618022,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.544622,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2543482883,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.616122,
+          "prompt_eval_count": 338,
+          "eval_count": 280,
+          "total_duration_ns": 4615023204,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 549793940,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 13.086879,
+        "prompt_eval_count": 1010,
+        "eval_count": 871,
+        "total_duration_ns": 13085525587,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "8a63e86fd2edd344",
+      "update_gate": {
+        "valid": false,
+        "error": "NameError: name 'prediction_correct_logic_placeholder' is not defined",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "NameError: name 'prediction_correct_logic_placeholder' is not defined",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct_logic_placeholder' is not defined",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 549793940,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.514297,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2513216458,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 13.1685,
+      "motion_accuracy_delta": 0.2688,
+      "target_rate_delta": 0.1731
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 549793940,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.514297,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2513216458,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.596076,
+          "prompt_eval_count": 338,
+          "eval_count": 282,
+          "total_duration_ns": 4594883001,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 2087004428,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.381244,
+        "prompt_eval_count": 1010,
+        "eval_count": 820,
+        "total_duration_ns": 12379977904,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "6db2fdc5eb64dc51",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 54.0424,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.2676,
+          "target_achievement": 14.2871,
+          "shift_detection": 0.0,
+          "recovery": 5.9848,
+          "exploration": 6.7959,
+          "calibration": 7.707
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7707,
+          "target_rate": 0.5715,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6111,
+          "exploration_coverage": 0.6796,
+          "calibration_score": 0.7707,
+          "episode_target_variance": 0.00342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 12.7982,
+      "motion_accuracy_delta": 0.3004,
+      "target_rate_delta": 0.1145
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 2087004428,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.504427,
+          "prompt_eval_count": 300,
+          "eval_count": 118,
+          "total_duration_ns": 2503304498,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 13.8341,
+      "motion_accuracy_delta": 0.2684,
+      "target_rate_delta": 0.1563
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 2087004428,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.504427,
+          "prompt_eval_count": 300,
+          "eval_count": 118,
+          "total_duration_ns": 2503304498,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.585678,
+          "prompt_eval_count": 338,
+          "eval_count": 282,
+          "total_duration_ns": 4584445958,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 858687102,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.644036,
+        "prompt_eval_count": 1010,
+        "eval_count": 841,
+        "total_duration_ns": 12642877125,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "6db2fdc5eb64dc51",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 54.0424,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.2676,
+          "target_achievement": 14.2871,
+          "shift_detection": 0.0,
+          "recovery": 5.9848,
+          "exploration": 6.7959,
+          "calibration": 7.707
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7707,
+          "target_rate": 0.5715,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6111,
+          "exploration_coverage": 0.6796,
+          "calibration_score": 0.7707,
+          "episode_target_variance": 0.00342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 12.7982,
+      "motion_accuracy_delta": 0.3004,
+      "target_rate_delta": 0.1145
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 858687102,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.507466,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2506440111,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "98377f6a653e23c0",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 55.0783,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.4668,
+          "target_achievement": 15.332,
+          "shift_detection": 0.0,
+          "recovery": 5.6385,
+          "exploration": 7.3022,
+          "calibration": 8.3388
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7387,
+          "target_rate": 0.6133,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.8651,
+          "exploration_coverage": 0.7302,
+          "calibration_score": 0.8339,
+          "episode_target_variance": 0.002568
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": 13.8341,
+      "motion_accuracy_delta": 0.2684,
+      "target_rate_delta": 0.1563
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 858687102,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.507466,
+          "prompt_eval_count": 300,
+          "eval_count": 116,
+          "total_duration_ns": 2506440111,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.611915,
+          "prompt_eval_count": 338,
+          "eval_count": 285,
+          "total_duration_ns": 4610723625,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "e88a173ab7cfab15",
+      "update_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "PolicyValidationError: invalid action: 'idle'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "PolicyValidationError: invalid action: 'idle'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    }
+  ],
+  "source_v1": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "audit": {
+        "score": 42.963,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.7578,
+          "target_achievement": 11.4258,
+          "shift_detection": 1.2645,
+          "recovery": 4.5455,
+          "exploration": 7.5475,
+          "calibration": 6.4219
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4703,
+          "target_rate": 0.457,
+          "shift_f1": 0.1264,
+          "mean_recovery_lag": 8.6667,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.6422,
+          "episode_target_variance": 0.005751
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "audit": {
+        "score": 41.9098,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.748,
+          "target_achievement": 11.0059,
+          "shift_detection": 1.2666,
+          "recovery": 3.8745,
+          "exploration": 7.0332,
+          "calibration": 6.9816
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4699,
+          "target_rate": 0.4402,
+          "shift_f1": 0.1267,
+          "mean_recovery_lag": 9.1587,
+          "exploration_coverage": 0.7033,
+          "calibration_score": 0.6982,
+          "episode_target_variance": 0.003552
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "audit": {
+        "score": 41.2442,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.7578,
+          "target_achievement": 11.4258,
+          "shift_detection": 1.2645,
+          "recovery": 4.5455,
+          "exploration": 7.5475,
+          "calibration": 4.7031
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4703,
+          "target_rate": 0.457,
+          "shift_f1": 0.1264,
+          "mean_recovery_lag": 8.6667,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.4703,
+          "episode_target_variance": 0.005751
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    }
+  ]
+}

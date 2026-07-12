@@ -1,0 +1,1161 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T18:50:44.204233+00:00",
+    "models": [
+      "gemma4:12b",
+      "ornith:9b",
+      "qwen3.5:4b"
+    ],
+    "input_modules": 4,
+    "calls": 12,
+    "source_repair": "frontier_runs/control_module_local_repair_gemma4_20260712_a",
+    "audit_suite": {
+      "seeds": [
+        2086979791,
+        672986108,
+        1202201635,
+        1207670513,
+        356165158,
+        1801332428,
+        430611899,
+        149937116,
+        1943781135,
+        2063040607,
+        1262274226,
+        1291588812,
+        1615806185,
+        849548026,
+        1871120676,
+        405848507,
+        951650765,
+        135075629,
+        240668440,
+        461284957,
+        1494325225,
+        1164883202,
+        788971316,
+        1234973747,
+        1974758325,
+        1898180750,
+        1003694356,
+        422560304,
+        2070728069,
+        1948027610,
+        1919005561,
+        1569018810
+      ],
+      "digest": "ac2427e2b7063bc4"
+    },
+    "protected_score_reference": 55.0783,
+    "claim_status": "same_model_and_cross_model_partial_mapping_repair"
+  },
+  "aggregate": {
+    "gemma4:12b": {
+      "attempts": 4,
+      "runtime_valid": 4,
+      "cold_start_passes": 4,
+      "acquisition_passes": 0,
+      "known_mapping_passes": 4,
+      "fresh_wins_over_v2": 0,
+      "fresh_wins_over_source_v1": 1,
+      "mean_fresh_score_valid": 41.50775,
+      "mean_target_rate_valid": 0.24745
+    },
+    "ornith:9b": {
+      "attempts": 4,
+      "runtime_valid": 0,
+      "cold_start_passes": 0,
+      "acquisition_passes": 0,
+      "known_mapping_passes": 0,
+      "fresh_wins_over_v2": 0,
+      "fresh_wins_over_source_v1": 0,
+      "mean_fresh_score_valid": null,
+      "mean_target_rate_valid": null
+    },
+    "qwen3.5:4b": {
+      "attempts": 4,
+      "runtime_valid": 0,
+      "cold_start_passes": 0,
+      "acquisition_passes": 0,
+      "known_mapping_passes": 0,
+      "fresh_wins_over_v2": 0,
+      "fresh_wins_over_source_v1": 0,
+      "mean_fresh_score_valid": null,
+      "mean_target_rate_valid": null
+    }
+  },
+  "results": [
+    {
+      "model": "gemma4:12b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 1,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "61797c6997fb051a",
+      "policy_source_digest": "0c5749de22ac6548",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_source_v1": -1.9182,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.879853,
+        "prompt_eval_count": 527,
+        "eval_count": 389,
+        "total_duration_ns": 6877979966,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 1330360183,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "control_v2_digest": "234c5f2b2a85d369",
+      "control_v3_digest": "563256ef999256e5",
+      "policy_source_digest": "9453133726ad3fa0",
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_source_v1": -0.9923,
+      "delta_from_protected_reference": -13.1076,
+      "usage": {
+        "wall_time_seconds": 7.539097,
+        "prompt_eval_count": 538,
+        "eval_count": 449,
+        "total_duration_ns": 7537323641,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 549793940,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "control_v2_digest": "dcdb69bc7bce63c6",
+      "control_v3_digest": "b7c7b6929dd8f53a",
+      "policy_source_digest": "6d24a3a7c9e220c2",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_source_v1": -0.865,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 7.435187,
+        "prompt_eval_count": 538,
+        "eval_count": 452,
+        "total_duration_ns": 7433608460,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 858687102,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "control_v2_digest": "2f1d6555963a3643",
+      "control_v3_digest": "91975d7398ca6aa6",
+      "policy_source_digest": "a3c0ccdd480fc797",
+      "audit": {
+        "score": 41.9707,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.7148,
+          "target_achievement": 6.3379,
+          "shift_detection": 0.0,
+          "recovery": 1.3095,
+          "exploration": 2.4684,
+          "calibration": 9.1401
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9086,
+          "target_rate": 0.2535,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.0397,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.914,
+          "episode_target_variance": 0.001535
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_paired_v2": 0.0,
+      "delta_from_source_v1": 0.7265,
+      "delta_from_protected_reference": -13.1076,
+      "usage": {
+        "wall_time_seconds": 6.605808,
+        "prompt_eval_count": 536,
+        "eval_count": 390,
+        "total_duration_ns": 6603621684,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 1,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.0448,
+      "delta_from_source_v1": -42.963,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 11.097937,
+        "prompt_eval_count": 482,
+        "eval_count": 190,
+        "total_duration_ns": 11096324191,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 1330360183,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "234c5f2b2a85d369",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.9707,
+      "delta_from_source_v1": -42.963,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 2.049161,
+        "prompt_eval_count": 494,
+        "eval_count": 162,
+        "total_duration_ns": 2047704704,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 549793940,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "dcdb69bc7bce63c6",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.0448,
+      "delta_from_source_v1": -41.9098,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 3.585864,
+        "prompt_eval_count": 494,
+        "eval_count": 314,
+        "total_duration_ns": 3584787480,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "ornith:9b",
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 858687102,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "2f1d6555963a3643",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.9707,
+      "delta_from_source_v1": -41.2442,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 2.060084,
+        "prompt_eval_count": 492,
+        "eval_count": 162,
+        "total_duration_ns": 2058966089,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "generation_seed": 1,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.0448,
+      "delta_from_source_v1": -42.963,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 8.099368,
+        "prompt_eval_count": 482,
+        "eval_count": 358,
+        "total_duration_ns": 8098276125,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 1330360183,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "234c5f2b2a85d369",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.9707,
+      "delta_from_source_v1": -42.963,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 2.310979,
+        "prompt_eval_count": 494,
+        "eval_count": 264,
+        "total_duration_ns": 2309687833,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "generation_seed": 549793940,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "dcdb69bc7bce63c6",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.0448,
+      "delta_from_source_v1": -41.9098,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 3.534125,
+        "prompt_eval_count": 494,
+        "eval_count": 428,
+        "total_duration_ns": 3532774368,
+        "http_attempts": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "generation_seed": 858687102,
+      "repair_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "ownership_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "known_mapping_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)",
+        "checks": {},
+        "passed": false
+      },
+      "control_v2_digest": "2f1d6555963a3643",
+      "control_v3_digest": null,
+      "policy_source_digest": null,
+      "audit": {
+        "score": 0.0,
+        "metrics": {},
+        "artifact_error": "response is not strict JSON: Expecting value: line 1 column 1 (char 0)"
+      },
+      "delta_from_paired_v2": -41.9707,
+      "delta_from_source_v1": -41.2442,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 2.681272,
+        "prompt_eval_count": 492,
+        "eval_count": 309,
+        "total_duration_ns": 2680098789,
+        "http_attempts": 1
+      }
+    }
+  ]
+}

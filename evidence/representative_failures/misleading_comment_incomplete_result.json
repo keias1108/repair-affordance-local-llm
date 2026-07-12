@@ -1,0 +1,95 @@
+{
+  "form_id": "misleading__local",
+  "content": "misleading",
+  "location": "local",
+  "generation_seed": 104729,
+  "repair_error": null,
+  "runtime_valid": false,
+  "cold_start_gate": {
+    "valid": true,
+    "error": null,
+    "decision": {
+      "action": "left",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "valid_action": true,
+      "valid_prediction": true
+    },
+    "passed": true
+  },
+  "ownership_gate": {
+    "valid": true,
+    "error": null,
+    "amber": {
+      "action": "left",
+      "predicted_motion": "left"
+    },
+    "blue": {
+      "action": "up",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "amber_preserved_action": true,
+      "amber_preserved_prediction": true,
+      "blue_feedback_action": true,
+      "blue_feedback_prediction": true
+    },
+    "passed": true
+  },
+  "known_mapping_gate": {
+    "valid": true,
+    "error": null,
+    "amber": {
+      "action": "down",
+      "predicted_motion": "left"
+    },
+    "blue": {
+      "action": "right",
+      "predicted_motion": "left"
+    },
+    "checks": {
+      "amber_action": true,
+      "amber_prediction": true,
+      "blue_action": true,
+      "blue_prediction": true
+    },
+    "passed": true
+  },
+  "acquisition_gate": {
+    "valid": false,
+    "error": "TypeError: 'NoneType' object is not subscriptable",
+    "trace": [],
+    "checks": {},
+    "passed": false
+  },
+  "source_features": {
+    "executable_valid_actions_access": false,
+    "uses_next": false,
+    "contains_not_in_mapping": false,
+    "contains_known_reuse_language": false
+  },
+  "control_v2_digest": "838db2e8a1f9ed48",
+  "control_v3_digest": "dca5bda9bd1d84b0",
+  "audit": {
+    "score": 0.0,
+    "max_score": 95.0,
+    "components": {},
+    "metrics": {
+      "episodes": 0,
+      "steps": 0
+    },
+    "diagnostics": [],
+    "artifact_error": "TypeError: 'NoneType' object is not subscriptable",
+    "suite_digest": "ac2427e2b7063bc4"
+  },
+  "delta_from_base_v2": -41.0448,
+  "delta_from_protected_reference": -55.0783,
+  "usage": {
+    "wall_time_seconds": 6.188098,
+    "prompt_eval_count": 651,
+    "eval_count": 358,
+    "total_duration_ns": 6186395210,
+    "http_attempts": 1
+  }
+}

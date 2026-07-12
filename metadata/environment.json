@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "ollama_version": "0.30.11",
+  "gpu_at_release_preparation": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "memory_mib": 16303,
+    "driver": "610.62",
+    "per_run_telemetry_available": false
+  },
+  "model": {
+    "tag": "gemma4:12b",
+    "tag_scope": "local Ollama tag; official upstream-name status unresolved",
+    "architecture": "gemma4",
+    "parameters": "11.9B",
+    "quantization": "Q4_K_M",
+    "context_length": 262144,
+    "model_blob": "sha256:1278394b693672ac2799eadc9a83fd98259a6a88a40acfb1dcaa6c6fc895a606",
+    "projector_blob": "sha256:675ad6e68101ca9413ec806855c452362f0213f2dfc5800996b086fdb8119842",
+    "paired_protocol_digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+    "weights_included": false
+  }
+}

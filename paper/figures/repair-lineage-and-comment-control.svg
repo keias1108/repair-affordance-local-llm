@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Natural repair lineage and paired comment control</title>
+  <desc id="desc">Panel A shows the only natural v1 to v2 to v3 cumulative lineage. Panel B shows repair successes for aligned, neutral, and misleading comments among behaviorally matched parent programs.</desc>
+  <style>
+    svg { color: #202124; background: transparent; font-family: Inter, system-ui, sans-serif; }
+    .panel,.node { fill: none; stroke: currentColor; }
+    .panel { stroke-width: 1.5; opacity: .45; }
+    .node { stroke-width: 2; }
+    .arrow { fill: none; stroke: currentColor; stroke-width: 2; marker-end: url(#arrow); }
+    .title { font-size: 22px; font-weight: 700; fill: currentColor; }
+    .label { font-size: 17px; font-weight: 650; fill: currentColor; }
+    .body { font-size: 15px; fill: currentColor; }
+    .small { font-size: 13px; fill: currentColor; opacity: .78; }
+    .bar { fill: currentColor; }
+    .zero { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .45; }
+    @media (prefers-color-scheme: dark) { svg { color: #f1f3f4; } }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+
+  <rect class="panel" x="24" y="24" width="1152" height="300" rx="16"/>
+  <text class="title" x="50" y="62">A. One observed natural two-generation repair lineage</text>
+  <rect class="node" x="55" y="112" width="230" height="112" rx="12"/>
+  <text class="label" x="170" y="154" text-anchor="middle">v1</text>
+  <text class="body" x="170" y="184" text-anchor="middle">invalid idle</text>
+  <path class="arrow" d="M285 168 H405"/>
+  <text class="small" x="345" y="151" text-anchor="middle">failure 1</text>
+  <rect class="node" x="410" y="92" width="340" height="152" rx="12"/>
+  <text class="label" x="580" y="126" text-anchor="middle">v2</text>
+  <text class="body" x="580" y="156" text-anchor="middle">valid command; repeated local optimum</text>
+  <text class="body" x="580" y="184" text-anchor="middle">model-generated prospective comment</text>
+  <text class="small" x="580" y="215" text-anchor="middle">fresh score 41.0448</text>
+  <path class="arrow" d="M750 168 H868"/>
+  <text class="small" x="809" y="151" text-anchor="middle">failure 2</text>
+  <rect class="node" x="873" y="82" width="270" height="172" rx="12"/>
+  <text class="label" x="1008" y="116" text-anchor="middle">v3</text>
+  <text class="body" x="1008" y="146" text-anchor="middle">valid_actions - known commands</text>
+  <text class="body" x="1008" y="174" text-anchor="middle">full acquisition</text>
+  <text class="label" x="1008" y="211" text-anchor="middle">41.0448 → 56.0853</text>
+
+  <rect class="panel" x="24" y="344" width="1152" height="292" rx="16"/>
+  <text class="title" x="50" y="382">B. Paired comment control after identical behavior on 1,672 enumerated cases</text>
+  <text class="body" x="74" y="438">Aligned</text>
+  <rect class="bar" x="245" y="416" width="686" height="30" rx="5"/>
+  <text class="label" x="950" y="438">7/10</text>
+  <text class="body" x="74" y="505">Neutral</text>
+  <rect class="zero" x="245" y="483" width="686" height="30" rx="5"/>
+  <text class="label" x="950" y="505">0/10</text>
+  <text class="body" x="74" y="572">Misleading</text>
+  <rect class="zero" x="245" y="550" width="686" height="30" rx="5"/>
+  <text class="label" x="950" y="572">0/10</text>
+  <text class="small" x="74" y="611">Same generation seeds were paired across conditions; calls are not independent Bernoulli trials.</text>
+</svg>

@@ -1,0 +1,1096 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T11:32:58.202074+00:00",
+    "model": "gemma4:12b",
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "revision_conditions": [
+      "new_failures",
+      "diagnostics_redacted",
+      "contexts_swapped"
+    ],
+    "implementation_conditions": [
+      "v1_recompile",
+      "new_failures",
+      "diagnostics_redacted",
+      "contexts_swapped"
+    ],
+    "revision_calls": 9,
+    "implementation_calls": 24,
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "revision_suite": {
+      "seeds": [
+        1432100781,
+        75109671,
+        413361843,
+        1438624365,
+        661094826,
+        1739119612
+      ],
+      "digest": "62895fbd802dafe7"
+    },
+    "development_suite_digests": {
+      "public": "2896327a1e01e666",
+      "calibration": "efc7a21699063219"
+    },
+    "claim_status": "local_spec_revision_engineering_pilot"
+  },
+  "valid_revision_specs": 9,
+  "implementations": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "v1_recompile",
+      "implementation_seed": 684755460,
+      "spec_digest": "8966703e503b19d7",
+      "implementation_error": "syntax error: unmatched ']' (<unknown>, line 35)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 13.322769,
+        "prompt_eval_count": 1320,
+        "eval_count": 841,
+        "total_duration_ns": 13321526339,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "v1_recompile",
+      "implementation_seed": 1738220914,
+      "spec_digest": "8966703e503b19d7",
+      "implementation_error": "syntax error: unmatched ']' (<unknown>, line 35)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 12.6417,
+        "prompt_eval_count": 1320,
+        "eval_count": 861,
+        "total_duration_ns": 12640098436,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "new_failures",
+      "implementation_seed": 684755460,
+      "spec_digest": "3fd165880b4d61c9",
+      "implementation_error": "syntax error: unmatched ']' (<unknown>, line 34)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 12.597311,
+        "prompt_eval_count": 1361,
+        "eval_count": 806,
+        "total_duration_ns": 12595686675,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "new_failures",
+      "implementation_seed": 1738220914,
+      "spec_digest": "3fd165880b4d61c9",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'world_model' is not defined",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "a7c7ce2108d46a5d",
+      "policy_source_digest": "00452e43bf66c815",
+      "usage": {
+        "wall_time_seconds": 10.973694,
+        "prompt_eval_count": 1361,
+        "eval_count": 738,
+        "total_duration_ns": 10972252100,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'world_model' is not defined",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 684755460,
+      "spec_digest": "52f44df439d0866f",
+      "implementation_error": "syntax error: unmatched ']' (<unknown>, line 33)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 11.408689,
+        "prompt_eval_count": 1366,
+        "eval_count": 740,
+        "total_duration_ns": 11407165794,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 1738220914,
+      "spec_digest": "52f44df439d0866f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 42.7166,
+      "development_delta_from_baseline": 12.6098,
+      "artifact_digest": "43ab6b05a96a8d39",
+      "policy_source_digest": "515db03744bf8878",
+      "usage": {
+        "wall_time_seconds": 11.430454,
+        "prompt_eval_count": 1366,
+        "eval_count": 785,
+        "total_duration_ns": 11428983859,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 44.4191,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.6367,
+          "target_achievement": 11.8262,
+          "shift_detection": 1.2467,
+          "recovery": 4.7408,
+          "exploration": 7.3359,
+          "calibration": 6.6328
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.5055,
+          "target_rate": 0.473,
+          "shift_f1": 0.1247,
+          "mean_recovery_lag": 8.5234,
+          "exploration_coverage": 0.7336,
+          "calibration_score": 0.6633,
+          "episode_target_variance": 0.004786
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "contexts_swapped",
+      "implementation_seed": 684755460,
+      "spec_digest": "883a2314d28e0eed",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'shift_susded' is not defined",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "e50ec01017437b8d",
+      "policy_source_digest": "71737a52483ad703",
+      "usage": {
+        "wall_time_seconds": 11.825028,
+        "prompt_eval_count": 1437,
+        "eval_count": 792,
+        "total_duration_ns": 11823501622,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'shift_susded' is not defined",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "contexts_swapped",
+      "implementation_seed": 1738220914,
+      "spec_digest": "883a2314d28e0eed",
+      "implementation_error": "response is not strict JSON: Unterminated string starting at: line 157 column 3 (char 5353)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 26.615627,
+        "prompt_eval_count": 1437,
+        "eval_count": 1800,
+        "total_duration_ns": 26614085683,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "v1_recompile",
+      "implementation_seed": 684755460,
+      "spec_digest": "30bf11a4d1072529",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 41.3785,
+      "development_delta_from_baseline": 11.2717,
+      "artifact_digest": "3f9f4ba2472a4153",
+      "policy_source_digest": "a6cda7b3caea98d7",
+      "usage": {
+        "wall_time_seconds": 12.271811,
+        "prompt_eval_count": 1363,
+        "eval_count": 797,
+        "total_duration_ns": 12270227237,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 43.1468,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.9238,
+          "target_achievement": 11.4648,
+          "shift_detection": 1.3006,
+          "recovery": 4.1868,
+          "exploration": 7.6797,
+          "calibration": 6.5911
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.477,
+          "target_rate": 0.4586,
+          "shift_f1": 0.1301,
+          "mean_recovery_lag": 8.9297,
+          "exploration_coverage": 0.768,
+          "calibration_score": 0.6591,
+          "episode_target_variance": 0.00435
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "v1_recompile",
+      "implementation_seed": 1738220914,
+      "spec_digest": "30bf11a4d1072529",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct_logic_placeholder' is not defined",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "3f70de10a492e219",
+      "policy_source_digest": "ce5d0fa760de8a6a",
+      "usage": {
+        "wall_time_seconds": 12.780992,
+        "prompt_eval_count": 1363,
+        "eval_count": 884,
+        "total_duration_ns": 12779424541,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct_logic_placeholder' is not defined",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "new_failures",
+      "implementation_seed": 684755460,
+      "spec_digest": "334772a62e6123fc",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct' is not defined",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "bd7d044f5cf00fe4",
+      "policy_source_digest": "159cd26025516f23",
+      "usage": {
+        "wall_time_seconds": 12.711192,
+        "prompt_eval_count": 1483,
+        "eval_count": 811,
+        "total_duration_ns": 12709592050,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct' is not defined",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "new_failures",
+      "implementation_seed": 1738220914,
+      "spec_digest": "334772a62e6123fc",
+      "implementation_error": "syntax error: expected an indented block after function definition on line 49 (<unknown>, line 50)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 13.992245,
+        "prompt_eval_count": 1483,
+        "eval_count": 971,
+        "total_duration_ns": 13990619784,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 684755460,
+      "spec_digest": "76d89044c79f69e0",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 42.264,
+      "development_delta_from_baseline": 12.1572,
+      "artifact_digest": "bc23b2aae52e8614",
+      "policy_source_digest": "01cd2a9a8478c52a",
+      "usage": {
+        "wall_time_seconds": 11.430105,
+        "prompt_eval_count": 1426,
+        "eval_count": 727,
+        "total_duration_ns": 11426283335,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 43.0263,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.9141,
+          "target_achievement": 11.5137,
+          "shift_detection": 1.2513,
+          "recovery": 4.4425,
+          "exploration": 7.4453,
+          "calibration": 6.4594
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4766,
+          "target_rate": 0.4605,
+          "shift_f1": 0.1251,
+          "mean_recovery_lag": 8.7422,
+          "exploration_coverage": 0.7445,
+          "calibration_score": 0.6459,
+          "episode_target_variance": 0.0038
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 1738220914,
+      "spec_digest": "76d89044c79f69e0",
+      "implementation_error": null,
+      "artifact_error": "UnboundLocalError: cannot access local variable 'shift_sudpected' where it is not associated with a value",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "e8a53427fcafb43f",
+      "policy_source_digest": "0352e958e9df50bc",
+      "usage": {
+        "wall_time_seconds": 10.217286,
+        "prompt_eval_count": 1426,
+        "eval_count": 697,
+        "total_duration_ns": 10214557642,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "UnboundLocalError: cannot access local variable 'shift_sudpected' where it is not associated with a value",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "contexts_swapped",
+      "implementation_seed": 684755460,
+      "spec_digest": "2db5c1e50c0c4f6f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 36.3987,
+      "development_delta_from_baseline": 6.2919,
+      "artifact_digest": "c9aa5a6fa1ea1bad",
+      "policy_source_digest": "73feb08904f18e46",
+      "usage": {
+        "wall_time_seconds": 11.833692,
+        "prompt_eval_count": 1447,
+        "eval_count": 786,
+        "total_duration_ns": 11831808089,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 35.5583,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.041,
+          "target_achievement": 6.4062,
+          "shift_detection": 1.1426,
+          "recovery": 1.5234,
+          "exploration": 7.7812,
+          "calibration": 6.6639
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4816,
+          "target_rate": 0.2562,
+          "shift_f1": 0.1143,
+          "mean_recovery_lag": 10.8828,
+          "exploration_coverage": 0.7781,
+          "calibration_score": 0.6664,
+          "episode_target_variance": 0.007236
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "contexts_swapped",
+      "implementation_seed": 1738220914,
+      "spec_digest": "2db5c1e50c0c4f6f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 36.2809,
+      "development_delta_from_baseline": 6.1741,
+      "artifact_digest": "429fd0564ac36242",
+      "policy_source_digest": "011a7dc1d9e92d79",
+      "usage": {
+        "wall_time_seconds": 12.647957,
+        "prompt_eval_count": 1447,
+        "eval_count": 864,
+        "total_duration_ns": 12646352911,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 36.186,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.5879,
+          "target_achievement": 6.4062,
+          "shift_detection": 1.1426,
+          "recovery": 1.5234,
+          "exploration": 7.7812,
+          "calibration": 6.7447
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.5035,
+          "target_rate": 0.2562,
+          "shift_f1": 0.1143,
+          "mean_recovery_lag": 10.8828,
+          "exploration_coverage": 0.7781,
+          "calibration_score": 0.6745,
+          "episode_target_variance": 0.007236
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "v1_recompile",
+      "implementation_seed": 684755460,
+      "spec_digest": "dfb6571068f85fa6",
+      "implementation_error": "forbidden name: __builtins__",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "development_score": 30.1068,
+      "development_delta_from_baseline": 0.0,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "usage": {
+        "wall_time_seconds": 11.357685,
+        "prompt_eval_count": 1339,
+        "eval_count": 739,
+        "total_duration_ns": 11356141551,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 30.5142,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.6992,
+          "target_achievement": 6.25,
+          "shift_detection": 0.0,
+          "recovery": 0.522,
+          "exploration": 9.0078,
+          "calibration": 8.0352
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.268,
+          "target_rate": 0.25,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.6172,
+          "exploration_coverage": 0.9008,
+          "calibration_score": 0.8035,
+          "episode_target_variance": 0.001641
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "v1_recompile",
+      "implementation_seed": 1738220914,
+      "spec_digest": "dfb6571068f85fa6",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 25.8103,
+      "development_delta_from_baseline": -4.2965,
+      "artifact_digest": "c18fa2cb79fb3fd8",
+      "policy_source_digest": "3be370308638d070",
+      "usage": {
+        "wall_time_seconds": 9.990597,
+        "prompt_eval_count": 1339,
+        "eval_count": 685,
+        "total_duration_ns": 9988914434,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 29.0458,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.8359,
+          "target_achievement": 6.8359,
+          "shift_detection": 1.213,
+          "recovery": 2.2798,
+          "exploration": 8.4453,
+          "calibration": 3.4359
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2734,
+          "target_rate": 0.2734,
+          "shift_f1": 0.1213,
+          "mean_recovery_lag": 10.3281,
+          "exploration_coverage": 0.8445,
+          "calibration_score": 0.3436,
+          "episode_target_variance": 0.011335
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "new_failures",
+      "implementation_seed": 684755460,
+      "spec_digest": "bf5b3236da87f76f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 38.5045,
+      "development_delta_from_baseline": 8.3977,
+      "artifact_digest": "c28a042fdc83cbf3",
+      "policy_source_digest": "3760d67c71f4ca10",
+      "usage": {
+        "wall_time_seconds": 12.094594,
+        "prompt_eval_count": 1522,
+        "eval_count": 775,
+        "total_duration_ns": 12092954306,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 41.1545,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.6895,
+          "target_achievement": 11.6895,
+          "shift_detection": 0.0,
+          "recovery": 4.3466,
+          "exploration": 7.0234,
+          "calibration": 6.4055
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4676,
+          "target_rate": 0.4676,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 8.8125,
+          "exploration_coverage": 0.7023,
+          "calibration_score": 0.6405,
+          "episode_target_variance": 0.004989
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "new_failures",
+      "implementation_seed": 1738220914,
+      "spec_digest": "bf5b3236da87f76f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 40.7434,
+      "development_delta_from_baseline": 10.6366,
+      "artifact_digest": "b786d932c1451819",
+      "policy_source_digest": "fa684f0d990e83d0",
+      "usage": {
+        "wall_time_seconds": 10.334954,
+        "prompt_eval_count": 1522,
+        "eval_count": 708,
+        "total_duration_ns": 10333145676,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 42.874,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 13.0762,
+          "target_achievement": 11.6895,
+          "shift_detection": 0.0,
+          "recovery": 4.3466,
+          "exploration": 7.0234,
+          "calibration": 6.7383
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.523,
+          "target_rate": 0.4676,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 8.8125,
+          "exploration_coverage": 0.7023,
+          "calibration_score": 0.6738,
+          "episode_target_variance": 0.004989
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 684755460,
+      "spec_digest": "5810be82590efd45",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 43.3139,
+      "development_delta_from_baseline": 13.2071,
+      "artifact_digest": "517e24c9e7793a75",
+      "policy_source_digest": "fced6c4aa26e11ce",
+      "usage": {
+        "wall_time_seconds": 12.249507,
+        "prompt_eval_count": 1500,
+        "eval_count": 807,
+        "total_duration_ns": 12245678260,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 44.4875,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.6367,
+          "target_achievement": 11.8262,
+          "shift_detection": 1.9645,
+          "recovery": 4.7408,
+          "exploration": 7.3359,
+          "calibration": 5.9834
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.5055,
+          "target_rate": 0.473,
+          "shift_f1": 0.1964,
+          "mean_recovery_lag": 8.5234,
+          "exploration_coverage": 0.7336,
+          "calibration_score": 0.5983,
+          "episode_target_variance": 0.004786
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "diagnostics_redacted",
+      "implementation_seed": 1738220914,
+      "spec_digest": "5810be82590efd45",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 41.5778,
+      "development_delta_from_baseline": 11.471,
+      "artifact_digest": "5b53551926790c52",
+      "policy_source_digest": "bf1fa6cec7ff6f86",
+      "usage": {
+        "wall_time_seconds": 11.733557,
+        "prompt_eval_count": 1500,
+        "eval_count": 818,
+        "total_duration_ns": 11731991828,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 43.677,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.8262,
+          "target_achievement": 11.8262,
+          "shift_detection": 1.9645,
+          "recovery": 4.7408,
+          "exploration": 7.3359,
+          "calibration": 5.9834
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.473,
+          "target_rate": 0.473,
+          "shift_f1": 0.1964,
+          "mean_recovery_lag": 8.5234,
+          "exploration_coverage": 0.7336,
+          "calibration_score": 0.5983,
+          "episode_target_variance": 0.004786
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "contexts_swapped",
+      "implementation_seed": 684755460,
+      "spec_digest": "47959292bbc1058d",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "development_score": 42.7696,
+      "development_delta_from_baseline": 12.6628,
+      "artifact_digest": "4c365d66f9d7fbae",
+      "policy_source_digest": "1291b3bcb0010c32",
+      "usage": {
+        "wall_time_seconds": 11.88098,
+        "prompt_eval_count": 1507,
+        "eval_count": 785,
+        "total_duration_ns": 11878752399,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 43.3575,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.9141,
+          "target_achievement": 11.5137,
+          "shift_detection": 1.2513,
+          "recovery": 4.4425,
+          "exploration": 7.4453,
+          "calibration": 6.7906
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4766,
+          "target_rate": 0.4605,
+          "shift_f1": 0.1251,
+          "mean_recovery_lag": 8.7422,
+          "exploration_coverage": 0.7445,
+          "calibration_score": 0.6791,
+          "episode_target_variance": 0.0038
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "contexts_swapped",
+      "implementation_seed": 1738220914,
+      "spec_digest": "47959292bbc1058d",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct_logic' is not defined",
+      "runtime_valid": false,
+      "development_score": 0.0,
+      "development_delta_from_baseline": -30.1068,
+      "artifact_digest": "d0db701548a68840",
+      "policy_source_digest": "c47ffb92839906f0",
+      "usage": {
+        "wall_time_seconds": 13.349169,
+        "prompt_eval_count": 1507,
+        "eval_count": 933,
+        "total_duration_ns": 13347676544,
+        "http_attempts": 1
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct_logic' is not defined",
+        "suite_digest": "2dc89ac6fbde727d"
+      }
+    }
+  ],
+  "fresh_audit": {
+    "suite_digest": "2dc89ac6fbde727d",
+    "baseline": {
+      "score": 30.5142,
+      "max_score": 95.0,
+      "components": {
+        "control_prediction": 6.6992,
+        "target_achievement": 6.25,
+        "shift_detection": 0.0,
+        "recovery": 0.522,
+        "exploration": 9.0078,
+        "calibration": 8.0352
+      },
+      "metrics": {
+        "episodes": 32,
+        "steps": 2560,
+        "motion_accuracy": 0.268,
+        "target_rate": 0.25,
+        "shift_f1": 0.0,
+        "mean_recovery_lag": 11.6172,
+        "exploration_coverage": 0.9008,
+        "calibration_score": 0.8035,
+        "episode_target_variance": 0.001641
+      },
+      "diagnostics": [],
+      "artifact_error": null,
+      "suite_digest": "2dc89ac6fbde727d"
+    }
+  }
+}

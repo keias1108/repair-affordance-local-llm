@@ -1,0 +1,26 @@
+{
+  "title": "Repair Affordance in Local-LLM Program Revision: An Auditable Two-Generation Case Study",
+  "upload_type": "dataset",
+  "description": "Behaviorally matched programs produced sharply different descendant-repair rates under the same local LLM protocol. This research note and reproducibility package reports one observed natural two-generation cumulative repair lineage without human editing of the intermediate source, plus controlled evidence that execution-inert semantic representation in parent programs matched over the complete 1,672-case finite test grid changes later repair probability. The package includes negative results, invalid runs, preregistrations, post-hoc audits, selected raw outputs, and checksum manifests. It does not claim completed autonomous self-improvement, general evolution, or model-weight learning.",
+  "creators": [
+    {
+      "name": "Keias L",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "local language model",
+    "program repair",
+    "repair affordance",
+    "artifact lineage",
+    "self-improvement audit",
+    "reproducibility",
+    "in-context adaptation",
+    "Gemma"
+  ],
+  "version": "v0.1",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "related_identifiers": [],
+  "notes": "DRAFT ONLY. Add the public GitHub release URL as isSupplementTo/isVersionOf, confirm the publication date at upload, and add the Zenodo DOI back to CITATION.cff after deposition."
+}

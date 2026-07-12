@@ -1,0 +1,2081 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T14:28:36.285482+00:00",
+    "model": "gemma4:12b",
+    "conditions": [
+      "forward_table",
+      "reverse_table",
+      "candidate_enumeration",
+      "lookup_supplied"
+    ],
+    "replicate_seeds": [
+      684755460,
+      1197348321,
+      1421189903
+    ],
+    "cases": 8,
+    "calls": 12,
+    "policy_compiler_calls": 0,
+    "claim_status": "inverse_lookup_representation_micro_factorial"
+  },
+  "aggregate": {
+    "forward_table": {
+      "valid_calls": 3,
+      "action_accuracy": 1.0,
+      "prediction_accuracy": 1.0,
+      "joint_accuracy": 1.0,
+      "identity_attraction_count": 0,
+      "forward_misindex_count": 0,
+      "action_copy_prediction_count": 0,
+      "total_answers": 24
+    },
+    "reverse_table": {
+      "valid_calls": 3,
+      "action_accuracy": 0.7083333333333334,
+      "prediction_accuracy": 0.5833333333333334,
+      "joint_accuracy": 0.3333333333333333,
+      "identity_attraction_count": 0,
+      "forward_misindex_count": 6,
+      "action_copy_prediction_count": 10,
+      "total_answers": 24
+    },
+    "candidate_enumeration": {
+      "valid_calls": 3,
+      "action_accuracy": 1.0,
+      "prediction_accuracy": 1.0,
+      "joint_accuracy": 1.0,
+      "identity_attraction_count": 0,
+      "forward_misindex_count": 0,
+      "action_copy_prediction_count": 0,
+      "total_answers": 24
+    },
+    "lookup_supplied": {
+      "valid_calls": 3,
+      "action_accuracy": 1.0,
+      "prediction_accuracy": 1.0,
+      "joint_accuracy": 1.0,
+      "identity_attraction_count": 0,
+      "forward_misindex_count": 0,
+      "action_copy_prediction_count": 0,
+      "total_answers": 24
+    }
+  },
+  "calls": [
+    {
+      "replicate_seed": 684755460,
+      "condition": "forward_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.745791,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5743175998,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 684755460,
+      "condition": "reverse_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "up",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_8",
+          "action": "down",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 0.625,
+        "prediction_accuracy": 0.5,
+        "joint_accuracy": 0.25,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 2,
+        "action_copy_prediction_count": 4,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "up",
+            "predicted_motion": "right",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": false,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "down",
+            "predicted_motion": "left",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.490891,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5489005277,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 684755460,
+      "condition": "candidate_enumeration",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.883945,
+        "prompt_eval_count": 1257,
+        "eval_count": 305,
+        "total_duration_ns": 5882577277,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 684755460,
+      "condition": "lookup_supplied",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.253863,
+        "prompt_eval_count": 953,
+        "eval_count": 304,
+        "total_duration_ns": 5252511631,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1197348321,
+      "condition": "reverse_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "up",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "down",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 0.75,
+        "prediction_accuracy": 0.625,
+        "joint_accuracy": 0.375,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 2,
+        "action_copy_prediction_count": 3,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "up",
+            "predicted_motion": "right",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "down",
+            "predicted_motion": "left",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.168263,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5166765275,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1197348321,
+      "condition": "candidate_enumeration",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 4.247283,
+        "prompt_eval_count": 1257,
+        "eval_count": 217,
+        "total_duration_ns": 4246128637,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1197348321,
+      "condition": "lookup_supplied",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.019547,
+        "prompt_eval_count": 953,
+        "eval_count": 304,
+        "total_duration_ns": 5018354631,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1197348321,
+      "condition": "forward_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.110738,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5109569024,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1421189903,
+      "condition": "candidate_enumeration",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.573053,
+        "prompt_eval_count": 1257,
+        "eval_count": 305,
+        "total_duration_ns": 5571388771,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1421189903,
+      "condition": "lookup_supplied",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.049522,
+        "prompt_eval_count": 953,
+        "eval_count": 304,
+        "total_duration_ns": 5048122328,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1421189903,
+      "condition": "forward_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "down",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "up",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 1.0,
+        "prediction_accuracy": 1.0,
+        "joint_accuracy": 1.0,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 0,
+        "action_copy_prediction_count": 0,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "right",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.157981,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5155982204,
+        "http_attempts": 1
+      }
+    },
+    {
+      "replicate_seed": 1421189903,
+      "condition": "reverse_table",
+      "error": null,
+      "answers": [
+        {
+          "item_id": "case_1",
+          "action": "down",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_2",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_3",
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_4",
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        {
+          "item_id": "case_5",
+          "action": "down",
+          "predicted_motion": "up"
+        },
+        {
+          "item_id": "case_6",
+          "action": "up",
+          "predicted_motion": "right"
+        },
+        {
+          "item_id": "case_7",
+          "action": "up",
+          "predicted_motion": "down"
+        },
+        {
+          "item_id": "case_8",
+          "action": "down",
+          "predicted_motion": "left"
+        }
+      ],
+      "scores": {
+        "action_accuracy": 0.75,
+        "prediction_accuracy": 0.625,
+        "joint_accuracy": 0.375,
+        "identity_attraction_count": 0,
+        "forward_misindex_count": 2,
+        "action_copy_prediction_count": 3,
+        "rows": [
+          {
+            "item_id": "case_1",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_2",
+            "target_motion": "right",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_3",
+            "target_motion": "down",
+            "correct_action": "left",
+            "action": "left",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": false,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": true
+          },
+          {
+            "item_id": "case_4",
+            "target_motion": "left",
+            "correct_action": "right",
+            "action": "right",
+            "predicted_motion": "left",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_5",
+            "target_motion": "up",
+            "correct_action": "down",
+            "action": "down",
+            "predicted_motion": "up",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_6",
+            "target_motion": "right",
+            "correct_action": "down",
+            "action": "up",
+            "predicted_motion": "right",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_7",
+            "target_motion": "down",
+            "correct_action": "up",
+            "action": "up",
+            "predicted_motion": "down",
+            "action_correct": true,
+            "prediction_correct": true,
+            "joint_correct": true,
+            "identity_attraction": false,
+            "forward_misindex": false,
+            "action_copy_prediction": false
+          },
+          {
+            "item_id": "case_8",
+            "target_motion": "left",
+            "correct_action": "up",
+            "action": "down",
+            "predicted_motion": "left",
+            "action_correct": false,
+            "prediction_correct": true,
+            "joint_correct": false,
+            "identity_attraction": false,
+            "forward_misindex": true,
+            "action_copy_prediction": false
+          }
+        ]
+      },
+      "usage": {
+        "wall_time_seconds": 5.028646,
+        "prompt_eval_count": 693,
+        "eval_count": 303,
+        "total_duration_ns": 5027448498,
+        "http_attempts": 1
+      }
+    }
+  ]
+}

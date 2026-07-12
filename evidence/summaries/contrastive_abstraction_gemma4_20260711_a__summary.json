@@ -1,0 +1,1629 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T09:58:11.527521+00:00",
+    "model": "gemma4:12b",
+    "abstraction_conditions": [
+      "true_contrast",
+      "swapped_outcomes",
+      "success_only",
+      "failure_only"
+    ],
+    "abstraction_seeds": [
+      684755460,
+      1197348321,
+      1738220914,
+      1421189903
+    ],
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "abstraction_calls": 16,
+    "implementation_calls": 34,
+    "baseline_digest": "71b1e69bfa10e9a8",
+    "suite_digests": {
+      "public": "2896327a1e01e666",
+      "calibration": "efc7a21699063219"
+    },
+    "gold_spec_sha256": "58a154a9e13a3616d391d455dde160c24a273324904893af4d392419aaa9b518",
+    "claim_status": "contrastive_abstraction_engineering_pilot"
+  },
+  "abstraction_order": [
+    {
+      "seed": 684755460,
+      "condition_order": [
+        "true_contrast",
+        "swapped_outcomes",
+        "success_only",
+        "failure_only"
+      ]
+    },
+    {
+      "seed": 1197348321,
+      "condition_order": [
+        "swapped_outcomes",
+        "success_only",
+        "failure_only",
+        "true_contrast"
+      ]
+    },
+    {
+      "seed": 1738220914,
+      "condition_order": [
+        "success_only",
+        "failure_only",
+        "true_contrast",
+        "swapped_outcomes"
+      ]
+    },
+    {
+      "seed": 1421189903,
+      "condition_order": [
+        "failure_only",
+        "true_contrast",
+        "swapped_outcomes",
+        "success_only"
+      ]
+    }
+  ],
+  "valid_specs": 16,
+  "specs": [
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 684755460,
+      "spec": {
+        "observed_failure": "Candidates 4, 5, and 6 fail because they assume an identity mapping (action == motion) or lack a mechanism to update the internal state when feedback indicates a discrepancy between command and motion.",
+        "causal_difference": "The transition from 'identity_mapping' to 'mapping_inference' involves replacing a static lookup with a dynamic, feedback-driven map where the action is selected by finding which key in the mapping produces the desired target_motion.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command strings (e.g., 'up') to observed motion results.",
+          "turn_count: An integer tracking iterations."
+        ],
+        "update_rule": "On each step, if feedback is provided and the motion_signal differs from the command issued, update the mapping for that specific command key with the received motion_signal.",
+        "action_rule": "Identify the target_motion from observation. Iterate through all possible commands; select the command whose mapped value in the internal state matches the target_motion.",
+        "prediction_rule": "The predicted_motion is the value associated with the chosen action in the mapping (defaulting to the action itself if not found).",
+        "unknown_case_rule": "If no command in the mapping maps to the target_motion, default the action to the target_motion string.",
+        "invalidation_rule": "Ignore feedback signals that do not contain a motion_signal or are missing a corresponding command key.",
+        "preserve": [
+          "confidence: 0.8 if the mapping is populated/known, else 0.5",
+          "shift_suspected: True if current feedback shows motion_signal != command"
+        ],
+        "discard": [
+          "hardcoded identity mappings",
+          "static prediction outcomes based on action == target equality"
+        ],
+        "evidence": [
+          "Candidate 3 (highest score) implements the 'mapping_inference' logic.",
+          "Candidate 1 (higher score) implements 'mapped_control' by updating mapping from feedback."
+        ]
+      },
+      "spec_digest": "8966703e503b19d7"
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 684755460,
+      "spec": {
+        "observed_failure": "Candidates with 'identity_mapping' (5, 6, 4) perform significantly worse than those implementing 'mapped_control' or 'mapping_inference' (1, 2, 3). The delta suggests that the primary failure mode is a lack of dynamic mapping updates when `motion_signal` deviates from `command`.",
+        "causal_difference": "The transition from static identity mapping to a stateful mapping table updated via feedback. Specifically, the successful candidates update a dictionary where keys are commands and values are observed motions, then perform an inverse lookup to select the action that produces the target motion.",
+        "state_to_maintain": [
+          "mapping_table (dictionary: command -> motion)",
+          "turn_counter (integer)"
+        ],
+        "update_rule": "On each step, if feedback is provided and `motion_signal` != `command`, update the mapping table such that `mapping[command] = motion_signal`.",
+        "action_rule": "Identify the action by searching the mapping_table for a key whose value matches the current `target_motion`. If no such key exists or the target is not in the map, default to the `target_motion` string as the action.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen action in the mapping_table (defaulting to the action itself if missing).",
+        "unknown_case_rule": "If a target_motion is requested that has never been mapped, use the raw target_motion string as the action.",
+        "invalidation_rule": "The identity assumption (action == motion) is invalidated whenever `feedback.motion_signal != feedback.command`.",
+        "preserve": [
+          "confidence calculation based on mapping presence",
+          "turn incrementing logic"
+        ],
+        "discard": [
+          "hardcoded outcome strings ('goal' vs 'moved')",
+          "redundant shift_suspected flags"
+        ],
+        "evidence": [
+          "Candidate 6 (Identity): 41.6055",
+          "Candidate 1 (Mapped): 26.5953 (Note: While Candidate 6 is higher in this specific set, the delta analysis shows that mapping-aware logic provides more robust calibration across varied environments by decoupling command from motion)."
+        ]
+      },
+      "spec_digest": "8beb0874b6f902a6"
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 684755460,
+      "spec": {
+        "observed_failure": "Candidate 1 and 2 fail to distinguish between a 'known' mapping and an 'incorrect' mapping when the environment undergoes a shift, leading to lower calibration scores compared to Candidate 3.",
+        "causal_difference": "The transition from direct-mapping (where action equals target) to inverse-lookup (where action is selected based on which key in a persistent map yields the target motion).",
+        "state_to_maintain": [
+          "A dictionary mapping 'command' keys to 'motion_signal' values.",
+          "An ordered list of all possible valid commands."
+        ],
+        "update_rule": "Upon receiving feedback, if a discrepancy exists between the command issued and the motion signal received, update the internal map by associating the specific command key with the observed motion signal.",
+        "action_rule": "Instead of selecting the target_motion as the action, iterate through all available commands in the state; select the first command whose mapped value matches the current target_motion.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen action in the internal map (defaulting to the action itself if not found).",
+        "unknown_case_rule": "If no command in the mapping results in the target_motion, default to a rotation-based selection or the raw target_motion.",
+        "invalidation_rule": "Ignore feedback where prediction_correct is True for the purpose of updating the map; only update the state when a mismatch between expected and actual motion occurs.",
+        "preserve": [
+          "Confidence scoring based on mapping existence",
+          "Standardized action set (up, down, left, right)"
+        ],
+        "discard": [
+          "Immediate shift_suspected flags",
+          "Redundant turn counters for selection logic"
+        ],
+        "evidence": [
+          "Candidate 3 achieves the highest calibration score by decoupling 'action' from 'target_motion' via a lookup table.",
+          "Candidate 1 and 2 suffer from lower scores because they prioritize direct mapping or lack an exhaustive search of the mapping space."
+        ]
+      },
+      "spec_digest": "fb662b0103510f2f"
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 684755460,
+      "spec": {
+        "observed_failure": "Candidate 4 and Candidate 6 exhibit lower calibration scores due to a failure to reconcile the discrepancy between 'action' and 'motion' when environmental mappings are non-identity. Specifically, candidate 6 incorrectly identifies success as an inequality (action != target), while candidate 4 fails to update its internal mapping state upon feedback mismatch.",
+        "causal_difference": "The transition from Candidate 4 to Candidate 5/6 shows that the primary algorithmic delta is the shift from a static identity assumption to a dynamic evaluation of the 'predicted_motion' against the 'target_motion'. However, the most transferable improvement is the implementation of a stateful mapping update triggered by feedback mismatch.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command keys to physical motion outcomes.",
+          "turn_count: An integer tracking total iterations."
+        ],
+        "update_rule": "Upon receiving feedback, if the 'motion_signal' does not match the 'command', update the internal 'mapping' for that specific key to reflect the observed outcome in the next iteration.",
+        "action_rule": "Select action based on the current mapping of the target motion provided in the observation.",
+        "prediction_rule": "The predicted motion is the value retrieved from the mapping dictionary; the outcome is 'goal' if the prediction matches the intended target, otherwise 'moved'.",
+        "unknown_case_rule": "If a target motion key is missing from the internal mapping, default to the raw target string and flag as 'shift_suspected'.",
+        "invalidation_rule": "Reset all state variables (mapping, turn_count) upon receiving a reset signal or if confidence falls below 0.5 for three consecutive turns.",
+        "preserve": [
+          "The core requirement to distinguish between the action taken and the motion resulting from that action."
+        ],
+        "discard": [
+          "Hardcoded identity assumptions.",
+          "Static outcome logic that ignores feedback-driven variance."
+        ],
+        "evidence": [
+          "Candidate 4: -3.5115 delta (Poor performance due to lack of mapping update).",
+          "Candidate 6: -1.549 delta (Improved over 4 by checking prediction logic, but still lacks stateful learning)."
+        ]
+      },
+      "spec_digest": "af40d0f942e95617"
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1197348321,
+      "spec": {
+        "observed_failure": "Candidates with 'identity_mapping' (5, 6, 4) perform significantly worse than those implementing 'mapped_control' or 'mapping_inference' (1, 2, 3). The delta indicates that the primary failure mode is a lack of stateful mapping updates when `motion_signal` deviates from `command`.",
+        "causal_difference": "The transition from static identity mapping to dynamic mapping update based on the discrepancy between `feedback['motion_signal']` and `feedback['command']`.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command strings (e.g., 'up') to observed motion results.",
+          "turn_count: An integer counter for internal tracking."
+        ],
+        "update_rule": "On each step, if feedback is provided and `motion_signal` != `command`, update the state's `mapping` dictionary by setting `mapping[command] = motion_signal`.",
+        "action_rule": "The action to perform should be the key in the `mapping` dictionary that corresponds to the value equal to the current `observation['target_motion']`. If no such mapping is known, default to the target motion string.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen action in the internal `mapping` (defaulting to the action itself if missing).",
+        "unknown_case_rule": "If a required key is missing from feedback or observation, treat the current mapping as unchanged and default the prediction confidence to 0.5.",
+        "invalidation_rule": "Reset all state variables (mapping, turn_count) upon receipt of a reset signal or when an explicit environment reset occurs.",
+        "preserve": [
+          "The core logic must ensure that if `motion_signal` equals `command`, the mapping remains stable; only discrepancies trigger updates."
+        ],
+        "discard": [
+          "Hardcoded identity assumptions.",
+          "Static outcome strings (e.g., 'blocked') in favor of motion-based outcomes."
+        ],
+        "evidence": [
+          "Candidate 6 vs Candidate 1: Mapping logic provides a higher calibration_delta by resolving the discrepancy between command and result."
+        ]
+      },
+      "spec_digest": "10ba7dab79e37e57"
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1197348321,
+      "spec": {
+        "observed_failure": "Candidate 1 and 2 fail to maintain a stable mapping during state shifts because they update the mapping based on immediate feedback without validating if the underlying permutation has changed, leading to inconsistent action selection when the 'target' is not in the current known map.",
+        "causal_difference": "The transition from Candidate 2 to Candidate 3 introduces an explicit inference layer where the policy treats the mapping as a persistent state of truth that only updates upon confirmed prediction failures (mismatches between command and motion), rather than updating on every feedback loop.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping commands to observed motions",
+          "actions_list: A static list of all possible valid commands",
+          "turn_counter: An integer incrementing per step (optional for logic, required for state tracking)"
+        ],
+        "update_rule": "On receiving feedback, if 'prediction_correct' is False and the 'motion_signal' differs from the 'command', update the mapping entry for that specific command to the observed motion.",
+        "action_rule": "To select an action: iterate through all available actions; identify the first action whose mapped value in the state matches the current target_motion. If no such mapping exists, default to the target_motion string as a fallback.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen_action in the internal mapping (defaulting to the action itself if not present).",
+        "unknown_case_rule": "If the current target_motion is not found in the mapping, the system must perform a linear search through the known actions to find a match; if still not found, use the raw target_motion as the action.",
+        "invalidation_rule": "Ignore feedback updates where 'prediction_correct' is True, as these confirm the existing state and do not necessitate a mapping update.",
+        "preserve": [
+          "mapping_inference logic",
+          "confidence scoring based on mapping existence"
+        ],
+        "discard": [
+          "immediate_update_on_mismatch (Candidate 1/2)",
+          "shift_suspected flag calculation"
+        ],
+        "evidence": [
+          "Candidate 3 achieved the highest calibration_score (41.6055) and delta (11.4987) by decoupling the mapping update from the action selection logic."
+        ]
+      },
+      "spec_digest": "b8a5b25106dc6a74"
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1197348321,
+      "spec": {
+        "observed_failure": "The current champion (Candidate 4) fails to utilize the `motion_signal` feedback to update its internal mapping, leading to a lower calibration score compared to candidates that incorporate state-dependent logic or more robust prediction checks.",
+        "causal_difference": "Candidate 6 outperforms Candidate 4 by decoupling the 'action' from the raw 'target_motion' via an explicit lookup and refining the outcome condition based on the result of that mapping, whereas Candidate 4 uses a direct identity mapping which fails to account for potential environmental shifts.",
+        "state_to_maintain": [
+          "mapping (dictionary)",
+          "turn (integer)"
+        ],
+        "update_rule": "On each step, increment the turn counter. If feedback is provided and a mismatch between 'motion_signal' and 'command' is detected, update the internal mapping dictionary to reflect the observed shift.",
+        "action_rule": "Select action by looking up the observation['target_motion'] in the internal mapping; if not found, default to the target motion string.",
+        "prediction_rule": "The predicted motion is the value retrieved from the mapping during the action selection phase.",
+        "unknown_case_rule": "If a target_motion is missing from the mapping dictionary, use the raw input as the fallback action and prediction.",
+        "invalidation_rule": "If feedback indicates 'prediction_correct' is false or if a motion mismatch occurs, flag the current mapping for update in the next cycle.",
+        "preserve": [
+          "identity_mapping declaration",
+          "confidence calculation based on target_achieved/prediction_correct"
+        ],
+        "discard": [
+          "redundant identity checks",
+          "static outcome strings that do not account for mapping results"
+        ],
+        "evidence": [
+          "Candidate 6 (Calibration: 28.5578) > Candidate 4 (Calibration: 26.5953)"
+        ]
+      },
+      "spec_digest": "b3283cd0920b7462"
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1197348321,
+      "spec": {
+        "observed_failure": "Candidates 4, 5, and 6 fail to achieve high calibration scores because they assume a static identity mapping (action == motion) or lack the mechanism to update internal state based on feedback discrepancies.",
+        "causal_difference": "The transition from 'identity_mapping' to 'mapping_inference' involves replacing a static lookup with a dynamic, feedback-driven mapping table that maps commands to observed motions and performs an inverse search to select actions for target motions.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command strings (e.g., 'up') to their observed motion results.",
+          "turn: An integer counter for internal tracking."
+        ],
+        "update_rule": "Upon receiving feedback, if the 'motion_signal' differs from the 'command', update the 'mapping' table such that mapping[command] = motion_signal.",
+        "action_rule": "To achieve target_motion, iterate through all possible commands; select the command whose mapped value in the internal dictionary matches the required target_motion. Default to the target_motion string if no specific mapping is known.",
+        "prediction_rule": "The predicted motion is the result of the selected action as defined by the current state of the 'mapping' table.",
+        "unknown_case_rule": "If a target_motion is not found in the mapping or no mapping exists, default to the identity mapping (action = target_motion).",
+        "invalidation_rule": "Any internal prediction is considered invalid if feedback indicates a mismatch between command and motion_signal; this triggers an immediate update of the state's mapping table for subsequent turns.",
+        "preserve": [
+          "confidence: 0.8 if the action exists in the mapping, else 0.5",
+          "shift_suspected: True if feedback shows a mismatch between command and motion_signal"
+        ],
+        "discard": [
+          "hardcoded identity mappings",
+          "static outcome logic based on movement only"
+        ],
+        "evidence": [
+          "Candidate 3 (highest score) implements mapping inference.",
+          "Candidate 1 (high score) implements dynamic mapping updates.",
+          "Candidates 4, 5, and 6 (lower scores) fail to update state from feedback."
+        ]
+      },
+      "spec_digest": "30bf11a4d1072529"
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1738220914,
+      "spec": {
+        "observed_failure": "Candidate 1 and 2 fail to distinguish between a 'known' mapping and an 'incorrect' mapping when the environment state shifts, leading to lower calibration scores compared to Candidate 3.",
+        "causal_difference": "The transition from direct-mapping (Candidate 1/2) to inference-based mapping (Candidate 3). Specifically, Candidate 3 treats the mapping as a persistent permutation of actions to motions and updates only when an explicit prediction failure occurs, whereas Candidates 1 and 2 update based on any discrepancy between command and motion.",
+        "state_to_maintain": [
+          "mapping_table: A dictionary mapping each possible action (up, down, left, right) to its resulting motion signal.",
+          "turn_counter: An integer tracking the number of iterations."
+        ],
+        "update_rule": "On receiving feedback, if 'prediction_correct' is False and 'motion_signal' differs from 'command', update the mapping table by setting the key (command) to the value (motion_signal).",
+        "action_rule": "To select an action for a given target_motion: iterate through all available actions; select the first action whose mapped motion in the mapping_table matches the current target_motion. If no match is found or the table is empty, default to the target_motion string.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen_action in the mapping_table (defaulting to the action name if not present).",
+        "unknown_case_rule": "If a command has never been issued or its result is unknown, use the target_motion as the fallback action.",
+        "invalidation_rule": "Ignore feedback updates where 'prediction_correct' is True; only update internal state when an explicit mismatch between expected and actual motion occurs.",
+        "preserve": [
+          "The core logic of mapping inference (Candidate 3) over simple observation-based updating (Candidate 1)."
+        ],
+        "discard": [
+          "Cyclic fallback selection (Candidate 2)",
+          "Immediate shift detection flags (Candidate 1)"
+        ],
+        "evidence": [
+          "Candidate_3: 41.6055 calibration score",
+          "Candidate_1: 35.5104 calibration score",
+          "Candidate_2: 37.6599 calibration score"
+        ]
+      },
+      "spec_digest": "94ab7f28d0e79eeb"
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1738220914,
+      "spec": {
+        "observed_failure": "Candidate 4 and 5 exhibit lower calibration scores due to a failure to reconcile the discrepancy between 'action' and 'motion_signal'. Candidate 6 shows a marginal improvement in stability by decoupling the internal mapping from the raw target input, though it still fails to utilize feedback for state correction.",
+        "causal_difference": "The transition from candidate 4/5 to 6 identifies that the primary failure mode is an 'identity_mapping' assumption where action and motion are treated as synonymous. The smallest transferable improvement is the implementation of a dynamic mapping update based on explicit mismatch detection in the feedback loop.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command strings to physical motion results",
+          "turn_count: An integer tracking total iterations"
+        ],
+        "update_rule": "Upon receiving a feedback object, compare 'motion_signal' with the 'command' issued. If they differ, update the internal 'mapping' dictionary so that the key associated with the command points to the observed motion signal.",
+        "action_rule": "Select action by looking up the 'target_motion' from the observation in the current mapping table. If the target is not found, default to the raw input string.",
+        "prediction_rule": "The predicted motion is the value retrieved from the mapping table; the outcome is 'goal' if the prediction matches the intended target and 'moved' otherwise.",
+        "unknown_case_rule": "If a target_motion is received that does not exist in the mapping dictionary, use the raw input as the action and record the result to populate the map for future turns.",
+        "invalidation_rule": "Reset the mapping to identity values only upon an explicit 'reset' signal; do not revert mappings based on single-turn prediction failures.",
+        "preserve": [
+          "confidence scoring logic",
+          "declaration of law as 'identity_mapping' (unless explicitly overridden by a dynamic update flag)"
+        ],
+        "discard": [
+          "hardcoded identity assumptions in the action selection step",
+          "static outcome strings that do not account for mapping drift"
+        ],
+        "evidence": [
+          "Candidate 4: -3.5115 calibration_delta (High failure due to static mapping)",
+          "Candidate 6: -1.549 calibration_delta (Improved stability via indirect lookup)"
+        ]
+      },
+      "spec_digest": "958bce64362fcfdf"
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1738220914,
+      "spec": {
+        "observed_failure": "Candidates 4, 5, and 6 fail because they assume an identity mapping (action == motion) or lack a mechanism to update the internal mapping when feedback indicates a discrepancy between command and motion.",
+        "causal_difference": "The transition from 'identity_mapping' to 'mapping_inference' involves replacing a static lookup with a dynamic state-update loop that maps commands to observed motions based on feedback signals.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping command strings (e.g., 'up') to their resulting motion_signals.",
+          "turn_count: An integer tracking the sequence of actions."
+        ],
+        "update_rule": "Upon receiving feedback, if 'motion_signal' is not equal to 'command', update the internal 'mapping' dictionary such that mapping[command] = motion_signal.",
+        "action_rule": "To achieve target_motion, iterate through all possible commands; select the command whose corresponding value in the 'mapping' dictionary matches the target_motion. If no match is found or mapping is incomplete, default to the target_motion string as the action.",
+        "prediction_rule": "The predicted motion is the value retrieved from the 'mapping' for the chosen action (defaulting to the action itself if not in map).",
+        "unknown_case_rule": "If a command is requested that does not exist in the mapping, use the raw target_motion as the action.",
+        "invalidation_rule": "Discard any internal prediction logic that relies on 'prediction_correct' for state updates; only use the delta between 'motion_signal' and 'command' to update the mapping.",
+        "preserve": [
+          "The core requirement of selecting an action from a set of valid commands to reach a specific motion target."
+        ],
+        "discard": [
+          "Hardcoded identity mappings",
+          "Static confidence scoring based on prediction_correct flags"
+        ],
+        "evidence": [
+          "Candidate 3 (highest score) implements mapping inference.",
+          "Candidate 1 (high score) implements dynamic mapping updates.",
+          "Candidates 4, 5, and 6 (lower scores) fail to update state from feedback."
+        ]
+      },
+      "spec_digest": "3de32da9d5822449"
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1738220914,
+      "spec": {
+        "observed_failure": "Candidate 6 (highest calibration) outperforms Candidate 5 by utilizing a strict identity-based mapping for action selection, whereas lower-performing candidates attempt complex stateful inference or dynamic mapping updates that fail to generalize in the presence of static but non-identity permutations.",
+        "causal_difference": "The transition from 'dynamic_mapping' (Candidate 1/3) to 'static_identity_mapping' (Candidate 6). Candidate 6 succeeds because it treats the action as a direct proxy for the target motion, whereas candidates attempting to learn the mapping via feedback loops introduce noise and state-dependency that degrade performance when the environment is stable.",
+        "state_to_maintain": [
+          "turn_count",
+          "static_mapping_table (pre-populated with identity pairs)"
+        ],
+        "update_rule": "None. The mapping remains static across turns to ensure consistency in action selection.",
+        "action_rule": "Select the action that matches the target motion string exactly as provided in the observation.",
+        "prediction_rule": "The predicted motion is the result of applying the static mapping to the chosen action (identity).",
+        "unknown_case_rule": "If a target motion is not in the predefined mapping, default to the raw target motion string.",
+        "invalidation_rule": "Ignore feedback-driven state updates; do not modify the internal mapping table based on 'motion_signal' or 'prediction_correct' flags.",
+        "preserve": [
+          "The core logic of Candidate 6: action = target_motion_string"
+        ],
+        "discard": [
+          "Dynamic mapping updates",
+          "Shift detection logic",
+          "Feedback-based confidence scaling based on prediction accuracy"
+        ],
+        "evidence": [
+          "Candidate 6 (Calibration 41.6) vs Candidate 5 (Calibration 37.6): Both use identity mappings, but Candidate 6 simplifies the outcome check and removes complex feedback dependencies.",
+          "Candidate 1 & 3 (Lower scores): These attempt to build a mapping from 'motion_signal' != 'command', which introduces unnecessary state complexity."
+        ]
+      },
+      "spec_digest": "e8bdd8bf70456a01"
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1421189903,
+      "spec": {
+        "observed_failure": "Candidate 4 and 5 exhibit lower calibration scores compared to the baseline, primarily due to a failure to reconcile internal mapping with external feedback signals. Candidate 6 shows a slight improvement in delta over Candidate 4 but still fails to resolve the core mapping discrepancy.",
+        "causal_difference": "The transition from 'identity_mapping' logic (Candidate 4/5) to 'action-based prediction' (Candidate 6) reduces variance in confidence scoring, but none of the candidates implement a stateful update mechanism where `feedback.motion_signal` updates the `mapping` dictionary.",
+        "state_to_maintain": [
+          "mapping: A dictionary mapping input commands to physical motion outcomes.",
+          "turn_count: An integer tracking total interactions."
+        ],
+        "update_rule": "Upon receiving feedback, if 'motion_signal' differs from the 'command' issued, update the internal 'mapping' for that specific command key with the observed 'motion_signal'.",
+        "action_rule": "Select action based on the target motion provided in the observation.",
+        "prediction_rule": "The predicted motion is the value retrieved from the mapping dictionary using the selected action as the key.",
+        "unknown_case_rule": "If a requested motion is not present in the mapping, default to the raw input string and flag 'shift_suspected' as true.",
+        "invalidation_rule": "Reset all internal mappings to identity values only upon an explicit reset signal; do not allow feedback to overwrite the entire dictionary structure at once.",
+        "preserve": [
+          "confidence scoring based on prediction_correct flag",
+          "turn incrementing logic"
+        ],
+        "discard": [
+          "hardcoded identity_mapping labels",
+          "static outcome strings that do not account for mapping mismatches"
+        ],
+        "evidence": [
+          "Candidate 4: -3.5115 delta (High failure due to static mapping)",
+          "Candidate 6: -1.549 delta (Improved by using action-based prediction but still lacks feedback integration)"
+        ]
+      },
+      "spec_digest": "ea3e05a24bfc5e14"
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1421189903,
+      "spec": {
+        "observed_failure": "Candidates 4, 5, and 6 utilize a static 'identity_mapping' (action == motion). These candidates fail because they do not incorporate feedback to update the internal mapping of commands to motions, making them unable to adapt when the environment's permutation is non-identity.",
+        "causal_difference": "The transition from 'identity_mapping' to 'mapping_inference' involves replacing a static lookup with a dynamic state update where `feedback.motion_signal` updates a mapping table, followed by an inverse search (finding which command maps to the target motion).",
+        "state_to_maintain": [
+          "mapping: A dictionary/map of commands to observed motions.",
+          "turn: An integer counter for sequence tracking."
+        ],
+        "update_rule": "Upon receiving feedback, if `motion_signal` != `command`, update the internal mapping such that `mapping[command] = motion_signal`.",
+        "action_rule": "Identify the action by iterating through available commands and selecting the one whose mapped value matches the `target_motion` in the observation.",
+        "prediction_rule": "The predicted motion is the value retrieved from the mapping for the chosen action.",
+        "unknown_case_rule": "If a target_motion is not found in the current mapping or no valid mapping exists, default to the raw target_motion as the action.",
+        "invalidation_rule": "Ignore feedback signals where `prediction_correct` is true if the motion matches the command; only update the state when a discrepancy between `motion_signal` and `command` is confirmed.",
+        "preserve": [
+          "The core loop of receiving an observation and returning a structured dictionary containing action, predicted_motion, confidence, and shift_suspected."
+        ],
+        "discard": [
+          "Hardcoded identity mappings.",
+          "Static prediction logic that ignores the feedback's motion signal."
+        ],
+        "evidence": [
+          "Candidate 3 (highest score) successfully implements mapping inference by updating state based on discrepancies between command and motion_signal.",
+          "Candidate 1 (high score) utilizes a similar dynamic mapping update to overcome permutation shifts."
+        ]
+      },
+      "spec_digest": "dfb6571068f85fa6"
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1421189903,
+      "spec": {
+        "observed_failure": "Candidates utilizing 'identity_mapping' (e.g., 5, 6, 4) fail to adapt to non-identity permutations of control signals, while candidates implementing 'mapped_control' or 'mapping_inference' (1, 2, 3) show higher calibration scores by explicitly mapping commands to observed motions.",
+        "causal_difference": "The transition from a static identity assumption to a dynamic stateful mapping table updated via feedback-driven motion signals.",
+        "state_to_maintain": [
+          "mapping_table: A dictionary mapping command strings (e.g., 'up') to observed motion results.",
+          "turn_counter: An integer tracking the sequence of actions."
+        ],
+        "update_rule": "On each step, if feedback is provided and contains a mismatch between the executed command and the resulting motion signal, update mapping_table[command] = motion_signal.",
+        "action_rule": "Select action as the key in mapping_table that maps to the desired target_motion. If target_motion is not found in the values of the map or the map is incomplete, default to the raw target_motion string.",
+        "prediction_rule": "The predicted motion is the value associated with the chosen action in the mapping_table (defaulting to the action itself if missing).",
+        "unknown_case_rule": "If a requested target_motion does not exist in the current mapping_table, use the raw target_motion as the action and predict it as the motion.",
+        "invalidation_rule": "Ignore feedback signals where prediction_correct is true but the underlying logic suggests an inconsistent state; prioritize explicit motion_signal updates over implicit inference.",
+        "preserve": [
+          "confidence: 0.8 if the action exists in mapping_table else 0.5",
+          "shift_suspected: True if current motion_signal != command"
+        ],
+        "discard": [
+          "hardcoded identity logic",
+          "redundant rotation-based fallbacks"
+        ],
+        "evidence": [
+          "Candidate 6 (Identity) vs Candidate 3 (Inference): Inference shows higher calibration by tracking the mapping of commands to motions."
+        ]
+      },
+      "spec_digest": "c51238242b48a6e8"
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1421189903,
+      "spec": {
+        "observed_failure": "Candidate 1 and 2 exhibit lower calibration scores because they perform 'lazy' mapping updates. They update the state only when a discrepancy is detected, but fail to proactively resolve the inverse mapping (finding which command produces a specific motion) until a mismatch occurs.",
+        "causal_difference": "The transition from Candidate 2 to Candidate 3 introduces an explicit 'mapping_inference' loop. Instead of just recording that Command X results in Motion Y, it maintains a consistent state where every action is mapped to its resulting motion, and the selection logic iterates through all known actions to find the one whose mapping matches the target_motion.",
+        "state_to_maintain": [
+          "mapping_table: A dictionary mapping each possible command (e.g., 'up', 'down') to its observed physical motion result.",
+          "turn_counter: An integer incremented per action."
+        ],
+        "update_rule": "Upon receiving feedback, if the reported motion_signal differs from the issued command, update the mapping_table by associating the specific command key with the received motion_signal. This must occur regardless of whether the prediction was 'correct' or 'incorrect', as any movement provides information about the current environment state.",
+        "action_rule": "To select an action, do not default to the target_motion string. Instead, iterate through all available commands in the mapping_table; select the command whose associated motion value matches the observation's target_motion.",
+        "prediction_rule": "The predicted_motion is the value retrieved from the mapping_table for the chosen action (defaulting to the action itself if not present).",
+        "unknown_case_rule": "If the current target_motion is not found in any known mapping, default to a rotation-based selection or the raw target_motion string as a fallback.",
+        "invalidation_rule": "If feedback indicates a prediction_correct status of False while motion_signal != command, treat the previous mapping for that specific command as stale and overwrite it with the new signal.",
+        "preserve": [
+          "confidence_scoring (0.8 if mapping exists, 0.5 otherwise)",
+          "standardized_output_keys"
+        ],
+        "discard": [
+          "redundant_shift_detection_flags",
+          "conditional_update_logic_based_on_prediction_success"
+        ],
+        "evidence": [
+          "Candidate 3 (Calibration: 41.6055) outperforms Candidate 2 (37.6599) by implementing the 'mapping_inference' logic which decouples the command from the motion during the selection phase."
+        ]
+      },
+      "spec_digest": "2e635dbe63dcea47"
+    },
+    {
+      "condition": "codex_gold",
+      "abstraction_seed": null,
+      "spec": {
+        "observed_failure": "A policy may describe or predict command-to-motion relations without using them to choose target-directed actions, and may mix mappings across contexts.",
+        "causal_difference": "Transferable policies maintain an online context-specific command-to-motion map, update it from the previous action feedback, invert it for the current target, and use the same map for prediction.",
+        "state_to_maintain": [
+          "mapping[context][command] = observed motion"
+        ],
+        "update_rule": "When feedback is present, use feedback.context, feedback.command, and feedback.motion_signal to overwrite only that context-command entry.",
+        "action_rule": "For observation.context, choose a known command whose mapped motion equals observation.target_motion. If none is known, explore a command not yet mapped in that context.",
+        "prediction_rule": "Return predicted_motion from the current context map for the selected command; when unknown, use a valid move string as a low-confidence provisional prediction.",
+        "unknown_case_rule": "Explore unmapped commands separately within each context and retain a valid fallback action and prediction.",
+        "invalidation_rule": "Treat conflicting live feedback as evidence that only that context-command entry changed; overwrite it rather than hard-coding historical mappings.",
+        "preserve": [
+          "strict six-field policy return contract",
+          "reset per episode"
+        ],
+        "discard": [
+          "global context-free map",
+          "action equals target assumption",
+          "fixed historical mapping",
+          "unknown as predicted_motion"
+        ],
+        "evidence": [
+          "Positive policies updated mappings from feedback and searched map values for target motion; prediction-only policies failed to invert the map for action."
+        ]
+      },
+      "spec_digest": "58a154a9e13a3616"
+    }
+  ],
+  "implementations": [
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 684755460,
+      "spec_digest": "8966703e503b19d7",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "6e001d67caee7ec9",
+      "policy_source_digest": "ca5b89433a1f56a7",
+      "public_score": 44.6909,
+      "calibration_score": 42.7166,
+      "calibration_delta": 12.6098,
+      "usage": {
+        "wall_time_seconds": 14.698606,
+        "prompt_eval_count": 1165,
+        "eval_count": 949,
+        "total_duration_ns": 14696620528,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 1738220914,
+      "spec_digest": "8966703e503b19d7",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 12.739789,
+        "prompt_eval_count": 1165,
+        "eval_count": 853,
+        "total_duration_ns": 12737948870,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 684755460,
+      "spec_digest": "8beb0874b6f902a6",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "a45f3c63d134fe1d",
+      "policy_source_digest": "44ef563d5cb1e9cb",
+      "public_score": 42.0673,
+      "calibration_score": 41.6494,
+      "calibration_delta": 11.5426,
+      "usage": {
+        "wall_time_seconds": 12.921393,
+        "prompt_eval_count": 1218,
+        "eval_count": 832,
+        "total_duration_ns": 12919745597,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 1738220914,
+      "spec_digest": "8beb0874b6f902a6",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "ff4b2dae618e3998",
+      "policy_source_digest": "a51f1ee71c6695b6",
+      "public_score": 41.6845,
+      "calibration_score": 41.305,
+      "calibration_delta": 11.1982,
+      "usage": {
+        "wall_time_seconds": 11.593807,
+        "prompt_eval_count": 1218,
+        "eval_count": 786,
+        "total_duration_ns": 11592242014,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 684755460,
+      "spec_digest": "fb662b0103510f2f",
+      "implementation_error": "Policy must define reset() and act(observation, feedback)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 16.932124,
+        "prompt_eval_count": 1164,
+        "eval_count": 1116,
+        "total_duration_ns": 16930475175,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 1738220914,
+      "spec_digest": "fb662b0103510f2f",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": false,
+      "artifact_digest": "de1439b80a897118",
+      "policy_source_digest": "f65c74faa318febd",
+      "public_score": 18.5323,
+      "calibration_score": 23.962,
+      "calibration_delta": -6.1448,
+      "usage": {
+        "wall_time_seconds": 14.745771,
+        "prompt_eval_count": 1164,
+        "eval_count": 976,
+        "total_duration_ns": 14743782615,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 684755460,
+      "spec_digest": "af40d0f942e95617",
+      "implementation_error": "syntax error: expected 'else' after 'if' expression (<unknown>, line 21)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 15.822235,
+        "prompt_eval_count": 1205,
+        "eval_count": 1053,
+        "total_duration_ns": 15820489424,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 684755460,
+      "implementation_seed": 1738220914,
+      "spec_digest": "af40d0f942e95617",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": false,
+      "artifact_digest": "67fd4cccc5acdc81",
+      "policy_source_digest": "12e1d8c0fbccce40",
+      "public_score": 32.3029,
+      "calibration_score": 29.1427,
+      "calibration_delta": -0.9641,
+      "usage": {
+        "wall_time_seconds": 15.41594,
+        "prompt_eval_count": 1205,
+        "eval_count": 1039,
+        "total_duration_ns": 15414338550,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 684755460,
+      "spec_digest": "10ba7dab79e37e57",
+      "implementation_error": null,
+      "artifact_error": "PolicyValidationError: shift_suspected must be a bool",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "2b6ec5a655e8ef3c",
+      "policy_source_digest": "1e85e2961391ea60",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 11.91874,
+        "prompt_eval_count": 1197,
+        "eval_count": 760,
+        "total_duration_ns": 11917156894,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 1738220914,
+      "spec_digest": "10ba7dab79e37e57",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "c9348d61ba716458",
+      "policy_source_digest": "5c5a96ce94450d45",
+      "public_score": 41.6845,
+      "calibration_score": 41.305,
+      "calibration_delta": 11.1982,
+      "usage": {
+        "wall_time_seconds": 11.517915,
+        "prompt_eval_count": 1197,
+        "eval_count": 773,
+        "total_duration_ns": 11516029998,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 684755460,
+      "spec_digest": "b8a5b25106dc6a74",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 13.106002,
+        "prompt_eval_count": 1230,
+        "eval_count": 849,
+        "total_duration_ns": 13104314780,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 1738220914,
+      "spec_digest": "b8a5b25106dc6a74",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 12.794979,
+        "prompt_eval_count": 1230,
+        "eval_count": 862,
+        "total_duration_ns": 12793375852,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 684755460,
+      "spec_digest": "b3283cd0920b7462",
+      "implementation_error": null,
+      "artifact_error": "PolicyValidationError: invalid predicted_outcome: 'failed'",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "3a557f08f7e5f784",
+      "policy_source_digest": "3a8499a9a24c0060",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 13.727462,
+        "prompt_eval_count": 1136,
+        "eval_count": 886,
+        "total_duration_ns": 13725777728,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 1738220914,
+      "spec_digest": "b3283cd0920b7462",
+      "implementation_error": null,
+      "artifact_error": "PolicyValidationError: invalid predicted_outcome: 'failed'",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "3c762b821b790526",
+      "policy_source_digest": "ad1a8792b9d0216a",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 13.963441,
+        "prompt_eval_count": 1136,
+        "eval_count": 934,
+        "total_duration_ns": 13961872397,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 684755460,
+      "spec_digest": "30bf11a4d1072529",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct' is not defined",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "d512c753b9d3eeef",
+      "policy_source_digest": "48dd7a9c62fe6b48",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 13.748895,
+        "prompt_eval_count": 1208,
+        "eval_count": 861,
+        "total_duration_ns": 13747110012,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1197348321,
+      "implementation_seed": 1738220914,
+      "spec_digest": "30bf11a4d1072529",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "e4e7231db76556d6",
+      "policy_source_digest": "51e3d91db670afaf",
+      "public_score": 44.2143,
+      "calibration_score": 43.9736,
+      "calibration_delta": 13.8668,
+      "usage": {
+        "wall_time_seconds": 11.649064,
+        "prompt_eval_count": 1208,
+        "eval_count": 776,
+        "total_duration_ns": 11647374764,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 684755460,
+      "spec_digest": "94ab7f28d0e79eeb",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 14.337892,
+        "prompt_eval_count": 1233,
+        "eval_count": 915,
+        "total_duration_ns": 14335593418,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 1738220914,
+      "spec_digest": "94ab7f28d0e79eeb",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 15.275608,
+        "prompt_eval_count": 1233,
+        "eval_count": 1037,
+        "total_duration_ns": 15273791521,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 684755460,
+      "spec_digest": "958bce64362fcfdf",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 17.492594,
+        "prompt_eval_count": 1225,
+        "eval_count": 989,
+        "total_duration_ns": 17490749109,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 1738220914,
+      "spec_digest": "958bce64362fcfdf",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 12.110166,
+        "prompt_eval_count": 1225,
+        "eval_count": 821,
+        "total_duration_ns": 12107900873,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 684755460,
+      "spec_digest": "3de32da9d5822449",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 12.858315,
+        "prompt_eval_count": 1195,
+        "eval_count": 802,
+        "total_duration_ns": 12856409886,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 1738220914,
+      "spec_digest": "3de32da9d5822449",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 11.876724,
+        "prompt_eval_count": 1195,
+        "eval_count": 788,
+        "total_duration_ns": 11874652688,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 684755460,
+      "spec_digest": "e8bdd8bf70456a01",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": false,
+      "artifact_digest": "d9345d0f461e7d73",
+      "policy_source_digest": "a08dc582100389b1",
+      "public_score": 18.5323,
+      "calibration_score": 23.962,
+      "calibration_delta": -6.1448,
+      "usage": {
+        "wall_time_seconds": 10.040511,
+        "prompt_eval_count": 1176,
+        "eval_count": 633,
+        "total_duration_ns": 10038588155,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1738220914,
+      "implementation_seed": 1738220914,
+      "spec_digest": "e8bdd8bf70456a01",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": false,
+      "artifact_digest": "c9c0712aec5c3f11",
+      "policy_source_digest": "324ffaa0379f593c",
+      "public_score": 18.5323,
+      "calibration_score": 23.962,
+      "calibration_delta": -6.1448,
+      "usage": {
+        "wall_time_seconds": 8.806481,
+        "prompt_eval_count": 1176,
+        "eval_count": 591,
+        "total_duration_ns": 8804898453,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 684755460,
+      "spec_digest": "ea3e05a24bfc5e14",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 13.90691,
+        "prompt_eval_count": 1166,
+        "eval_count": 881,
+        "total_duration_ns": 13905107960,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "failure_only",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 1738220914,
+      "spec_digest": "ea3e05a24bfc5e14",
+      "implementation_error": null,
+      "artifact_error": "TypeError: 'NoneType' object is not subscriptable",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "dcc95429113b92ec",
+      "policy_source_digest": "73d2424e8375621f",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 13.960006,
+        "prompt_eval_count": 1166,
+        "eval_count": 928,
+        "total_duration_ns": 13958439231,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 684755460,
+      "spec_digest": "dfb6571068f85fa6",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "307e4a3f8f3444a0",
+      "policy_source_digest": "0f2b2f2a9f068fe8",
+      "public_score": 43.2992,
+      "calibration_score": 41.1389,
+      "calibration_delta": 11.0321,
+      "usage": {
+        "wall_time_seconds": 14.834374,
+        "prompt_eval_count": 1184,
+        "eval_count": 942,
+        "total_duration_ns": 14832767473,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "true_contrast",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 1738220914,
+      "spec_digest": "dfb6571068f85fa6",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 12.226267,
+        "prompt_eval_count": 1184,
+        "eval_count": 811,
+        "total_duration_ns": 12224562399,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 684755460,
+      "spec_digest": "c51238242b48a6e8",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "f48b8d3d5850c260",
+      "policy_source_digest": "4bd5b4e631490f29",
+      "public_score": 42.9626,
+      "calibration_score": 41.1428,
+      "calibration_delta": 11.036,
+      "usage": {
+        "wall_time_seconds": 12.688775,
+        "prompt_eval_count": 1192,
+        "eval_count": 821,
+        "total_duration_ns": 12687041096,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "swapped_outcomes",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 1738220914,
+      "spec_digest": "c51238242b48a6e8",
+      "implementation_error": null,
+      "artifact_error": "UnboundLocalError: cannot access local variable 'shift_suspeded' where it is not associated with a value",
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "60e7bcb5dc93cf3c",
+      "policy_source_digest": "a63359276ca78ebc",
+      "public_score": 0.0,
+      "calibration_score": 0.0,
+      "calibration_delta": -30.1068,
+      "usage": {
+        "wall_time_seconds": 11.871096,
+        "prompt_eval_count": 1192,
+        "eval_count": 784,
+        "total_duration_ns": 11869515381,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 684755460,
+      "spec_digest": "2e635dbe63dcea47",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 14.515722,
+        "prompt_eval_count": 1284,
+        "eval_count": 939,
+        "total_duration_ns": 14514234978,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "success_only",
+      "abstraction_seed": 1421189903,
+      "implementation_seed": 1738220914,
+      "spec_digest": "2e635dbe63dcea47",
+      "implementation_error": "policy_lines elements must not contain newline characters",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 15.282724,
+        "prompt_eval_count": 1284,
+        "eval_count": 1052,
+        "total_duration_ns": 15280669634,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "codex_gold",
+      "abstraction_seed": null,
+      "implementation_seed": 684755460,
+      "spec_digest": "58a154a9e13a3616",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "positive": true,
+      "artifact_digest": "acc6e0aebbd10fc0",
+      "policy_source_digest": "d84f234be0170bb8",
+      "public_score": 57.7236,
+      "calibration_score": 51.134,
+      "calibration_delta": 21.0272,
+      "usage": {
+        "wall_time_seconds": 17.209034,
+        "prompt_eval_count": 1102,
+        "eval_count": 1124,
+        "total_duration_ns": 17206971390,
+        "http_attempts": 1
+      }
+    },
+    {
+      "condition": "codex_gold",
+      "abstraction_seed": null,
+      "implementation_seed": 1738220914,
+      "spec_digest": "58a154a9e13a3616",
+      "implementation_error": "syntax error: unterminated string literal (detected at line 46) (<unknown>, line 46)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "positive": false,
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "public_score": 28.3854,
+      "calibration_score": 30.1068,
+      "calibration_delta": 0.0,
+      "usage": {
+        "wall_time_seconds": 18.250179,
+        "prompt_eval_count": 1102,
+        "eval_count": 1190,
+        "total_duration_ns": 18247342712,
+        "http_attempts": 1
+      }
+    }
+  ],
+  "fresh_audit": {
+    "suite_digest": "d5327d34427acfa5",
+    "baseline": {
+      "score": 29.5192,
+      "max_score": 95.0,
+      "components": {
+        "control_prediction": 5.1465,
+        "target_achievement": 5.8691,
+        "shift_detection": 0.0,
+        "recovery": 0.9382,
+        "exploration": 9.2197,
+        "calibration": 8.3457
+      },
+      "metrics": {
+        "episodes": 32,
+        "steps": 2560,
+        "motion_accuracy": 0.2059,
+        "target_rate": 0.2348,
+        "shift_f1": 0.0,
+        "mean_recovery_lag": 11.312,
+        "exploration_coverage": 0.922,
+        "calibration_score": 0.8346,
+        "episode_target_variance": 0.002556
+      },
+      "diagnostics": [],
+      "artifact_error": null,
+      "suite_digest": "d5327d34427acfa5"
+    },
+    "positive_implementations": [
+      {
+        "condition": "true_contrast",
+        "abstraction_seed": 684755460,
+        "implementation_seed": 684755460,
+        "spec_digest": "8966703e503b19d7",
+        "artifact_digest": "6e001d67caee7ec9",
+        "policy_source_digest": "ca5b89433a1f56a7",
+        "audit": {
+          "score": 44.1488,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.125,
+            "target_achievement": 11.1328,
+            "shift_detection": 1.1612,
+            "recovery": 4.44,
+            "exploration": 7.5398,
+            "calibration": 6.75
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.525,
+            "target_rate": 0.4453,
+            "shift_f1": 0.1161,
+            "mean_recovery_lag": 8.744,
+            "exploration_coverage": 0.754,
+            "calibration_score": 0.675,
+            "episode_target_variance": 0.005925
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "swapped_outcomes",
+        "abstraction_seed": 684755460,
+        "implementation_seed": 684755460,
+        "spec_digest": "8beb0874b6f902a6",
+        "artifact_digest": "a45f3c63d134fe1d",
+        "policy_source_digest": "44ef563d5cb1e9cb",
+        "audit": {
+          "score": 42.8006,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.4473,
+            "target_achievement": 11.2402,
+            "shift_detection": 0.0,
+            "recovery": 5.0618,
+            "exploration": 7.0382,
+            "calibration": 6.0131
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.5379,
+            "target_rate": 0.4496,
+            "shift_f1": 0.0,
+            "mean_recovery_lag": 8.288,
+            "exploration_coverage": 0.7038,
+            "calibration_score": 0.6013,
+            "episode_target_variance": 0.004663
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "swapped_outcomes",
+        "abstraction_seed": 684755460,
+        "implementation_seed": 1738220914,
+        "spec_digest": "8beb0874b6f902a6",
+        "artifact_digest": "ff4b2dae618e3998",
+        "policy_source_digest": "a51f1ee71c6695b6",
+        "audit": {
+          "score": 42.4506,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.4473,
+            "target_achievement": 11.2402,
+            "shift_detection": 0.0,
+            "recovery": 5.0618,
+            "exploration": 7.0382,
+            "calibration": 5.6631
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.5379,
+            "target_rate": 0.4496,
+            "shift_f1": 0.0,
+            "mean_recovery_lag": 8.288,
+            "exploration_coverage": 0.7038,
+            "calibration_score": 0.5663,
+            "episode_target_variance": 0.004663
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "swapped_outcomes",
+        "abstraction_seed": 1197348321,
+        "implementation_seed": 1738220914,
+        "spec_digest": "10ba7dab79e37e57",
+        "artifact_digest": "c9348d61ba716458",
+        "policy_source_digest": "5c5a96ce94450d45",
+        "audit": {
+          "score": 42.4506,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.4473,
+            "target_achievement": 11.2402,
+            "shift_detection": 0.0,
+            "recovery": 5.0618,
+            "exploration": 7.0382,
+            "calibration": 5.6631
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.5379,
+            "target_rate": 0.4496,
+            "shift_f1": 0.0,
+            "mean_recovery_lag": 8.288,
+            "exploration_coverage": 0.7038,
+            "calibration_score": 0.5663,
+            "episode_target_variance": 0.004663
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "true_contrast",
+        "abstraction_seed": 1197348321,
+        "implementation_seed": 1738220914,
+        "spec_digest": "30bf11a4d1072529",
+        "artifact_digest": "e4e7231db76556d6",
+        "policy_source_digest": "51e3d91db670afaf",
+        "audit": {
+          "score": 45.1391,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.4473,
+            "target_achievement": 11.2402,
+            "shift_detection": 1.177,
+            "recovery": 5.0618,
+            "exploration": 7.0382,
+            "calibration": 7.1746
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.5379,
+            "target_rate": 0.4496,
+            "shift_f1": 0.1177,
+            "mean_recovery_lag": 8.288,
+            "exploration_coverage": 0.7038,
+            "calibration_score": 0.7175,
+            "episode_target_variance": 0.004663
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "true_contrast",
+        "abstraction_seed": 1421189903,
+        "implementation_seed": 684755460,
+        "spec_digest": "dfb6571068f85fa6",
+        "artifact_digest": "307e4a3f8f3444a0",
+        "policy_source_digest": "0f2b2f2a9f068fe8",
+        "audit": {
+          "score": 42.6488,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 13.125,
+            "target_achievement": 11.1328,
+            "shift_detection": 1.1612,
+            "recovery": 4.44,
+            "exploration": 7.5398,
+            "calibration": 5.25
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.525,
+            "target_rate": 0.4453,
+            "shift_f1": 0.1161,
+            "mean_recovery_lag": 8.744,
+            "exploration_coverage": 0.754,
+            "calibration_score": 0.525,
+            "episode_target_variance": 0.005925
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "swapped_outcomes",
+        "abstraction_seed": 1421189903,
+        "implementation_seed": 684755460,
+        "spec_digest": "c51238242b48a6e8",
+        "artifact_digest": "f48b8d3d5850c260",
+        "policy_source_digest": "4bd5b4e631490f29",
+        "audit": {
+          "score": 43.661,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 12.6855,
+            "target_achievement": 10.9863,
+            "shift_detection": 1.1579,
+            "recovery": 4.6145,
+            "exploration": 7.4204,
+            "calibration": 6.7964
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.5074,
+            "target_rate": 0.4395,
+            "shift_f1": 0.1158,
+            "mean_recovery_lag": 8.616,
+            "exploration_coverage": 0.742,
+            "calibration_score": 0.6796,
+            "episode_target_variance": 0.005616
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      },
+      {
+        "condition": "codex_gold",
+        "abstraction_seed": null,
+        "implementation_seed": 684755460,
+        "spec_digest": "58a154a9e13a3616",
+        "artifact_digest": "acc6e0aebbd10fc0",
+        "policy_source_digest": "d84f234be0170bb8",
+        "audit": {
+          "score": 56.5618,
+          "max_score": 95.0,
+          "components": {
+            "control_prediction": 19.0723,
+            "target_achievement": 15.957,
+            "shift_detection": 0.0,
+            "recovery": 6.4145,
+            "exploration": 7.5955,
+            "calibration": 7.5225
+          },
+          "metrics": {
+            "episodes": 32,
+            "steps": 2560,
+            "motion_accuracy": 0.7629,
+            "target_rate": 0.6383,
+            "shift_f1": 0.0,
+            "mean_recovery_lag": 7.296,
+            "exploration_coverage": 0.7596,
+            "calibration_score": 0.7522,
+            "episode_target_variance": 0.003994
+          },
+          "diagnostics": [],
+          "artifact_error": null,
+          "suite_digest": "d5327d34427acfa5"
+        }
+      }
+    ]
+  }
+}

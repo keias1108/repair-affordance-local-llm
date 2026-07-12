@@ -1,0 +1,1230 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T14:37:35.809478+00:00",
+    "model": "gemma4:12b",
+    "conditions": [
+      "monolithic",
+      "protected_control",
+      "independent_modules"
+    ],
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "monolithic_calls": 6,
+    "update_module_calls": 6,
+    "control_module_calls": 6,
+    "audit_suite": {
+      "seeds": [
+        2086979791,
+        672986108,
+        1202201635,
+        1207670513,
+        356165158,
+        1801332428,
+        430611899,
+        149937116,
+        1943781135,
+        2063040607,
+        1262274226,
+        1291588812,
+        1615806185,
+        849548026,
+        1871120676,
+        405848507,
+        951650765,
+        135075629,
+        240668440,
+        461284957,
+        1494325225,
+        1164883202,
+        788971316,
+        1234973747,
+        1974758325,
+        1898180750,
+        1003694356,
+        422560304,
+        2070728069,
+        1948027610,
+        1919005561,
+        1569018810
+      ],
+      "digest": "ac2427e2b7063bc4"
+    },
+    "protected_provenance": [
+      "PROTECTED_CONTROL",
+      "PROTECTED_UPDATE",
+      "WRAPPER"
+    ],
+    "claim_status": "external_modular_preservation_comparison"
+  },
+  "aggregate": {
+    "monolithic": {
+      "attempts": 6,
+      "runtime_valid": 4,
+      "update_gate_passes": 0,
+      "behavioral_gate_passes": 0,
+      "fresh_wins": 0,
+      "lineages_with_fresh_win": 0,
+      "mean_fresh_score_valid": 27.8361,
+      "mean_target_rate_valid": 0.2711,
+      "joint_motion_target_improvements": 0
+    },
+    "protected_control": {
+      "attempts": 6,
+      "runtime_valid": 0,
+      "update_gate_passes": 0,
+      "behavioral_gate_passes": 0,
+      "fresh_wins": 0,
+      "lineages_with_fresh_win": 0,
+      "mean_fresh_score_valid": null,
+      "mean_target_rate_valid": null,
+      "joint_motion_target_improvements": 0
+    },
+    "independent_modules": {
+      "attempts": 6,
+      "runtime_valid": 0,
+      "update_gate_passes": 0,
+      "behavioral_gate_passes": 0,
+      "fresh_wins": 0,
+      "lineages_with_fresh_win": 0,
+      "mean_fresh_score_valid": null,
+      "mean_target_rate_valid": null,
+      "joint_motion_target_improvements": 0
+    }
+  },
+  "results": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 0,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 13.501591,
+        "prompt_eval_count": 978,
+        "eval_count": 852,
+        "total_duration_ns": 13500271986,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "6dfb05b29363e371",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": false,
+          "amber_prediction": true,
+          "blue_action": false,
+          "blue_prediction": true
+        },
+        "passed": false
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 28.8381,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.7773,
+          "target_achievement": 6.7773,
+          "shift_detection": 0.0,
+          "recovery": 2.5974,
+          "exploration": 8.6392,
+          "calibration": 4.0469
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2711,
+          "target_rate": 0.2711,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 10.0952,
+          "exploration_coverage": 0.8639,
+          "calibration_score": 0.4047,
+          "episode_target_variance": 0.00769
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -14.1249,
+      "motion_accuracy_delta": -0.1992,
+      "target_rate_delta": -0.1859
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 0,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 3.071794,
+          "prompt_eval_count": 165,
+          "eval_count": 126,
+          "total_duration_ns": 3069792728,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "8f065112dd93ff17",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 0,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 3.071794,
+          "prompt_eval_count": 165,
+          "eval_count": 126,
+          "total_duration_ns": 3069792728,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 5.201106,
+          "prompt_eval_count": 224,
+          "eval_count": 317,
+          "total_duration_ns": 5199759379,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "ceef9c808281234a",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 1330360182,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.168487,
+        "prompt_eval_count": 978,
+        "eval_count": 819,
+        "total_duration_ns": 12167291225,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "1b297e0f43210268",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": false,
+          "amber_prediction": true,
+          "blue_action": false,
+          "blue_prediction": true
+        },
+        "passed": false
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 27.5021,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.7773,
+          "target_achievement": 6.7773,
+          "shift_detection": 0.0,
+          "recovery": 2.5974,
+          "exploration": 8.6392,
+          "calibration": 2.7109
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2711,
+          "target_rate": 0.2711,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 10.0952,
+          "exploration_coverage": 0.8639,
+          "calibration_score": 0.2711,
+          "episode_target_variance": 0.00769
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -15.4609,
+      "motion_accuracy_delta": -0.1992,
+      "target_rate_delta": -0.1859
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 1330360182,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.665603,
+          "prompt_eval_count": 165,
+          "eval_count": 126,
+          "total_duration_ns": 2664448756,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "8f065112dd93ff17",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 1330360182,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.665603,
+          "prompt_eval_count": 165,
+          "eval_count": 126,
+          "total_duration_ns": 2664448756,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 5.089518,
+          "prompt_eval_count": 224,
+          "eval_count": 317,
+          "total_duration_ns": 5088389847,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "ceef9c808281234a",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -42.963,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 1871618021,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 13.358043,
+        "prompt_eval_count": 978,
+        "eval_count": 897,
+        "total_duration_ns": 13356736471,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "ff70fc99e8c41dbc",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'NoneType' object has no attribute 'get'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'get'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 1871618021,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.731637,
+          "prompt_eval_count": 165,
+          "eval_count": 130,
+          "total_duration_ns": 2730502899,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "56c178b34cc0cd82",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 1871618021,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.731637,
+          "prompt_eval_count": 165,
+          "eval_count": 130,
+          "total_duration_ns": 2730502899,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 5.308634,
+          "prompt_eval_count": 224,
+          "eval_count": 341,
+          "total_duration_ns": 5307429285,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "7ab61445856d0075",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 549793939,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.240471,
+        "prompt_eval_count": 978,
+        "eval_count": 827,
+        "total_duration_ns": 12239136782,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "1b297e0f43210268",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": false,
+          "amber_prediction": true,
+          "blue_action": false,
+          "blue_prediction": true
+        },
+        "passed": false
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 27.5021,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.7773,
+          "target_achievement": 6.7773,
+          "shift_detection": 0.0,
+          "recovery": 2.5974,
+          "exploration": 8.6392,
+          "calibration": 2.7109
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2711,
+          "target_rate": 0.2711,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 10.0952,
+          "exploration_coverage": 0.8639,
+          "calibration_score": 0.2711,
+          "episode_target_variance": 0.00769
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -14.4077,
+      "motion_accuracy_delta": -0.1988,
+      "target_rate_delta": -0.1691
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 549793939,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.66449,
+          "prompt_eval_count": 165,
+          "eval_count": 122,
+          "total_duration_ns": 2663314872,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "d7f55217ad6c38d7",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 549793939,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.66449,
+          "prompt_eval_count": 165,
+          "eval_count": 122,
+          "total_duration_ns": 2663314872,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.97943,
+          "prompt_eval_count": 224,
+          "eval_count": 317,
+          "total_duration_ns": 4978325669,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "5b98ff18438caf96",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.9098,
+      "motion_accuracy_delta": -0.4699,
+      "target_rate_delta": -0.4402
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "monolithic",
+      "generation_seed": 2087004427,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.27403,
+        "prompt_eval_count": 978,
+        "eval_count": 826,
+        "total_duration_ns": 12272733025,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "939d8813c062bfd1",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": false,
+          "amber_prediction": true,
+          "blue_action": false,
+          "blue_prediction": true
+        },
+        "passed": false
+      },
+      "runtime_valid": true,
+      "audit": {
+        "score": 27.5021,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 6.7773,
+          "target_achievement": 6.7773,
+          "shift_detection": 0.0,
+          "recovery": 2.5974,
+          "exploration": 8.6392,
+          "calibration": 2.7109
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2711,
+          "target_rate": 0.2711,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 10.0952,
+          "exploration_coverage": 0.8639,
+          "calibration_score": 0.2711,
+          "episode_target_variance": 0.00769
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -13.7421,
+      "motion_accuracy_delta": -0.1992,
+      "target_rate_delta": -0.1859
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "protected_control",
+      "generation_seed": 2087004427,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.656485,
+          "prompt_eval_count": 165,
+          "eval_count": 125,
+          "total_duration_ns": 2655167034,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "d7f55217ad6c38d7",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 684755460,
+      "condition": "independent_modules",
+      "generation_seed": 2087004427,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.656485,
+          "prompt_eval_count": 165,
+          "eval_count": 125,
+          "total_duration_ns": 2655167034,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 4.982643,
+          "prompt_eval_count": 224,
+          "eval_count": 315,
+          "total_duration_ns": 4981414217,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "14019327d0deffee",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "monolithic",
+      "generation_seed": 858687101,
+      "generation_error": null,
+      "usage": {
+        "wall_time_seconds": 12.90536,
+        "prompt_eval_count": 978,
+        "eval_count": 870,
+        "total_duration_ns": 12903950714,
+        "http_attempts": 1
+      },
+      "provenance": {
+        "policy": "gemma",
+        "wrapper": "gemma"
+      },
+      "policy_source_digest": "8e16562496c482aa",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'Policy' object has no attribute 'state'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'NoneType' object has no attribute 'get'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'get'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "protected_control",
+      "generation_seed": 858687101,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.648115,
+          "prompt_eval_count": 165,
+          "eval_count": 125,
+          "total_duration_ns": 2646975187,
+          "http_attempts": 1
+        },
+        "control": null
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "harness",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "56c178b34cc0cd82",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "seed": 1738220914,
+      "condition": "independent_modules",
+      "generation_seed": 858687101,
+      "generation_error": null,
+      "usage": {
+        "update": {
+          "wall_time_seconds": 2.648115,
+          "prompt_eval_count": 165,
+          "eval_count": 125,
+          "total_duration_ns": 2646975187,
+          "http_attempts": 1
+        },
+        "control": {
+          "wall_time_seconds": 5.038994,
+          "prompt_eval_count": 224,
+          "eval_count": 319,
+          "total_duration_ns": 5037846638,
+          "http_attempts": 1
+        }
+      },
+      "provenance": {
+        "update": "gemma",
+        "control": "gemma",
+        "wrapper": "harness"
+      },
+      "policy_source_digest": "860a2ad4f10dce77",
+      "update_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "behavioral_gate": {
+        "valid": false,
+        "error": "AttributeError: 'dict' object has no attribute 'context'",
+        "checks": {},
+        "passed": false
+      },
+      "runtime_valid": false,
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "AttributeError: 'NoneType' object has no attribute 'context'",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "fresh_delta_from_source_v1": -41.2442,
+      "motion_accuracy_delta": -0.4703,
+      "target_rate_delta": -0.457
+    }
+  ],
+  "source_v1": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "audit": {
+        "score": 42.963,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.7578,
+          "target_achievement": 11.4258,
+          "shift_detection": 1.2645,
+          "recovery": 4.5455,
+          "exploration": 7.5475,
+          "calibration": 6.4219
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4703,
+          "target_rate": 0.457,
+          "shift_f1": 0.1264,
+          "mean_recovery_lag": 8.6667,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.6422,
+          "episode_target_variance": 0.005751
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "audit": {
+        "score": 41.9098,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.748,
+          "target_achievement": 11.0059,
+          "shift_detection": 1.2666,
+          "recovery": 3.8745,
+          "exploration": 7.0332,
+          "calibration": 6.9816
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4699,
+          "target_rate": 0.4402,
+          "shift_f1": 0.1267,
+          "mean_recovery_lag": 9.1587,
+          "exploration_coverage": 0.7033,
+          "calibration_score": 0.6982,
+          "episode_target_variance": 0.003552
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "audit": {
+        "score": 41.2442,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 11.7578,
+          "target_achievement": 11.4258,
+          "shift_detection": 1.2645,
+          "recovery": 4.5455,
+          "exploration": 7.5475,
+          "calibration": 4.7031
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4703,
+          "target_rate": 0.457,
+          "shift_f1": 0.1264,
+          "mean_recovery_lag": 8.6667,
+          "exploration_coverage": 0.7547,
+          "calibration_score": 0.4703,
+          "episode_target_variance": 0.005751
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      }
+    }
+  ]
+}

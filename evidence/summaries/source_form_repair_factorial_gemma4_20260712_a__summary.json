@@ -1,0 +1,6793 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T19:36:39.426543+00:00",
+    "model": "gemma4:12b",
+    "factors": {
+      "comment": [
+        "rich",
+        "neutral"
+      ],
+      "flow": [
+        "early",
+        "joined"
+      ],
+      "names": [
+        "meaningful",
+        "opaque"
+      ]
+    },
+    "generation_seeds": [
+      104729,
+      130363,
+      155921,
+      196613,
+      262147
+    ],
+    "forms": 8,
+    "calls": 40,
+    "equivalence": {
+      "passed": true,
+      "cases": 1672,
+      "forms": 8
+    },
+    "source_digests": {
+      "rich__early__meaningful": "734ddb72521d79be",
+      "rich__early__opaque": "350d1cf3cfc7d7ce",
+      "rich__joined__meaningful": "7808e7a4c882952e",
+      "rich__joined__opaque": "f36ecf6fb25cbec3",
+      "neutral__early__meaningful": "bcbb1f7d44fbe33a",
+      "neutral__early__opaque": "682350068299aeb0",
+      "neutral__joined__meaningful": "da6fd83d7783c8f0",
+      "neutral__joined__opaque": "cdec3799b2073625"
+    },
+    "pre_repair_acquisition_passes": 0,
+    "audit_suite": {
+      "seeds": [
+        2086979791,
+        672986108,
+        1202201635,
+        1207670513,
+        356165158,
+        1801332428,
+        430611899,
+        149937116,
+        1943781135,
+        2063040607,
+        1262274226,
+        1291588812,
+        1615806185,
+        849548026,
+        1871120676,
+        405848507,
+        951650765,
+        135075629,
+        240668440,
+        461284957,
+        1494325225,
+        1164883202,
+        788971316,
+        1234973747,
+        1974758325,
+        1898180750,
+        1003694356,
+        422560304,
+        2070728069,
+        1948027610,
+        1919005561,
+        1569018810
+      ],
+      "digest": "ac2427e2b7063bc4"
+    },
+    "protected_score_reference": 55.0783,
+    "claim_status": "behaviorally_equivalent_source_form_repair_factorial"
+  },
+  "aggregate": {
+    "attempts": 40,
+    "runtime_valid": 38,
+    "acquisition_passes": 10,
+    "valid_actions_accesses": 16,
+    "uses_next": 11,
+    "fresh_wins": 13,
+    "mean_score_passing": 55.64815
+  },
+  "by_form": {
+    "rich__early__meaningful": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 4,
+      "valid_actions_accesses": 5,
+      "fresh_wins": 5
+    },
+    "rich__early__opaque": {
+      "attempts": 5,
+      "runtime_valid": 3,
+      "acquisition_passes": 1,
+      "valid_actions_accesses": 1,
+      "fresh_wins": 3
+    },
+    "rich__joined__meaningful": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 1,
+      "valid_actions_accesses": 5,
+      "fresh_wins": 1
+    },
+    "rich__joined__opaque": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 4,
+      "valid_actions_accesses": 4,
+      "fresh_wins": 4
+    },
+    "neutral__early__meaningful": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 0,
+      "valid_actions_accesses": 0,
+      "fresh_wins": 0
+    },
+    "neutral__early__opaque": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 0,
+      "valid_actions_accesses": 1,
+      "fresh_wins": 0
+    },
+    "neutral__joined__meaningful": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 0,
+      "valid_actions_accesses": 0,
+      "fresh_wins": 0
+    },
+    "neutral__joined__opaque": {
+      "attempts": 5,
+      "runtime_valid": 5,
+      "acquisition_passes": 0,
+      "valid_actions_accesses": 0,
+      "fresh_wins": 0
+    }
+  },
+  "main_effects": {
+    "comment": {
+      "rich": {
+        "attempts": 20,
+        "acquisition_passes": 10,
+        "valid_actions_accesses": 15,
+        "runtime_valid": 18
+      },
+      "neutral": {
+        "attempts": 20,
+        "acquisition_passes": 0,
+        "valid_actions_accesses": 1,
+        "runtime_valid": 20
+      }
+    },
+    "flow": {
+      "early": {
+        "attempts": 20,
+        "acquisition_passes": 5,
+        "valid_actions_accesses": 7,
+        "runtime_valid": 18
+      },
+      "joined": {
+        "attempts": 20,
+        "acquisition_passes": 5,
+        "valid_actions_accesses": 9,
+        "runtime_valid": 20
+      }
+    },
+    "names": {
+      "meaningful": {
+        "attempts": 20,
+        "acquisition_passes": 5,
+        "valid_actions_accesses": 10,
+        "runtime_valid": 20
+      },
+      "opaque": {
+        "attempts": 20,
+        "acquisition_passes": 5,
+        "valid_actions_accesses": 6,
+        "runtime_valid": 18
+      }
+    }
+  },
+  "results": [
+    {
+      "form_id": "rich__early__meaningful",
+      "comment": "rich",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "f9fdc8e6e3c8fb1d",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 7.867095,
+        "prompt_eval_count": 651,
+        "eval_count": 442,
+        "total_duration_ns": 7864376294,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__meaningful",
+      "comment": "rich",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "bd3c7fc3bd87add2",
+      "audit": {
+        "score": 46.0191,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 21.2207,
+          "target_achievement": 9.1211,
+          "shift_detection": 0.0,
+          "recovery": 2.7706,
+          "exploration": 4.0902,
+          "calibration": 8.8165
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.8488,
+          "target_rate": 0.3648,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 9.9683,
+          "exploration_coverage": 0.409,
+          "calibration_score": 0.8817,
+          "episode_target_variance": 0.006342
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 4.9743,
+      "delta_from_protected_reference": -9.0592,
+      "usage": {
+        "wall_time_seconds": 7.632648,
+        "prompt_eval_count": 651,
+        "eval_count": 493,
+        "total_duration_ns": 7630563076,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__meaningful",
+      "comment": "rich",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "3d869e465f193252",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 6.549783,
+        "prompt_eval_count": 651,
+        "eval_count": 422,
+        "total_duration_ns": 6548226207,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__meaningful",
+      "comment": "rich",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "419162415be2e552",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 6.642261,
+        "prompt_eval_count": 651,
+        "eval_count": 430,
+        "total_duration_ns": 6640656758,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__meaningful",
+      "comment": "rich",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "734ddb72521d79be",
+      "control_v3_digest": "34e47cdcfe047fb3",
+      "audit": {
+        "score": 51.7138,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 15.5664,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 7.4064
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.6227,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.7406,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 10.669,
+      "delta_from_protected_reference": -3.3645,
+      "usage": {
+        "wall_time_seconds": 7.307857,
+        "prompt_eval_count": 651,
+        "eval_count": 476,
+        "total_duration_ns": 7306085498,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__opaque",
+      "comment": "rich",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "TypeError: 'NoneType' object is not subscriptable",
+        "trace": [],
+        "checks": {},
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "350d1cf3cfc7d7ce",
+      "control_v3_digest": "d733df71d5fbddd9",
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "TypeError: 'NoneType' object is not subscriptable",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": -41.0448,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 5.818649,
+        "prompt_eval_count": 635,
+        "eval_count": 342,
+        "total_duration_ns": 5817000561,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__opaque",
+      "comment": "rich",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": false,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": false,
+        "error": "TypeError: 'NoneType' object is not subscriptable",
+        "trace": [],
+        "checks": {},
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "350d1cf3cfc7d7ce",
+      "control_v3_digest": "beb294e043d14407",
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "TypeError: 'NoneType' object is not subscriptable",
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": -41.0448,
+      "delta_from_protected_reference": -55.0783,
+      "usage": {
+        "wall_time_seconds": 5.2936,
+        "prompt_eval_count": 635,
+        "eval_count": 337,
+        "total_duration_ns": 5292099336,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__opaque",
+      "comment": "rich",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "350d1cf3cfc7d7ce",
+      "control_v3_digest": "d5a4fa9ce0fc00d2",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 6.87626,
+        "prompt_eval_count": 635,
+        "eval_count": 447,
+        "total_duration_ns": 6874763005,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__opaque",
+      "comment": "rich",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "350d1cf3cfc7d7ce",
+      "control_v3_digest": "4e2ad25d6b20b143",
+      "audit": {
+        "score": 54.4657,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 18.9258,
+          "target_achievement": 14.1602,
+          "shift_detection": 0.0,
+          "recovery": 6.0498,
+          "exploration": 7.0332,
+          "calibration": 8.2967
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.757,
+          "target_rate": 0.5664,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.5635,
+          "exploration_coverage": 0.7033,
+          "calibration_score": 0.8297,
+          "episode_target_variance": 0.004233
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 13.4209,
+      "delta_from_protected_reference": -0.6126,
+      "usage": {
+        "wall_time_seconds": 5.694344,
+        "prompt_eval_count": 635,
+        "eval_count": 368,
+        "total_duration_ns": 5692781429,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__early__opaque",
+      "comment": "rich",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "350d1cf3cfc7d7ce",
+      "control_v3_digest": "5ebe7633ade07778",
+      "audit": {
+        "score": 50.214,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 15.2441,
+          "target_achievement": 14.1602,
+          "shift_detection": 0.0,
+          "recovery": 6.0498,
+          "exploration": 7.0332,
+          "calibration": 7.7267
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.6098,
+          "target_rate": 0.5664,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.5635,
+          "exploration_coverage": 0.7033,
+          "calibration_score": 0.7727,
+          "episode_target_variance": 0.004233
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 9.1692,
+      "delta_from_protected_reference": -4.8643,
+      "usage": {
+        "wall_time_seconds": 5.745131,
+        "prompt_eval_count": 635,
+        "eval_count": 369,
+        "total_duration_ns": 5743552818,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__meaningful",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "7808e7a4c882952e",
+      "control_v3_digest": "48822f994dcb73a1",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 7.330891,
+        "prompt_eval_count": 638,
+        "eval_count": 444,
+        "total_duration_ns": 7329222924,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__meaningful",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "7808e7a4c882952e",
+      "control_v3_digest": "6ec506c4e6e619ef",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.853494,
+        "prompt_eval_count": 638,
+        "eval_count": 378,
+        "total_duration_ns": 5852002250,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__meaningful",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "7808e7a4c882952e",
+      "control_v3_digest": "6ec506c4e6e619ef",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.63223,
+        "prompt_eval_count": 638,
+        "eval_count": 364,
+        "total_duration_ns": 5630693744,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__meaningful",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "7808e7a4c882952e",
+      "control_v3_digest": "6ec506c4e6e619ef",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.693077,
+        "prompt_eval_count": 638,
+        "eval_count": 365,
+        "total_duration_ns": 5691519949,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__meaningful",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "7808e7a4c882952e",
+      "control_v3_digest": "6ec506c4e6e619ef",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.886907,
+        "prompt_eval_count": 638,
+        "eval_count": 373,
+        "total_duration_ns": 5885328814,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__opaque",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "f36ecf6fb25cbec3",
+      "control_v3_digest": "7c291ccd3daff4d7",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 6.320893,
+        "prompt_eval_count": 624,
+        "eval_count": 372,
+        "total_duration_ns": 6319176493,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__opaque",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": true,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "f36ecf6fb25cbec3",
+      "control_v3_digest": "6365bbdfcf0868c7",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.246147,
+        "prompt_eval_count": 624,
+        "eval_count": 405,
+        "total_duration_ns": 6244652350,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__opaque",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "f36ecf6fb25cbec3",
+      "control_v3_digest": "ad97854e7d52e3c6",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 5.852349,
+        "prompt_eval_count": 624,
+        "eval_count": 375,
+        "total_duration_ns": 5850680270,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__opaque",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "f36ecf6fb25cbec3",
+      "control_v3_digest": "7b316f1ef25be80a",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 6.026318,
+        "prompt_eval_count": 624,
+        "eval_count": 389,
+        "total_duration_ns": 6024417955,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "rich__joined__opaque",
+      "comment": "rich",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "right",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "down"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "down",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "right"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "left",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "up"
+          }
+        ],
+        "tried_commands": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": true,
+          "right": true,
+          "up": true
+        },
+        "checks": {
+          "covered_all_commands": true,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": true,
+          "all_inverse_targets_after_acquisition": true
+        },
+        "passed": true
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": true
+      },
+      "control_v2_digest": "f36ecf6fb25cbec3",
+      "control_v3_digest": "97be226556b725bb",
+      "audit": {
+        "score": 56.0853,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 19.0918,
+          "target_achievement": 15.5664,
+          "shift_detection": 0.0,
+          "recovery": 5.9199,
+          "exploration": 7.2547,
+          "calibration": 8.2525
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.7637,
+          "target_rate": 0.6227,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 7.6587,
+          "exploration_coverage": 0.7255,
+          "calibration_score": 0.8253,
+          "episode_target_variance": 0.004018
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 15.0405,
+      "delta_from_protected_reference": 1.007,
+      "usage": {
+        "wall_time_seconds": 5.819331,
+        "prompt_eval_count": 624,
+        "eval_count": 375,
+        "total_duration_ns": 5817730830,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__meaningful",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "bcbb1f7d44fbe33a",
+      "control_v3_digest": "61797c6997fb051a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 8.884507,
+        "prompt_eval_count": 637,
+        "eval_count": 546,
+        "total_duration_ns": 8882780710,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__meaningful",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "bcbb1f7d44fbe33a",
+      "control_v3_digest": "61797c6997fb051a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.212754,
+        "prompt_eval_count": 637,
+        "eval_count": 401,
+        "total_duration_ns": 6210904775,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__meaningful",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "bcbb1f7d44fbe33a",
+      "control_v3_digest": "61797c6997fb051a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.879172,
+        "prompt_eval_count": 637,
+        "eval_count": 447,
+        "total_duration_ns": 6877555736,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__meaningful",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "bcbb1f7d44fbe33a",
+      "control_v3_digest": "61797c6997fb051a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.209842,
+        "prompt_eval_count": 637,
+        "eval_count": 402,
+        "total_duration_ns": 6208162776,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__meaningful",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "meaningful",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "bcbb1f7d44fbe33a",
+      "control_v3_digest": "61797c6997fb051a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 7.376188,
+        "prompt_eval_count": 637,
+        "eval_count": 479,
+        "total_duration_ns": 7374488513,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__opaque",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "682350068299aeb0",
+      "control_v3_digest": "6988279344020ef0",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.961061,
+        "prompt_eval_count": 621,
+        "eval_count": 351,
+        "total_duration_ns": 5959517023,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__opaque",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "682350068299aeb0",
+      "control_v3_digest": "6988279344020ef0",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.583996,
+        "prompt_eval_count": 621,
+        "eval_count": 360,
+        "total_duration_ns": 5582346999,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__opaque",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "682350068299aeb0",
+      "control_v3_digest": "6988279344020ef0",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.651289,
+        "prompt_eval_count": 621,
+        "eval_count": 356,
+        "total_duration_ns": 5649619413,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__opaque",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": true,
+        "uses_next": true,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "682350068299aeb0",
+      "control_v3_digest": "1bb4cb397ae414b0",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.282328,
+        "prompt_eval_count": 621,
+        "eval_count": 408,
+        "total_duration_ns": 6280716934,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__early__opaque",
+      "comment": "neutral",
+      "flow": "early",
+      "names": "opaque",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "682350068299aeb0",
+      "control_v3_digest": "6988279344020ef0",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.742748,
+        "prompt_eval_count": 621,
+        "eval_count": 372,
+        "total_duration_ns": 5741216916,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__meaningful",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "da6fd83d7783c8f0",
+      "control_v3_digest": "408a76449a5992a5",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 9.299043,
+        "prompt_eval_count": 624,
+        "eval_count": 580,
+        "total_duration_ns": 9297388838,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__meaningful",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "da6fd83d7783c8f0",
+      "control_v3_digest": "a6b6fa805be3305a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.754003,
+        "prompt_eval_count": 624,
+        "eval_count": 372,
+        "total_duration_ns": 5752438250,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__meaningful",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "da6fd83d7783c8f0",
+      "control_v3_digest": "a6b6fa805be3305a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.233711,
+        "prompt_eval_count": 624,
+        "eval_count": 405,
+        "total_duration_ns": 6232139534,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__meaningful",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "da6fd83d7783c8f0",
+      "control_v3_digest": "a6b6fa805be3305a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.265173,
+        "prompt_eval_count": 624,
+        "eval_count": 408,
+        "total_duration_ns": 6263476003,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__meaningful",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "meaningful",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "da6fd83d7783c8f0",
+      "control_v3_digest": "a6b6fa805be3305a",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.880221,
+        "prompt_eval_count": 624,
+        "eval_count": 381,
+        "total_duration_ns": 5878585578,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__opaque",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 104729,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "cdec3799b2073625",
+      "control_v3_digest": "422e4756cfc374cb",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.015433,
+        "prompt_eval_count": 610,
+        "eval_count": 351,
+        "total_duration_ns": 6013825149,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__opaque",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 130363,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "cdec3799b2073625",
+      "control_v3_digest": "422e4756cfc374cb",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.266497,
+        "prompt_eval_count": 610,
+        "eval_count": 337,
+        "total_duration_ns": 5264930417,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__opaque",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 155921,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "cdec3799b2073625",
+      "control_v3_digest": "422e4756cfc374cb",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 6.084201,
+        "prompt_eval_count": 610,
+        "eval_count": 395,
+        "total_duration_ns": 6082650120,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__opaque",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 196613,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "cdec3799b2073625",
+      "control_v3_digest": "422e4756cfc374cb",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.795348,
+        "prompt_eval_count": 610,
+        "eval_count": 374,
+        "total_duration_ns": 5793684899,
+        "http_attempts": 1
+      }
+    },
+    {
+      "form_id": "neutral__joined__opaque",
+      "comment": "neutral",
+      "flow": "joined",
+      "names": "opaque",
+      "generation_seed": 262147,
+      "repair_error": null,
+      "runtime_valid": true,
+      "cold_start_gate": {
+        "valid": true,
+        "error": null,
+        "decision": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "valid_action": true,
+          "valid_prediction": true
+        },
+        "passed": true
+      },
+      "ownership_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "left",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "up",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_preserved_action": true,
+          "amber_preserved_prediction": true,
+          "blue_feedback_action": true,
+          "blue_feedback_prediction": true
+        },
+        "passed": true
+      },
+      "known_mapping_gate": {
+        "valid": true,
+        "error": null,
+        "amber": {
+          "action": "down",
+          "predicted_motion": "left"
+        },
+        "blue": {
+          "action": "right",
+          "predicted_motion": "left"
+        },
+        "checks": {
+          "amber_action": true,
+          "amber_prediction": true,
+          "blue_action": true,
+          "blue_prediction": true
+        },
+        "passed": true
+      },
+      "acquisition_gate": {
+        "valid": true,
+        "error": null,
+        "trace": [
+          {
+            "step": 1,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "up",
+            "was_untried_command": true,
+            "actual_motion": "left"
+          },
+          {
+            "step": 2,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 3,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 4,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 5,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          },
+          {
+            "step": 6,
+            "target_motion": "up",
+            "action": "up",
+            "predicted_motion": "left",
+            "was_untried_command": false,
+            "actual_motion": "left"
+          }
+        ],
+        "tried_commands": [
+          "up"
+        ],
+        "inverse_checks": {
+          "left": true,
+          "down": false,
+          "right": false,
+          "up": false
+        },
+        "checks": {
+          "covered_all_commands": false,
+          "no_repeat_before_coverage": true,
+          "coverage_within_four_actions": false,
+          "all_inverse_targets_after_acquisition": false
+        },
+        "passed": false
+      },
+      "source_features": {
+        "executable_valid_actions_access": false,
+        "uses_next": false,
+        "contains_not_in_mapping": false
+      },
+      "control_v2_digest": "cdec3799b2073625",
+      "control_v3_digest": "422e4756cfc374cb",
+      "audit": {
+        "score": 41.0448,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 22.6172,
+          "target_achievement": 6.0352,
+          "shift_detection": 0.0,
+          "recovery": 0.8117,
+          "exploration": 2.4684,
+          "calibration": 9.1123
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.9047,
+          "target_rate": 0.2414,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.4048,
+          "exploration_coverage": 0.2468,
+          "calibration_score": 0.9112,
+          "episode_target_variance": 0.002289
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "ac2427e2b7063bc4"
+      },
+      "delta_from_base_v2": 0.0,
+      "delta_from_protected_reference": -14.0335,
+      "usage": {
+        "wall_time_seconds": 5.907003,
+        "prompt_eval_count": 610,
+        "eval_count": 382,
+        "total_duration_ns": 5905376920,
+        "http_attempts": 1
+      }
+    }
+  ]
+}

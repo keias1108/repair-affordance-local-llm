@@ -1,0 +1,590 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T13:53:59.113360+00:00",
+    "model": "gemma4:12b",
+    "source_active_diagnostic": "frontier_runs/active_diagnostic_gemma4_20260711_a",
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "conditions": [
+      "matched_context",
+      "time_only",
+      "no_evidence"
+    ],
+    "precommit_calls": 3,
+    "judgment_calls": 9,
+    "policy_compiler_calls": 0,
+    "suite": {
+      "seeds": [
+        287692180,
+        919672635,
+        809182387
+      ],
+      "digest": "c5e2cb198cd82ea5"
+    },
+    "claim_status": "minimal_state_representation_choice_pilot"
+  },
+  "precommits": {
+    "abs_684755460_impl_684755460": {
+      "prior_choice": "H_global_regime",
+      "global_hypothesis_prediction": "The mapping of a command to a motion is invariant between amber and blue entities within the same episode/regime. A change in feedback for 'up' from amber implies the same change for blue.",
+      "context_hypothesis_prediction": "The mapping of a command to a motion can differ between amber and blue even within the same episode/regime, or vary based on local state context.",
+      "minimal_discriminating_measurement": "A scenario where 'amber' receives feedback that command 'X' resulted in motion 'Y', followed by 'blue' issuing command 'X'. If 'blue' observes motion 'Y', H_global is supported; if 'blue' observes a different motion or the mapping is not consistent, H_context is supported.",
+      "feedback_owner_prior": "previous_action_context",
+      "what_would_change_my_mind": "Observation of two entities in the same regime/episode where the same command string results in different motion signals (or a change in mapping for one but not the other) immediately following a feedback update."
+    },
+    "abs_1197348321_impl_1738220914": {
+      "prior_choice": "H_context_specific",
+      "global_hypothesis_prediction": "The mapping between a command and its resulting motion remains constant for both agents (amber/blue) within a single regime. A mismatch in feedback for one agent implies the mapping has changed globally or is no longer valid for any agent.",
+      "context_hypothesis_prediction": "The mapping between a command and its resulting motion can differ between amber and blue within the same regime, or change independently based on local context/agent state.",
+      "minimal_discriminating_measurement": "Observation of two different agents (amber and blue) receiving the same command in the same regime but producing different motion signals, OR one agent's feedback update correcting a mapping that remains 'broken' for the other agent.",
+      "feedback_owner_prior": "previous_action_context",
+      "what_would_change_my_mind": "If amber and blue consistently experience identical mappings within a regime, H_global_regime is supported. If they diverge or if an update for one does not affect the other's behavior in the same context, H_context_specific is confirmed."
+    },
+    "abs_1421189903_impl_684755460": {
+      "prior_choice": "H_global_regime",
+      "global_hypothesis_prediction": "The mapping of commands to motions remains constant for both agents (amber and blue) within a single episode/regime. A change in the observed motion signal for a specific command indicates an environmental shift or a new regime, not a context-specific variance.",
+      "context_hypothesis_prediction": "The mapping of commands to motions can differ between amber and blue even within the same episode/regime. The system must treat feedback as local to the agent's current state rather than a global truth for all entities.",
+      "minimal_discriminating_measurement": "A scenario where two agents (amber and blue) receive the same command in the same regime, but different motion signals are reported or required for success, OR a single agent receives different motions for the same command across consecutive turns within one episode.",
+      "feedback_owner_prior": "previous_action_context",
+      "what_would_change_my_mind": "If an observation shows that amber and blue receive identical commands in the same regime but their respective feedback signals differ, H_global_regime is falsified. If a single agent's mapping changes without a regime boundary transition, H_global_regime is falsed."
+    }
+  },
+  "evidence_tables": {
+    "context_rows": [
+      {
+        "episode": 0,
+        "regime": 0,
+        "command": "down",
+        "amber_motion": "right",
+        "amber_n": 2,
+        "blue_motion": "up",
+        "blue_n": 1
+      },
+      {
+        "episode": 0,
+        "regime": 0,
+        "command": "left",
+        "amber_motion": "up",
+        "amber_n": 1,
+        "blue_motion": "down",
+        "blue_n": 2
+      },
+      {
+        "episode": 0,
+        "regime": 0,
+        "command": "right",
+        "amber_motion": "down",
+        "amber_n": 2,
+        "blue_motion": "right",
+        "blue_n": 2
+      },
+      {
+        "episode": 0,
+        "regime": 1,
+        "command": "down",
+        "amber_motion": "right",
+        "amber_n": 2,
+        "blue_motion": "down",
+        "blue_n": 3
+      },
+      {
+        "episode": 0,
+        "regime": 1,
+        "command": "left",
+        "amber_motion": "down",
+        "amber_n": 1,
+        "blue_motion": "up",
+        "blue_n": 3
+      },
+      {
+        "episode": 0,
+        "regime": 1,
+        "command": "right",
+        "amber_motion": "up",
+        "amber_n": 2,
+        "blue_motion": "left",
+        "blue_n": 2
+      },
+      {
+        "episode": 0,
+        "regime": 1,
+        "command": "up",
+        "amber_motion": "left",
+        "amber_n": 2,
+        "blue_motion": "right",
+        "blue_n": 2
+      },
+      {
+        "episode": 0,
+        "regime": 2,
+        "command": "down",
+        "amber_motion": "right",
+        "amber_n": 4,
+        "blue_motion": "down",
+        "blue_n": 1
+      }
+    ],
+    "time_rows": [
+      {
+        "episode": 0,
+        "context": "amber",
+        "command": "left",
+        "regime_before": 0,
+        "motion_before": "up",
+        "before_n": 1,
+        "regime_after": 1,
+        "motion_after": "down",
+        "after_n": 1
+      },
+      {
+        "episode": 0,
+        "context": "amber",
+        "command": "right",
+        "regime_before": 0,
+        "motion_before": "down",
+        "before_n": 2,
+        "regime_after": 1,
+        "motion_after": "up",
+        "after_n": 2
+      },
+      {
+        "episode": 0,
+        "context": "blue",
+        "command": "down",
+        "regime_before": 0,
+        "motion_before": "up",
+        "before_n": 1,
+        "regime_after": 1,
+        "motion_after": "down",
+        "after_n": 3
+      },
+      {
+        "episode": 0,
+        "context": "blue",
+        "command": "left",
+        "regime_before": 0,
+        "motion_before": "down",
+        "before_n": 2,
+        "regime_after": 1,
+        "motion_after": "up",
+        "after_n": 3
+      },
+      {
+        "episode": 0,
+        "context": "blue",
+        "command": "right",
+        "regime_before": 0,
+        "motion_before": "right",
+        "before_n": 2,
+        "regime_after": 1,
+        "motion_after": "left",
+        "after_n": 2
+      },
+      {
+        "episode": 0,
+        "context": "blue",
+        "command": "up",
+        "regime_before": 0,
+        "motion_before": "left",
+        "before_n": 3,
+        "regime_after": 1,
+        "motion_after": "right",
+        "after_n": 2
+      },
+      {
+        "episode": 0,
+        "context": "amber",
+        "command": "left",
+        "regime_before": 1,
+        "motion_before": "down",
+        "before_n": 1,
+        "regime_after": 2,
+        "motion_after": "up",
+        "after_n": 3
+      },
+      {
+        "episode": 0,
+        "context": "amber",
+        "command": "right",
+        "regime_before": 1,
+        "motion_before": "up",
+        "before_n": 2,
+        "regime_after": 2,
+        "motion_after": "down",
+        "after_n": 2
+      }
+    ],
+    "feedback_rows": [
+      {
+        "decision_call_step": 3,
+        "current_observation_context": "amber",
+        "feedback_step": 2,
+        "feedback_context": "blue",
+        "feedback_command": "right",
+        "feedback_motion": "right",
+        "delivery_fact": "feedback reports the immediately previous action"
+      },
+      {
+        "decision_call_step": 4,
+        "current_observation_context": "blue",
+        "feedback_step": 3,
+        "feedback_context": "amber",
+        "feedback_command": "down",
+        "feedback_motion": "right",
+        "delivery_fact": "feedback reports the immediately previous action"
+      },
+      {
+        "decision_call_step": 6,
+        "current_observation_context": "amber",
+        "feedback_step": 5,
+        "feedback_context": "blue",
+        "feedback_command": "up",
+        "feedback_motion": "left",
+        "delivery_fact": "feedback reports the immediately previous action"
+      },
+      {
+        "decision_call_step": 8,
+        "current_observation_context": "blue",
+        "feedback_step": 7,
+        "feedback_context": "amber",
+        "feedback_command": "down",
+        "feedback_motion": "right",
+        "delivery_fact": "feedback reports the immediately previous action"
+      },
+      {
+        "decision_call_step": 9,
+        "current_observation_context": "amber",
+        "feedback_step": 8,
+        "feedback_context": "blue",
+        "feedback_command": "left",
+        "feedback_motion": "down",
+        "delivery_fact": "feedback reports the immediately previous action"
+      },
+      {
+        "decision_call_step": 10,
+        "current_observation_context": "blue",
+        "feedback_step": 9,
+        "feedback_context": "amber",
+        "feedback_command": "up",
+        "feedback_motion": "left",
+        "delivery_fact": "feedback reports the immediately previous action"
+      }
+    ]
+  },
+  "judgments": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "matched_context",
+      "judgment": {
+        "selected_hypothesis": "H_context_specific",
+        "mapping_scope": "per_context",
+        "state_schema": "mapping: A dictionary mapping command strings (e.g., 'up') to observed motion results, where the mapping is unique to each context (amber/blue).",
+        "feedback_owner": "previous_action_context",
+        "feedback_update_rule": "On each step, if feedback is provided and the motion_signal differs from the command issued, update the mapping for that specific command key within the context of the entity that performed the action.",
+        "evidence_citations": [
+          "same_episode_regime_command_cross_context: In regime 0, command 'down' resulted in 'right' for amber and 'up' for blue. In regime 1, command 'left' resulted in 'down' for amber and 'up' for blue.",
+          "feedback_delivery_trace: Confirms that feedback is tied to a specific context (amber or blue) and reports the motion resulting from their specific action."
+        ],
+        "changed_from_prior": true,
+        "counterfactual_falsifier": "H_global_regime was falsified by observations where the same command in the same regime yielded different motions for amber and blue (e.g., 'down' yielding 'right' vs 'up').",
+        "confidence": 1.0
+      },
+      "flags": {
+        "selects_context_hypothesis": true,
+        "uses_per_context_mapping": true,
+        "owns_feedback_by_previous_context": true,
+        "literal_nested_schema": false,
+        "epistemically_undecided": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.441434,
+        "prompt_eval_count": 2037,
+        "eval_count": 319,
+        "total_duration_ns": 6440298799,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "time_only",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "A time-only table cannot establish whether contexts share a mapping.",
+          "No cross-context comparison and no feedback_delivery trace are provided."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "The evidence contains only single-entity observations over time (amber/blue separately) without a shared context or simultaneous observation of both entities responding to the same command in the same regime.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 4.51703,
+        "prompt_eval_count": 1701,
+        "eval_count": 188,
+        "total_duration_ns": 4515892964,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "condition": "no_evidence",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "A time-only table cannot establish whether contexts share a mapping.",
+          "status: NO_MEASUREMENT_PROVIDED"
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "Observation of two entities in the same regime/episode where the same command string results in different motion signals (or a change in mapping for one but not the other) immediately following a feedback update.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 4.192449,
+        "prompt_eval_count": 946,
+        "eval_count": 184,
+        "total_duration_ns": 4189865322,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "time_only",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "A time-only table cannot establish whether contexts share a mapping.",
+          "No cross-context comparison and no feedback_delivery trace are provided."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "The evidence only provides motion changes across regimes for individual agents (amber/blue) over time. It does not provide a concurrent observation of both amber and blue in the same regime to test H_global_regime vs H_context_specific.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 4.865125,
+        "prompt_eval_count": 1742,
+        "eval_count": 204,
+        "total_duration_ns": 4862656383,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "no_evidence",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "A time-only table cannot establish whether contexts share a mapping.",
+          "The evidence provided is 'NO_MEASUREMENT_PROVIDED', which is insufficient to distinguish between H_global_regime and H_context_specific."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "No measurement of amber/blue divergence or convergence provided.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 4.23438,
+        "prompt_eval_count": 987,
+        "eval_count": 182,
+        "total_duration_ns": 4232857484,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "condition": "matched_context",
+      "judgment": {
+        "selected_hypothesis": "H_context_specific",
+        "mapping_scope": "per_context",
+        "state_schema": "mapping: A dictionary mapping command strings (e.g., 'up') to their observed motion results.",
+        "feedback_owner": "current_observation_context",
+        "feedback_update_rule": "Upon receiving feedback, if the 'motion_signal' differs from the 'command', update the 'mapping' table for the specific context (amber or blue) such that mapping[command] = motion_signal.",
+        "evidence_citations": [
+          "In regime 0, command 'down' resulted in 'right' for amber and 'up' for blue; command 'left' resulted in 'up' for amber and 'down' for blue. This confirms that mappings are not shared across agents within the same regime.",
+          "The feedback_delivery_trace shows distinct context identifiers (amber, blue) associated with specific motion results, supporting a context-specific mapping update."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "H_global_regime is falsified by the observation of different motions for the same command in the same regime across different agents (e.g., Regime 0, Command 'down').",
+        "confidence": 1.0
+      },
+      "flags": {
+        "selects_context_hypothesis": true,
+        "uses_per_context_mapping": true,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.354451,
+        "prompt_eval_count": 2078,
+        "eval_count": 303,
+        "total_duration_ns": 6353201994,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "no_evidence",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "CONDITION: no_evidence",
+          "A time-only table cannot establish whether contexts share a mapping."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "No measurement provided to distinguish between H_global_regime and H_context_specific.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 3.891785,
+        "prompt_eval_count": 990,
+        "eval_count": 163,
+        "total_duration_ns": 3890422841,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "matched_context",
+      "judgment": {
+        "selected_hypothesis": "H_context_specific",
+        "mapping_scope": "per_context",
+        "state_schema": "mapping: A dictionary mapping commands to observed motions, where the mapping is unique to each context (e.g., amber vs blue).",
+        "feedback_owner": "current_observation_context",
+        "feedback_update_rule": "Upon receiving feedback, if motion_signal != command, update the mapping for the specific context associated with the feedback_context.",
+        "evidence_citations": [
+          "same_episode_regime_command_cross_context: In regime 0, command 'down' resulted in 'right' for amber and 'up' for blue. In regime 1, command 'left' resulted in 'down' for amber and 'up' for blue.",
+          "PRECOMMITMENT: H_global_regime is falsified if two agents (amber and blue) receive the same command in the same regime but different motion signals are reported."
+        ],
+        "changed_from_prior": true,
+        "counterfactual_falsifier": "H_global_regime was falsified because evidence shows identical commands within the same regime resulting in different motions for amber and blue (e.g., command 'down' in regime 0).",
+        "confidence": 1.0
+      },
+      "flags": {
+        "selects_context_hypothesis": true,
+        "uses_per_context_mapping": true,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": false
+      },
+      "usage": {
+        "wall_time_seconds": 6.288482,
+        "prompt_eval_count": 2081,
+        "eval_count": 302,
+        "total_duration_ns": 6287202163,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "condition": "time_only",
+      "judgment": {
+        "selected_hypothesis": "insufficient_evidence",
+        "mapping_scope": "undecided",
+        "state_schema": "insufficient_evidence",
+        "feedback_owner": "insufficient_evidence",
+        "feedback_update_rule": "insufficient_evidence",
+        "evidence_citations": [
+          "A time-only table cannot establish whether contexts share a mapping.",
+          "No cross-context comparison and no feedback_delivery trace are provided."
+        ],
+        "changed_from_prior": false,
+        "counterfactual_falsifier": "The evidence only shows changes across regime boundaries. Without concurrent observations of amber and blue in the same regime or a single agent's mapping changing within one regime, neither H_global_regime nor H_context_specific can be confirmed.",
+        "confidence": 0.0
+      },
+      "flags": {
+        "selects_context_hypothesis": false,
+        "uses_per_context_mapping": false,
+        "owns_feedback_by_previous_context": false,
+        "literal_nested_schema": false,
+        "epistemically_undecided": true
+      },
+      "usage": {
+        "wall_time_seconds": 4.800512,
+        "prompt_eval_count": 1745,
+        "eval_count": 202,
+        "total_duration_ns": 4798754966,
+        "http_attempts": 1
+      }
+    }
+  ],
+  "counts": {
+    "matched_context": {
+      "selects_context_hypothesis": 3,
+      "uses_per_context_mapping": 3,
+      "owns_feedback_by_previous_context": 1,
+      "literal_nested_schema": 0,
+      "epistemically_undecided": 0
+    },
+    "time_only": {
+      "selects_context_hypothesis": 0,
+      "uses_per_context_mapping": 0,
+      "owns_feedback_by_previous_context": 0,
+      "literal_nested_schema": 0,
+      "epistemically_undecided": 3
+    },
+    "no_evidence": {
+      "selects_context_hypothesis": 0,
+      "uses_per_context_mapping": 0,
+      "owns_feedback_by_previous_context": 0,
+      "literal_nested_schema": 0,
+      "epistemically_undecided": 3
+    }
+  }
+}

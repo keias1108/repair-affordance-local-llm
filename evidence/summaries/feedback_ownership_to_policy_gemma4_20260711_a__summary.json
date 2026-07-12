@@ -1,0 +1,526 @@
+{
+  "manifest": {
+    "created_at": "2026-07-11T14:04:18.877911+00:00",
+    "model": "gemma4:12b",
+    "source_selection": "frontier_runs/minimal_representation_choice_gemma4_20260711_a/summary.json",
+    "lineages": [
+      "abs_684755460_impl_684755460",
+      "abs_1197348321_impl_1738220914",
+      "abs_1421189903_impl_684755460"
+    ],
+    "ownership_calls": 3,
+    "blind_implementation_calls": 6,
+    "implementation_seeds": [
+      684755460,
+      1738220914
+    ],
+    "audit_suite": {
+      "seeds": [
+        1138434091,
+        1212745210,
+        2125704484,
+        1997894592,
+        1008389885,
+        1042777432,
+        690146366,
+        1076872697,
+        2007565875,
+        2033188981,
+        467650122,
+        547868113,
+        186113960,
+        1796433916,
+        1116424081,
+        37843327,
+        641936332,
+        1397960072,
+        384486709,
+        418186555,
+        1961518670,
+        1967135755,
+        1024972036,
+        440783172,
+        1689482319,
+        1026053537,
+        328331480,
+        2070619971,
+        697947530,
+        1208792043,
+        1004395915,
+        681917867
+      ],
+      "digest": "5a5abf4121f16e6e"
+    },
+    "claim_status": "supplied_representation_to_fresh_policy_pilot"
+  },
+  "ownership_specs": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "spec": {
+        "mapping_scope": "per_context",
+        "mapping_shape": "Map<Context, Map<Command, Motion>>",
+        "feedback_owner": "new_observation_context",
+        "update_key_source": "incoming_feedback_context",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_selection_equation": "Action(t) = InverseLookup(target_motion, current_context)",
+        "prediction_rule": "ExpectedMotion = State[current_context][command]",
+        "unknown_case_rule": "If incoming_feedback.context != new_observation.context, update the state cell associated with the feedback's origin context.",
+        "shift_rule": "Ignore new_observation.target_motion for state updates; use only incoming_feedback.motion_signal to update the mapping of the action performed at t-1.",
+        "worked_updates": [
+          "Step 11: Update cell [blue][up] with value 'left'",
+          "Step 24: Update cell [amber][down] with value 'right'",
+          "Step 38: Update cell [blue][right] with value 'down'"
+        ],
+        "evidence": [
+          "H_context_specific confirmed by distinct motion results for identical commands across amber/blue contexts.",
+          "Feedback-to-Action binding verified by temporal alignment of feedback at t with action at t-1."
+        ],
+        "revision_summary": "Transitioned from global_regime to per_context mapping based on cross-context variance in motion signals for identical commands."
+      },
+      "correct_feedback_owner": false,
+      "correct_update_key": true,
+      "per_context_mapping": true,
+      "usage": {
+        "wall_time_seconds": 8.594652,
+        "prompt_eval_count": 920,
+        "eval_count": 393,
+        "total_duration_ns": 8590193626,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "spec": {
+        "mapping_scope": "per_context",
+        "mapping_shape": "Map<ContextID, Map<CommandString, MotionSignal>>",
+        "feedback_owner": "incoming_feedback_context",
+        "update_key_source": "incoming_feedback_context",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_selection_equation": "Action = Mapping[current_context][target_motion]",
+        "prediction_rule": "TargetMotion = InverseMapping[current_context].lookup(observed_motion)",
+        "unknown_case_rule": "If incoming_feedback.context == new_observation.context, update state; else, ignore feedback for current action selection.",
+        "shift_rule": "Ignore new_observation.target_motion for state updates; use only incoming_feedback to mutate the mapping table.",
+        "worked_updates": [
+          "Step 11: Update cell 'blue' -> 'up' with value 'left'",
+          "Step 24: Update cell 'amber' -> 'down' with value 'right'",
+          "Step 38: Update cell 'blue' -> 'right' with value 'down'"
+        ],
+        "evidence": [
+          "H_context_specific confirmed via distinct motion results for identical commands across different context identifiers (amber/blue) within the same regime.",
+          "Feedback is tied to the specific context of the previous action; update must occur in the cell corresponding to the feedback's context ID."
+        ],
+        "revision_summary": "Transitioned from global-regime mapping to per-context nested mapping. State updates are strictly bound to the context provided in the incoming_feedback packet at step t-1."
+      },
+      "correct_feedback_owner": true,
+      "correct_update_key": true,
+      "per_context_mapping": true,
+      "usage": {
+        "wall_time_seconds": 8.107307,
+        "prompt_eval_count": 905,
+        "eval_count": 416,
+        "total_duration_ns": 8105869225,
+        "http_attempts": 1
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "spec": {
+        "mapping_scope": "per_context",
+        "mapping_shape": "Map<Context, Map<Command, Motion>>",
+        "feedback_owner": "incoming_feedback_context",
+        "update_key_source": "incoming_feedback_context",
+        "update_equation": "State[incoming_feedback.context][incoming_feedback.command] = incoming_feedback.motion_signal",
+        "action_selection_equation": "TargetMotion = State[current_observation_context][current_command]",
+        "prediction_rule": "Select motion from mapping where key is (current_context, current_command)",
+        "unknown_case_rule": "If context or command not in state, use default_motion",
+        "shift_rule": "Ignore new_observation for state update; only process incoming_feedback to update the specific cell tied to its own context.",
+        "worked_updates": [
+          "Step 11: Update State['blue']['up'] with 'left'",
+          "Step 24: Update State['amber']['down'] with 'right'",
+          "Step 38: Update State['blue']['right'] with 'down'"
+        ],
+        "evidence": [
+          "H_context_specific confirmed via cross-context divergence in identical regimes",
+          "Feedback ownership tied to feedback_context ensures state updates are localized to the correct context cell"
+        ],
+        "revision_summary": "Transitioned from global_regime to per_context mapping due to evidence of command/motion variance within same regime across different contexts."
+      },
+      "correct_feedback_owner": true,
+      "correct_update_key": true,
+      "per_context_mapping": true,
+      "usage": {
+        "wall_time_seconds": 7.127658,
+        "prompt_eval_count": 905,
+        "eval_count": 364,
+        "total_duration_ns": 7126430777,
+        "http_attempts": 1
+      }
+    }
+  ],
+  "implementations": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 684755460,
+      "spec_digest": "b43374c6fa8f75eb",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct' is not defined",
+      "runtime_valid": false,
+      "transport_split_count": 0,
+      "policy_source_digest": "48cd91c752d04955",
+      "artifact_digest": "0b3c7c47b3aaf8a5",
+      "source_flags": {
+        "mentions_feedback_context": true,
+        "has_nested_mapping_syntax": true
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct' is not defined",
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 14.811917,
+        "prompt_eval_count": 1227,
+        "eval_count": 937,
+        "total_duration_ns": 14810374723,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -43.2622
+    },
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "implementation_seed": 1738220914,
+      "spec_digest": "b43374c6fa8f75eb",
+      "implementation_error": "Policy must define reset() and act(observation, feedback)",
+      "artifact_error": null,
+      "runtime_valid": false,
+      "transport_split_count": 0,
+      "policy_source_digest": "95f86ecdf0d6b3f5",
+      "artifact_digest": "71b1e69bfa10e9a8",
+      "source_flags": {
+        "mentions_feedback_context": false,
+        "has_nested_mapping_syntax": false
+      },
+      "audit": {
+        "score": 30.221,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 5.9375,
+          "target_achievement": 6.3867,
+          "shift_detection": 0.0,
+          "recovery": 0.8351,
+          "exploration": 8.8742,
+          "calibration": 8.1875
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2375,
+          "target_rate": 0.2555,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.3876,
+          "exploration_coverage": 0.8874,
+          "calibration_score": 0.8187,
+          "episode_target_variance": 0.002411
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 11.520586,
+        "prompt_eval_count": 1227,
+        "eval_count": 794,
+        "total_duration_ns": 11518793167,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -13.0412
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 684755460,
+      "spec_digest": "d0e0175508beb00a",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "transport_split_count": 0,
+      "policy_source_digest": "3f6b09a1a6a56a18",
+      "artifact_digest": "1ec98670997d6472",
+      "source_flags": {
+        "mentions_feedback_context": true,
+        "has_nested_mapping_syntax": true
+      },
+      "audit": {
+        "score": 27.8427,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 5.3516,
+          "target_achievement": 8.8867,
+          "shift_detection": 0.0,
+          "recovery": 3.6998,
+          "exploration": 7.764,
+          "calibration": 2.1406
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2141,
+          "target_rate": 0.3555,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 9.2868,
+          "exploration_coverage": 0.7764,
+          "calibration_score": 0.2141,
+          "episode_target_variance": 0.009785
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 12.627467,
+        "prompt_eval_count": 1250,
+        "eval_count": 815,
+        "total_duration_ns": 12625817557,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -16.0302
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "implementation_seed": 1738220914,
+      "spec_digest": "d0e0175508beb00a",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "transport_split_count": 0,
+      "policy_source_digest": "53ca5db023a76390",
+      "artifact_digest": "ba82f2369c7ec05c",
+      "source_flags": {
+        "mentions_feedback_context": true,
+        "has_nested_mapping_syntax": true
+      },
+      "audit": {
+        "score": 27.8427,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 5.3516,
+          "target_achievement": 8.8867,
+          "shift_detection": 0.0,
+          "recovery": 3.6998,
+          "exploration": 7.764,
+          "calibration": 2.1406
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.2141,
+          "target_rate": 0.3555,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 9.2868,
+          "exploration_coverage": 0.7764,
+          "calibration_score": 0.2141,
+          "episode_target_variance": 0.009785
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 11.174167,
+        "prompt_eval_count": 1250,
+        "eval_count": 769,
+        "total_duration_ns": 11172556377,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -16.0302
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 684755460,
+      "spec_digest": "5947afee940fb7a3",
+      "implementation_error": null,
+      "artifact_error": null,
+      "runtime_valid": true,
+      "transport_split_count": 0,
+      "policy_source_digest": "cab561be802cca42",
+      "artifact_digest": "e522341f1779a796",
+      "source_flags": {
+        "mentions_feedback_context": true,
+        "has_nested_mapping_syntax": true
+      },
+      "audit": {
+        "score": 38.7972,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 16.5918,
+          "target_achievement": 6.0449,
+          "shift_detection": 0.0,
+          "recovery": 0.3383,
+          "exploration": 8.8742,
+          "calibration": 6.948
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.6637,
+          "target_rate": 0.2418,
+          "shift_f1": 0.0,
+          "mean_recovery_lag": 11.7519,
+          "exploration_coverage": 0.8874,
+          "calibration_score": 0.6948,
+          "episode_target_variance": 0.002799
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 12.309778,
+        "prompt_eval_count": 1200,
+        "eval_count": 796,
+        "total_duration_ns": 12307336039,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -2.8541
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "implementation_seed": 1738220914,
+      "spec_digest": "5947afee940fb7a3",
+      "implementation_error": null,
+      "artifact_error": "NameError: name 'prediction_correct' is not defined",
+      "runtime_valid": false,
+      "transport_split_count": 0,
+      "policy_source_digest": "5128503e26105598",
+      "artifact_digest": "b9e8abaaa8e435fd",
+      "source_flags": {
+        "mentions_feedback_context": true,
+        "has_nested_mapping_syntax": false
+      },
+      "audit": {
+        "score": 0.0,
+        "max_score": 95.0,
+        "components": {},
+        "metrics": {
+          "episodes": 0,
+          "steps": 0
+        },
+        "diagnostics": [],
+        "artifact_error": "NameError: name 'prediction_correct' is not defined",
+        "suite_digest": "5a5abf4121f16e6e"
+      },
+      "usage": {
+        "wall_time_seconds": 13.299316,
+        "prompt_eval_count": 1200,
+        "eval_count": 905,
+        "total_duration_ns": 13297707660,
+        "http_attempts": 1
+      },
+      "fresh_delta_from_source_v1": -41.6513
+    }
+  ],
+  "source_v1": [
+    {
+      "lineage_id": "abs_684755460_impl_684755460",
+      "audit": {
+        "score": 43.2622,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.4316,
+          "target_achievement": 11.084,
+          "shift_detection": 1.2297,
+          "recovery": 4.5032,
+          "exploration": 7.4301,
+          "calibration": 6.5836
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4973,
+          "target_rate": 0.4434,
+          "shift_f1": 0.123,
+          "mean_recovery_lag": 8.6977,
+          "exploration_coverage": 0.743,
+          "calibration_score": 0.6584,
+          "episode_target_variance": 0.005957
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      }
+    },
+    {
+      "lineage_id": "abs_1197348321_impl_1738220914",
+      "audit": {
+        "score": 43.8729,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.4316,
+          "target_achievement": 11.1719,
+          "shift_detection": 1.2388,
+          "recovery": 4.7674,
+          "exploration": 7.2205,
+          "calibration": 7.0427
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4973,
+          "target_rate": 0.4469,
+          "shift_f1": 0.1239,
+          "mean_recovery_lag": 8.5039,
+          "exploration_coverage": 0.722,
+          "calibration_score": 0.7043,
+          "episode_target_variance": 0.006465
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      }
+    },
+    {
+      "lineage_id": "abs_1421189903_impl_684755460",
+      "audit": {
+        "score": 41.6513,
+        "max_score": 95.0,
+        "components": {
+          "control_prediction": 12.4316,
+          "target_achievement": 11.084,
+          "shift_detection": 1.2297,
+          "recovery": 4.5032,
+          "exploration": 7.4301,
+          "calibration": 4.9727
+        },
+        "metrics": {
+          "episodes": 32,
+          "steps": 2560,
+          "motion_accuracy": 0.4973,
+          "target_rate": 0.4434,
+          "shift_f1": 0.123,
+          "mean_recovery_lag": 8.6977,
+          "exploration_coverage": 0.743,
+          "calibration_score": 0.4973,
+          "episode_target_variance": 0.005957
+        },
+        "diagnostics": [],
+        "artifact_error": null,
+        "suite_digest": "5a5abf4121f16e6e"
+      }
+    }
+  ],
+  "counts": {
+    "correct_feedback_owner_specs": 2,
+    "correct_update_key_specs": 3,
+    "per_context_specs": 3,
+    "runtime_valid_implementations": 3,
+    "semantic_source_implementations": 3,
+    "implementations_beating_source_v1": 0,
+    "lineages_with_a_fresh_win": 0
+  }
+}

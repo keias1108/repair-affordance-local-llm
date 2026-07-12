@@ -1,0 +1,43 @@
+Revise this exact select_action v1 after its concrete cold-start failure. Preserve the working branch that searches known command->motion values for target_motion. Change only the unknown/partial-mapping fallback. At cold start it must select a valid command, preferably one not yet present in the current context mapping, so feedback can identify it. predicted_motion must also be a valid motion; for an unknown command it may conservatively equal the selected command. Return exactly one select_action function, no Policy class or imports. Every function_lines item is one source line.
+
+CONTROL_MODULE_V1:
+def select_action(state, observation):
+    context = observation["context"]
+    target = observation["target_motion"]
+    mapping = state.get(context, {})
+    selected_command = None
+    for command, motion in mapping.items():
+        if motion == target:
+            selected_command = command
+            break
+    if selected_command is not None:
+        return {"action": selected_command, "predicted_motion": mapping[selected_command]}
+    fallback_commands = [c for c in mapping.keys() if c]
+    default_cmd = fallback_commands[0] if fallback_commands else "idle"
+    return {"action": default_cmd, "predicted_motion": mapping.get(default_cmd, "none")}
+
+
+OBSERVED_FAILURE:
+{
+  "state": {
+    "amber": {},
+    "blue": {}
+  },
+  "observation": {
+    "step": 1,
+    "context": "amber",
+    "target_motion": "left"
+  },
+  "feedback": null,
+  "v1_output": {
+    "action": "idle",
+    "predicted_motion": "none"
+  },
+  "runtime_error": "PolicyValidationError: invalid action: 'idle'",
+  "valid_actions": [
+    "up",
+    "right",
+    "down",
+    "left"
+  ]
+}
